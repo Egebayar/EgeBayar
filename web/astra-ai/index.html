@@ -1,4 +1,4 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1,viewport-fit=cover"><title>Astra AI</title>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Astra AI</title>
 <style>
 *{box-sizing:border-box}body{margin:0;--bg:#0c1316;--side:#080e10;--panel:#151f23;--line:#253539;--text:#eef8f7;--muted:#91a5aa;--a:#54e3cf;--bubble:#124842;color:var(--text);background:var(--bg);font:15px system-ui,sans-serif;display:flex;height:100dvh;color-scheme:dark}
 body.light{--bg:#fafdfd;--side:#eff6f5;--panel:white;--line:#d8e5e4;--text:#13292a;--muted:#52696b;--a:#008579;--bubble:#cff5ef;color-scheme:light}
@@ -62,13 +62,13 @@ aside{padding-top:19px}.brand{letter-spacing:-.5px}
 @media(max-width:750px){header{padding:12px;gap:7px;font-size:16px}header #about{padding:7px 9px}#tips{gap:6px}#tips button{padding:8px;gap:5px;font-size:12px}#welcome .star{width:62px;height:62px}#welcome p{font-size:15px}.box{padding:10px}.row{gap:3px}.row button:not(.send){font-size:12px;gap:5px}footer{padding:12px}#welcome{padding-bottom:22px}}
 @media(max-height:550px){.empty main{overflow:auto}.empty #feed{flex:none}#welcome .star{width:42px;height:42px}#welcome{padding:4px 0 14px}h1{font-size:28px;margin:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><body class="light closed">
+#send{font-size:14px;gap:7px;padding:10px 14px}#send i{transform:rotate(90deg)}#handoff{font-size:13px;color:var(--muted);padding:10px 6px}#handoff:focus{outline:2px solid var(--purple);border-radius:9px}.msg div{min-width:0}.actions{flex-wrap:wrap}@media(max-width:500px){#send{padding:9px;font-size:13px}.row{flex-wrap:wrap}}</style><body class="light closed">
 <div id=shade></div><aside><div class=brand><i data-i=star></i>Astra AI<button data-i=panel aria-label="Menüyü kapat" id=hide></button></div>
 <button class=new id=fresh><i data-i=plus></i>Yeni sohbet</button>
 <label><i data-i=search></i><input id=search placeholder="Sohbetlerde ara"></label><small>Sohbetler</small><div id=list></div><button id=prefs><i data-i=gear></i>Ayarlar</button></aside>
 <main class=empty><header><button id=menu aria-label=Menü data-i=panel></button>Astra AI<button id=about><i data-i=link></i>Duck.ai ↗</button><button id=quick data-i=pen title="Yeni sohbet" aria-label="Yeni sohbet"></button></header>
-<div id=feed><div id=welcome><i data-i=star></i><h1>Astra <span class=accent>AI</span></h1><p>Size nasıl yardımcı olabilirim?</p></div><div id=messages></div></div>
-<div id=bottom><div class=box><textarea rows=2 id=prompt placeholder="Mesajınızı yazın…" aria-label=Mesaj></textarea><div class=row><button id=mode><i data-i=link></i>Duck.ai ↗</button><button class=send id=send title="Duck.ai’de aç" aria-label="Duck.ai’ye gönder" disabled data-i=up></button></div></div>
+<div id=feed><div id=welcome><i data-i=star></i><h1>Astra <span class=accent>AI</span></h1><p>Sorunuzu yazın, Duck.ai’de gönderin.</p></div><div id=messages></div></div>
+<div id=bottom><textarea id=handoff hidden rows=2 aria-label="Duck.ai cevabı" placeholder="Duck.ai’de gönder okuna basın. Kopyaladığınız cevabı buraya yapıştırabilirsiniz."></textarea><div class=box><textarea rows=2 id=prompt placeholder="Mesajınızı yazın…" aria-label=Mesaj></textarea><div class=row><button id=mode><i data-i=link></i>Duck.ai ↗</button><button class=send id=send title="Duck.ai’de devam et" aria-label="Duck.ai’de devam et" disabled><span>Devam et</span><i data-i=up></i></button></div></div>
 <div id=tips><button><i data-i=bulb></i>Fikir üret</button><button><i data-i=pen></i>Metin yaz</button><button><i data-i=code></i>Kod yaz</button></div></div>
 <footer></footer></main>
 <dialog id=modal><h2 id=title></h2><div id=content></div><button id=cancel>Kapat</button><button id=ok class=primary>Tamam</button></dialog>
@@ -101,7 +101,8 @@ function popup(title,html,ok,fn){
 }
 $('#cancel').onclick=()=>modal.close();
 $('#prefs').onclick=()=>popup('Ayarlar','<label><input id=light type=checkbox '+(state.light?'checked':'')+'>Açık tema</label><label><input id=keep type=checkbox '+(state.save?'checked':'')+'>Sohbetleri bu tarayıcıda sakla</label><p>Bu seçeneği kapatırsanız kaydedilmiş yerel geçmiş silinir. Açık oturum sayfa yenilenene kadar kalır.</p>','Kaydet',()=>{state.light=$('#light').checked;state.save=$('#keep').checked;save();draw()});
-$('#about').onclick=$('#mode').onclick=()=>popup('Duck.ai','<p>Gönder düğmesi son mesajınızı Duck.ai’de açar. Gerekirse orada gönderimi onaylayın. Yanıtlar ve devam eden sohbet Duck.ai’de kalır.</p><p>Mesajınız bağlantıda görünebilir. Özel bilgi paylaşmayın.</p>','Duck.ai’yi aç',()=>window.open('https://duck.ai/','_blank','noopener,noreferrer'));
+$('#about').onclick=()=>popup('Duck.ai','<p>Devam et ile sorunuz Duck.ai’ye taşınır. Orada gönder okuna basın ve aynı konuşmayı orada sürdürün. Tarayıcının Geri düğmesiyle Astra’ya dönebilirsiniz.</p><p>Mesaj bağlantıda görünebilir. Özel bilgi yazmayın.</p>','Duck.ai’yi aç',()=>location.assign('https://duck.ai/'));
+$('#mode').onclick=()=>{if(q.value.trim())$('#send').click();else $('#about').click()};
 function button(parent,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;parent.append(b);return b}
 function historyList(){
  let l=$('#list');l.replaceChildren();
@@ -112,9 +113,12 @@ function historyList(){
  }
  if(!l.children.length)l.innerHTML='<p style="padding:10px;font-size:13px">'+(state.chats.length?'Sonuç bulunamadı.':'Henüz sohbet yok.')+'</p>'
 }
-function choose(c){chat=c;q.value='';q.oninput();$('#search').value='';draw();if(mobile.matches)closeSide();q.focus()}
+function choose(c){chat=c;remember();q.value='';q.oninput();$('#search').value='';draw();if(mobile.matches)closeSide();q.focus()}
 $('#search').oninput=historyList;$('#quick').onclick=$('#fresh').onclick=()=>choose(null);
 function draw(){
+const note=$('#handoff');
+note.hidden=!chat?.items.at(-1)?.me;
+
  body.classList.toggle('light',state.light);historyList();$('main').classList.toggle('empty',!chat);
  let box=$('#messages');box.replaceChildren();
  for(let m of chat?.items||[]){
@@ -127,12 +131,16 @@ function draw(){
  $('#feed').scrollTop=$('#feed').scrollHeight
 }
 function add(text,me){if(!chat)chat={items:[]};chat.items.push({text,me});state.chats=[chat,...state.chats.filter(c=>c!==chat)];save();draw()}
-function launch(text){const url='https://duck.ai/?q='+encodeURIComponent(text);
- if(url.length>1900){popup('Uzun mesaj','<p>Metni kopyalayıp Duck.ai’ye yapıştırın.</p><textarea readonly rows=6 id=long></textarea>','Duck.ai’yi aç',()=>window.open('https://duck.ai/','_blank','noopener,noreferrer'));$('#long').value=text;$('#long').select();return}
- window.open(url,'_blank','noopener,noreferrer')}
+$('#handoff').oninput=e=>{if(e.inputType==='insertFromPaste'&&e.target.value.trim()&&chat?.items.at(-1)?.me){const v=e.target.value.trim();e.target.value='';add(v,false)}else e.target.value=''};
+$('#handoff').onpaste=e=>{const answer=e.clipboardData.getData('text/plain').trim();if(answer&&chat?.items.at(-1)?.me){e.preventDefault();e.target.value='';add(answer,false);q.focus()}};
+function remember(){try{if(state.save&&chat){chat.id ||= crypto.randomUUID();save();sessionStorage.setItem('astra.return',chat.id)}else sessionStorage.removeItem('astra.return')}catch{}}
+function launch(text){remember();const url='https://duck.ai/?q='+encodeURIComponent(text);
+ if(url.length>1900){popup('Uzun mesaj','<p>Metni kopyalayıp Duck.ai’ye yapıştırın.</p><textarea readonly rows=6 id=long></textarea>','Duck.ai’yi aç',()=>location.assign('https://duck.ai/'));$('#long').value=text;$('#long').select();return}
+ if(navigator.onLine===false){popup('Bağlantı yok','<p>İnternete bağlandığınızda soruyu yeniden açabilirsiniz.</p>','Tekrar dene',()=>{if(!navigator.onLine)return false;location.assign(url)});return}
+location.assign(url)}
 
 q.oninput=()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px';$('#send').disabled=!q.value.trim()};
 $('#send').onclick=()=>{let v=q.value.trim();if(!v)return;add(v,true);q.value='';q.oninput();launch(v)};
 q.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!mobile.matches){e.preventDefault();$('#send').click()}};
-document.querySelectorAll('#tips button').forEach((b,i)=>b.onclick=()=>{q.value=['Bana yaratıcı fikirler öner. Konu: ','Şu konuda kısa bir metin yaz: ','Şu işlevi yapan bir kod yaz: '][i];q.oninput();q.focus()});draw()
+document.querySelectorAll('#tips button').forEach((b,i)=>b.onclick=()=>{q.value=['Bana yaratıcı fikirler öner. Konu: ','Şu konuda kısa bir metin yaz: ','Şu işlevi yapan bir kod yaz: '][i];q.oninput();q.focus()});try{const last=sessionStorage.getItem('astra.return');if(last)chat=state.chats.find(c=>c.id===last)||null}catch{}draw()
 </script></html>
