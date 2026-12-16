@@ -178,5 +178,6 @@ q.oninput=()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px';$('#send
 $('#send').onclick=sendMessage;
 q.onkeydown=e=>{if(!busy&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!mobile.matches){e.preventDefault();$('#send').click()}};
 document.querySelectorAll('#tips button').forEach((b,i)=>b.onclick=()=>{q.value=['Bana yaratıcı fikirler öner. Konu: ','Şu konuda kısa bir metin yaz: ','Şu işlevi yapan bir kod yaz: '][i];q.oninput();q.focus()});try{const last=sessionStorage.getItem('astra.return');if(last)chat=state.chats.find(c=>c.id===last)||null}catch{}draw()
+if(location.hash==='#connect'){history.replaceState(null,'',location.pathname+location.search);connect()}
 </script></html>
 
