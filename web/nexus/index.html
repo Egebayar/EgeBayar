@@ -210,6 +210,25 @@ body,.workspace{background:#fffefa}.workspace{--ink:#101e24;--muted:#526369}
 .signature{color:#a6592b;opacity:.18}#grid{scrollbar-color:#a9bfc3 transparent}
 .search:focus-within{border-color:#307083;box-shadow:0 0 0 4px #17698113}
 :focus-visible{outline-color:#c77c48}
+
+@media (max-width:840px), (pointer:coarse){
+ html,body{max-width:100%;overflow-x:hidden;overflow-x:clip;overscroll-behavior-x:none}
+ main,#box{touch-action:pan-y pinch-zoom;overscroll-behavior-x:none}
+ main,.workspace{max-width:100%;min-width:0;overflow-x:hidden;overflow-x:clip}
+ .tools,.tools h2,.search,nav,#grid,.actions{min-width:0;max-width:100%}
+ .search input,#vaultID{font-size:16px}
+}
+@media(max-width:840px){
+ .workspace .actions{width:100%;margin-inline:0}
+ nav,.tools,footer{flex-wrap:wrap}
+ #grid{overflow:visible}
+ #grid article{min-width:0}
+ .signature{max-width:100%}
+}
+@media(max-width:360px){
+ .tools .search{width:100%}
+ #grid:has(article:nth-child(2):last-child){grid-template-columns:minmax(0,1fr)}
+}
 </style>
 <!--
 Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
