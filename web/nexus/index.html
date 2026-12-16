@@ -400,19 +400,61 @@ function actions(i){
  return (url(i)&&sources[i]?`<a class="mini" href="${url(i)}" target="_blank" rel="noopener noreferrer" title="Web’de aç" aria-label="${n} web’de aç">${glyph(icons.web)}</a>`:'')+
  (sources[i]?`<button class="mini" onclick="downloadApp(${i})" aria-label="${n} HTML indir" title="HTML indir">${glyph(icons.save)}</button>`:'')
 }
-function passwords(){show('<h2>Parolalar</h2><button class="choose" onclick="location.assign(url(4)+&quot;#connect&quot;)">Astra AI <span>API anahtarı ↗</span></button><h3>Demo girişleri</h3><p>Herkese açık örnek giriş bilgileri. Yalnızca kurgu veriler kullanın.</p>'+['EBANK','GİRDAP','VORTEX'].map((n,k)=>'<button class="choose" onclick="credentials('+k+')">'+n+' <span>›</span></button>').join(''))}
+const vault=(()=>{
+ let records=null,deadline=0,mono=0,timer;
+ const unpack64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ const [salt,iv,data]=["N2q0sv99HBMhQttJ7p9jvQ==", "iTlyRZ5yCN/Gjsm5", "pcWxQw/1j/e+rKDB7pdZTSW+/QrUhH9WJlVfvAPpyb00JcWXyz7TGqlpKh4oP7KU1XihRNg9Pxl6oBkmyzFuB/4Xy8qWVFQfZbZts1yWimjqtCy8FWHd5BRioefAacpffw/ZQBzFzXiTxmlls5JszkZor8tWuXYmw8boaefyfrvVYVHGolbziYNq0BGgk7x5WO3q83dd8ZM+HVO21UZUe2nuIdLoDNe/JPhRB8fkvMv9YmKEiyW3A13j7toiMxWd54aitJbrcuErYmiOdR8o2v1316N+FXNab5OPzVsaRzKzpnW3hIIHn7qzfIV0JjcdcWXEI3gVDBc/S5U11Lb8YwIOk1ECpXbU1WMwVCNahlxzyzofN0zBL3gePqI0PmPqipSH+HFBVrMwAwnocTRU4BKJ0x/Bqs2Ozatk8l7jej9FyGXemQCv5FF0zpMNHlcRJs3Bxena4Ec="].map(unpack64);
+ function lock(){
+  clearTimeout(timer);records=null;deadline=mono=0;
+  if(panel.open&&by('vaultLock'))ask(true)
+ }
+ function read(){
+  if(records&&(Date.now()>=deadline||performance.now()>=mono))lock();
+  return records
+ }
+ function ask(expired=false){
+  show(`<h2>Parolalar</h2><p>${expired?'Oturum sona erdi. ID ile tekrar giriş yapın.':'Girişten 10 dakika sonra parolalar otomatik kilitlenir.'}</p><form id="access"><label for="vaultID">ID</label><input id="vaultID" inputmode="numeric" type="password" autocomplete="off" required placeholder="ID girin"><p role="alert" id="problem"></p><button class="primary">Giriş yap</button></form>`);
+  const form=by('access'),input=by('vaultID');input.focus();
+  form.onsubmit=async e=>{
+   e.preventDefault();if(input.disabled)return;
+   const bytes=new TextEncoder().encode(input.value.trim());input.value='';input.disabled=true;
+   by('problem').textContent='Kontrol ediliyor…';
+   try{
+    const pass=await crypto.subtle.importKey('raw',bytes,'PBKDF2',false,['deriveKey']);bytes.fill(0);
+    const key=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:1200000},pass,{name:'AES-GCM',length:256},false,['decrypt']);
+    const decoded=await crypto.subtle.decrypt({name:'AES-GCM',iv},key,data);
+    if(!form.isConnected||!panel.open)return;
+    records=JSON.parse(new TextDecoder().decode(decoded));deadline=Date.now()+600000;mono=performance.now()+600000;
+    timer=setTimeout(lock,600000);passwords()
+   }catch{
+    if(form.isConnected){by('problem').textContent='Giriş başarısız. ID bilgisini kontrol edin.';input.disabled=false;input.focus()}
+   }
+  }
+ }
+ window.addEventListener('pagehide',()=>{lock();if(panel.open)panel.close()});
+ document.addEventListener('visibilitychange',()=>{read();if(document.hidden&&by('values'))passwords()});
+ window.addEventListener('focus',read);
+ return {read,ask,lock}
+})();
+const lockBtn='<button id="vaultLock" onclick="vault.lock()">Şimdi kilitle</button>';
+function passwords(){
+ if(!vault.read())return vault.ask();
+ show('<h2>Parolalar</h2><p>Oturum süresi 10 dakika.</p><button class="choose" onclick="credentials(3)">Astra AI <span>API anahtarı ›</span></button><h3>Demo girişleri</h3>'+['EBANK','GİRDAP','VORTEX'].map((n,k)=>'<button class="choose" onclick="credentials('+k+')">'+n+' <span>›</span></button>').join('')+lockBtn)
+}
 function goDemo(i){if(!by('screen').hidden && by('appname').textContent===apps[i][0])panel.close();else launch(i)}
 function credentials(k){
-const names=['EBANK','GİRDAP','VORTEX'],i=[3,2,1][k],rows=[[['Giriş kodu','111111']],[['Kullanıcı','yonetici'],['Parola','Demo-Girdap-01'],['Davet 1','10000002'],['Davet 2','10000003'],['Davet 3','10000004']],[['Kullanıcı','yonetici'],['Parola','Demo-Vortex-01']]][k];
-show('<h2>'+names[k]+'</h2><p>Yerel demo bilgileri · Gerçek hesaplarınız için kullanmayın.</p><div id="values"></div><div id=msg role=status></div><button class=primary onclick="goDemo('+i+')">Demoya geç</button><button onclick="passwords()">← Parolalar</button>');
+const names=['EBANK','GİRDAP','VORTEX','Astra AI'],i=[3,2,1][k],rows=vault.read()?.[k];
+if(!rows)return vault.ask();
+if(k===3)show(`<h2>Astra AI</h2><p>Gemini 3.1 Flash-Lite</p><div id="values"></div><div id=msg role=status></div><button class=primary onclick="location.assign(url(4)+'#connect')">Astra AI’a geç</button><button onclick="passwords()">← Parolalar</button>`+lockBtn);
+else show('<h2>'+names[k]+'</h2><p>Yerel demo bilgileri · Gerçek hesaplarınız için kullanmayın.</p><div id="values"></div><div id=msg role=status></div><button class=primary onclick="goDemo('+i+')">Demoya geç</button><button onclick="passwords()">← Parolalar</button>'+lockBtn);
 rows.forEach(([label,value])=>{
  const row=document.createElement('div');row.className='passrow';
  const name=document.createElement('strong');name.textContent=label;
  const out=document.createElement('code');out.textContent='••••••••';
  const toggle=document.createElement('button'),copy=document.createElement('button');
  toggle.textContent='Göster';copy.textContent='Kopyala';
- toggle.onclick=()=>{let hide=toggle.textContent==='Gizle';out.textContent=hide?'••••••••':value;toggle.textContent=hide?'Göster':'Gizle'};
- copy.onclick=async()=>{let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{
+ toggle.onclick=()=>{if(!vault.read())return;let hide=toggle.textContent==='Gizle';out.textContent=hide?'••••••••':value;toggle.textContent=hide?'Göster':'Gizle'};
+ copy.onclick=async()=>{if(!vault.read())return;let ok=false;try{await navigator.clipboard.writeText(value);ok=true}catch{
  const area=document.createElement('textarea');area.value=value;row.append(area);area.select();try{ok=document.execCommand('copy')}catch{}area.remove()}
  if(!row.isConnected)return;
  if(!ok){out.textContent=value;toggle.textContent='Gizle';let r=document.createRange();r.selectNodeContents(out);getSelection().removeAllRanges();getSelection().addRange(r)}
