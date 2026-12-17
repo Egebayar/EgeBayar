@@ -1,4 +1,4 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>NEXUS • Uygulamalarım</title>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="studio-32"><title>NEXUS • Uygulamalarım</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#152f32;--muted:#607071;--paper:#f8f8f4;--line:#dce2de;--mint:#aff3d9;--deep:#0b3439}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -495,7 +495,7 @@ SOFTWARE.
 <section class=workspace><div aria-hidden=true class=signature>Ege Bayar</div><svg class="map" aria-hidden="true" viewBox="0 0 1008 461"><use href="#trmap"/></svg><div class=tools><h2>Projelerim</h2><label class=search><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="Proje ara" aria-label="Proje ara"></label></div>
 <nav><button class=on>Tümü</button><button>Favoriler</button><button>Web</button><button>HTML</button><span id=count></span></nav>
 <div id=grid tabindex="0" role="region" aria-label="Uygulamalar"></div>
-<footer><button onclick="demos()">HTML dosyaları ↓</button></footer>
+<footer><small style="margin-right:auto;opacity:.72;font-size:11px;letter-spacing:.08em">NEXUS · 3.2</small><button onclick="demos()">HTML dosyaları ↓</button></footer>
 </section></main><div id=intro></div><dialog id=box><button class=close onclick="box.close()" aria-label="Kapat">✕</button><div id=detail></div></dialog>
 <script>
 const [intro,grid,q,count,box,detail]=['intro','grid','q','count','box','detail'].map(id=>document.getElementById(id));setTimeout(()=>intro.remove(),1650);intro.innerHTML=document.querySelector('.logo').outerHTML;intro.inert=true;
@@ -544,7 +544,7 @@ function db(write){
  const a=write?os.put(write,'local'):os.get('local');tx.oncomplete=()=>{conn.close();resolve(a.result)};tx.onabort=()=>reject(tx.error)}
  })
 }
-async function commit(next,msg='Değişiklikler bu tarayıcıda kaydedildi.'){
+async function commit(next,msg='Taslak bu tarayıcıda kaydedildi. Diğer cihazlar için Siteye yayınla’ya basın.'){
  if(!vault.read())return vault.ask();
  try{await db({draft:next,origin:activeRevision})}catch{return alert('Kaydedilemedi. Tarayıcı depolama iznini ve boş alanı kontrol edin.')}
  cfg=next;paint();draw();if(panel.open&&vault.read())admin(msg)
@@ -733,18 +733,61 @@ function themePage(){
 }
 const projectFile='https://api.github.com/repos/Egebayar/EgeBayar/contents/web/nexus/index.html';
 async function base64text(txt){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(new Blob([txt]))})}
+function changes(){
+ const diff=(a,b)=>JSON.stringify(a)!==JSON.stringify(b),pending=[];
+ if(diff(cfg.items,released.items))pending.push('Özel projeler');
+ if(diff(cfg.off,released.off)||!!cfg.showRobot!==!!released.showRobot)pending.push('Hazır kartlar');
+ if(diff(cfg.theme,released.theme))pending.push('Görünüm ve düzen');
+ if(safeDraft!==lockbox)pending.push('Şifreli kasa');
+ return pending
+}
+function publishMessage(code,write){
+ return ({401:'GitHub belirteci geçersiz veya süresi dolmuş. Yönetici ID’si burada kullanılamaz.',403:'GitHub erişimi reddetti. Depo yetkisini, Contents → Read and write iznini ve istek sınırını kontrol edin.',404:'Depo veya dal bulunamadı. Belirtecin Egebayar/EgeBayar deposuna erişimini kontrol edin.',409:'GitHub dosyası değişmiş. Yerel yedeğinizi alıp sayfayı yenileyin.',422:'GitHub değişikliği kabul etmedi. Dosya boyutunu ve dal izinlerini kontrol edin.',429:'İstek sınırına ulaşıldı. Biraz sonra tekrar deneyin.'})[code]||('GitHub '+(write?'yazma':'okuma')+' işlemi başarısız oldu ('+code+').')
+}
+async function trackRelease(rev,status,form){
+ if(!form.isConnected)return;
+ for(let i=0;i<12;i++){
+  await new Promise(resolve=>setTimeout(resolve,5000));
+  if(!form.isConnected||!panel.open)return;
+  try{
+   const u=new URL(location.href);u.searchParams.set('v',rev+'-'+i);
+   const response=await fetch(u,{cache:'no-store',credentials:'omit'});
+   if(response.ok&&(await response.text()).includes('<meta name="nx-build" content="'+rev+'">')){
+    status.textContent='Yayında. Yeni sürüm doğrulandı. Diğer cihazlarda sayfayı yenileyin.';
+    const a=document.createElement('a');a.href=u.href;a.textContent='Yayınlanan sürümü aç →';form.append(a);return
+   }
+  }catch{}
+ }
+ status.textContent='GitHub kaydetti ancak Render yayını henüz doğrulanamadı. Biraz sonra sayfayı yenileyin.'
+}
+
 function publishPage(){
- sheet('Siteye yayınla',`${safeDraft!==lockbox?'<div class="note">Şifreli kasa taslağı da gönderilecek. Kasa parolası gönderilmez.</div>':''}<p>Bu tarayıcıdaki ${cfg.items.length} ek proje (gizlenenler dahil), görseller, HTML içerikleri ve görünüm ayarları tüm ziyaretçilere gönderilir. Gizli bilgi içeren dosya yayınlamayın.</p><p>GitHub · Egebayar/EgeBayar · nexus-web</p>
- <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’da belirteç oluştur ↗</a><p>Yalnızca Egebayar/EgeBayar deposunu seçin. Contents iznini Read and write olarak ayarlayın. Belirteci sohbet yoluyla paylaşmayın.</p><form id="pub"  class="editor"><label>GitHub erişim belirteci<input type="password" autocomplete="off" required id="pat"></label><small>Yalnızca bu depoya içerik yazabilen, kısa süreli bir belirteç kullanın. Sadece GitHub’a gönderilir, kaydedilmez.</small>
- <label><input type="checkbox" required>Canlı site düzenini bu sürümle değiştirmeyi onaylıyorum.</label><p id="progress" role="status"></p><button class="primary">GitHub’a gönder ve yayınla</button></form><button onclick="resetLocal()">Yerel değişiklikleri sil ve yayınlananı yükle</button>`);
+ const pending=changes();
+ sheet('Siteye yayınla',`<div class="note">${pending.length?'Yayın bekliyor · '+pending.map(esc).join(' / '):'Bu tarayıcıda gönderilecek bir değişiklik yok. Önce bir değişiklik yapıp Kaydet’e basın.'}</div>${safeDraft!==lockbox?'<div class="note">Şifreli kasa taslağı da gönderilecek. Kasa parolası gönderilmez.</div>':''}<p>Bu tarayıcıdaki ${cfg.items.length} ek proje (gizlenenler dahil), görseller, HTML içerikleri ve görünüm ayarları tüm ziyaretçilere gönderilir. Gizli bilgi içeren dosya yayınlamayın.</p><p>GitHub · Egebayar/EgeBayar · nexus-web</p>
+ <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’da belirteç oluştur ↗</a><p>Yalnızca Egebayar/EgeBayar deposunu seçin. Contents iznini Read and write olarak ayarlayın. Belirteci sohbet yoluyla paylaşmayın.</p><form id="pub"  class="editor"><label>GitHub erişim belirteci · Yönetici ID’sinden farklıdır<input type="password" autocomplete="off" required id="pat"></label><small>Yalnızca bu depoya içerik yazabilen, kısa süreli bir belirteç kullanın. Sadece GitHub’a gönderilir, kaydedilmez.</small>
+ <button type="button" id="readTest">GitHub bağlantısını kontrol et</button><label><input type="checkbox" required>Canlı site düzenini bu sürümle değiştirmeyi onaylıyorum.</label><p id="progress" role="status" style="font-weight:600;overflow-wrap:anywhere"></p><button type="submit" class="primary" ${pending.length?'':'disabled'}>GitHub’a gönder ve yayınla</button></form><button onclick="resetLocal()">Yerel değişiklikleri sil ve yayınlananı yükle</button>`);
  const form=by('pub'),status=by('progress');
+ const probe=by('readTest');
+ probe.onclick=async()=>{
+ if(!vault.read())return;
+ const token=by('pat').value.trim();
+ if(!token||/^\d+$/.test(token)){status.textContent='Bu alan için GitHub erişim belirteci gerekiyor. Altı haneli ID yalnızca panele giriş içindir.';return}
+ probe.disabled=true;status.textContent='GitHub erişimi kontrol ediliyor…';
+ try{
+ const r=await fetch('https://api.github.com/repos/Egebayar/EgeBayar',{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'},cache:'no-store',redirect:'error'});
+ if(!r.ok)throw Error(publishMessage(r.status,false));
+ const info=await r.json();status.textContent=info.permissions?.push===false?'Hesabın bu depoya yazma yetkisi görünmüyor.':'Depoya erişildi. Bu kontrol dosya yazmaz. Yayın için Contents yazma izni gerekir.'
+ }catch(e){status.textContent=e instanceof TypeError?'GitHub bağlantısı kurulamadı. İnternet bağlantısını kontrol edin.':e.message}
+ finally{probe.disabled=false}
+ };
  form.onsubmit=async e=>{
  e.preventDefault();if(!vault.read())return;
+ if(/^\d+$/.test(by('pat').value.trim())){status.textContent='Yönetici ID’si ile yayın yapılamaz. GitHub belirteci gerekiyor.';return}
  const headers={Authorization:'Bearer '+by('pat').value.trim(),Accept:'application/vnd.github.raw+json'};by('pat').value='';
- const send=form.querySelector('button');send.disabled=true;status.textContent='Yayın sürümü kontrol ediliyor…';
+ const send=form.querySelector('button[type=submit]');send.disabled=true;probe.disabled=true;status.textContent='Yayın sürümü kontrol ediliyor…';
  try{
  const r=await fetch(projectFile+'?ref=nexus-web',{headers,cache:'no-store',redirect:'error'});
- if(!r.ok)throw Error('GitHub erişimi alınamadı. Depo yetkisini kontrol edin.');
+ if(!r.ok)throw Error(publishMessage(r.status,false));
  const bytes=await r.arrayBuffer(),src=new TextDecoder().decode(bytes);
  const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\0');
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',await new Blob([prefix,bytes]).arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
@@ -755,15 +798,18 @@ function publishPage(){
  if((localStorage.getItem(safeSlot)||lockbox)!==safeDraft)throw Error('Başka sekmede kasa değişti. Sayfayı yenileyin.');
  const edited=JSON.stringify(cfg)!==JSON.stringify(released);
  const payload=edited?{...cfg,revision:crypto.randomUUID()}:released;
- const next=src.replace(sealMarker,"const lockbox='"+safeDraft+"';").replace(marker,"const deployed='NXCONFIG:"+await base64text(JSON.stringify(payload))+"';");
+ const rev=crypto.randomUUID();
+ const next=src.replace(/<meta name="nx-build" content="[^"]+">/,'<meta name="nx-build" content="'+rev+'">').replace(sealMarker,"const lockbox='"+safeDraft+"';").replace(marker,"const deployed='NXCONFIG:"+await base64text(JSON.stringify(payload))+"';");
  if((!edited&&safeDraft===lockbox)||next===src)throw Error('Bu düzen zaten yayında.');
  if(next.length>18000000)throw Error('Yayın dosyası çok büyük. HTML boyutunu azaltın.');
  const body=JSON.stringify({branch:'nexus-web',sha,message:'Publish NEXUS projects and appearance',content:await base64text(next)});
  if(!form.isConnected||!vault.read()||!panel.open)return;
+ status.textContent='Değişiklikler GitHub’a gönderiliyor…';
  const out=await fetch(projectFile,{method:'PUT',headers:{...headers,Accept:'application/vnd.github+json','Content-Type':'application/json'},body,redirect:'error'});
- if(!out.ok)throw Error('Yayın gönderilemedi. GitHub durum kodu '+out.status);
- status.textContent='GitHub güncellendi. Render dağıtımı tamamlandığında sayfayı yenileyin.'
- }catch(err){status.textContent=err.message;send.disabled=false}
+ if(!out.ok)throw Error(publishMessage(out.status,true));
+ status.textContent='GitHub güncellendi. Render yayını doğrulanıyor…';
+ trackRelease(rev,status,form)
+ }catch(err){status.textContent=err instanceof TypeError?'GitHub ile bağlantı kurulamadı. Ağ veya tarayıcı bağlantısını kontrol edin.':err.message;send.disabled=false;probe.disabled=false}
  }
 }
 async function resetLocal(){if(vault.read()&&confirm('Bu cihazdaki yayınlanmamış değişiklikler silinsin mi?')){await db({usePublished:true});location.reload()}}
@@ -873,7 +919,7 @@ const vault=(()=>{
   return records
  }
  function ask(expired=false){
-  show(`${avatar}<h2>Kullanıcı Girişi</h2><p>${expired?'Oturum sona erdi. Tekrar giriş yapın.':'Yönetim paneli 10 dakika sonra kilitlenir.'}</p><form id="access"><label for="vaultID">Yönetici ID</label><input type="password" id="vaultID" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder="6 haneli ID"><p role="alert" id="problem"></p><button class="primary">Giriş yap</button></form>`);
+  show(`${avatar}<h2>Kullanıcı Girişi</h2><small>Yönetim paneli · 3.2</small><p>${expired?'Oturum sona erdi. Tekrar giriş yapın.':'Yönetim paneli 10 dakika sonra kilitlenir.'}</p><form id="access"><label for="vaultID">Yönetici ID</label><input type="password" id="vaultID" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder="6 haneli ID"><p role="alert" id="problem"></p><button class="primary">Giriş yap</button></form>`);
   panel.scrollTop=0;const form=by('access'),input=by('vaultID');input.focus();
   form.onsubmit=async e=>{
    e.preventDefault();if(input.disabled)return;
@@ -887,7 +933,7 @@ const vault=(()=>{
     records=JSON.parse(new TextDecoder().decode(decoded));deadline=Date.now()+600000;mono=performance.now()+600000;
     timer=setTimeout(lock,600000);admin()
    }catch{
-    if(form.isConnected){by('problem').textContent='Giriş başarısız. ID bilgisini kontrol edin.';input.disabled=false;input.focus()}
+    if(form.isConnected){by('problem').textContent=!crypto.subtle?'Güvenli bağlantı gerekli. HTTPS üzerinden açın.':records?'Panel başlatılamadı. Sayfayı yenileyin.':'Giriş başarısız. ID bilgisini kontrol edin.';input.disabled=false;input.focus()}
    }
   }
  }
