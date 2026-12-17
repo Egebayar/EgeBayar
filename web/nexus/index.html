@@ -324,6 +324,47 @@ body:has(#box.studio[open]){overflow:hidden}
 #box.studio .console svg{fill:none;stroke:currentColor;stroke-width:1.7}
 #box.studio .console .avatar svg{stroke:none}
 #box.studio .wordmark svg{stroke:#ffbe88;stroke-width:4}
+#box.studio{background:#f2f6f6}
+.console .desk{position:relative;isolation:isolate;background:radial-gradient(ellipse at 10% 8%,#e2eeef,transparent 50%),linear-gradient(115deg,#f6f9fa,#edf3f4)}
+.atlasBg{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none;background-image:radial-gradient(#17465a18 .9px,transparent .9px);background-size:23px 23px}
+#box.studio .atlasBg svg{position:absolute;height:auto;color:#15596e}
+#box.studio .atlasBg .turkey{width:53%;left:-5%;top:32%;fill:#21738e14;stroke:#fff;stroke-width:1.2}
+#box.studio .atlasBg .earth{width:54%;top:0;right:-4%;stroke:none;opacity:.19}
+.atlasBg i{position:absolute;font:normal clamp(76px,11vw,185px) Signature,cursive;right:4%;bottom:0;color:#12405a16;transform:rotate(-9deg);white-space:nowrap}
+#box.studio .deskTop{border-color:#10344417}
+.desk .surface,.desk .stat:not(:first-child),#detail .desk .quick button{background:#ffffffde;box-shadow:0 4px 16px #103a4505}
+.rail{background:radial-gradient(ellipse at 15% 108%,#155369,transparent 53%),#092733}
+.report{display:grid;grid-template-columns:minmax(0,1.92fr) minmax(240px,1fr);gap:16px;margin-top:22px}
+.report .surface{margin:0;min-width:0}
+#detail .report h3{margin:0;letter-spacing:-.025em}
+.report header{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.report .tag{font-size:11px;border-radius:20px;padding:4px 10px;background:#e6f4ef;color:#186251;font-weight:600}
+.report .big{font-size:30px;letter-spacing:-1px;display:inline-block;margin:10px 8px 4px 0}
+.report small{color:#516872}
+#detail .report button{width:auto;padding:5px 10px;font-size:12px;background:transparent;border:0;color:#425862;margin:0}
+#detail .report button[aria-pressed=true]{background:#113e4d;color:white}
+#detail .report .periods{display:flex;background:#ecf1f2;padding:3px;border-radius:12px}
+#box.studio .console svg.trend{width:100%;height:auto;display:block;stroke:none;fill:none;overflow:visible}
+.trend text{fill:#5d7480;font:13px system-ui}
+.trend path.trace{stroke:#087c80;stroke-width:3;stroke-dasharray:1;animation:ink 1.1s ease-out}
+@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.ring{width:clamp(128px,12vw,175px);aspect-ratio:1;border-radius:50%;margin:20px auto;display:grid;place-items:center;background:conic-gradient(#123f50 0 56%,#22a298 56% 90%,#ecaa70 90% 100%)}
+.ring div{border-radius:50%;background:#fff;width:73%;height:73%;display:grid;place-content:center;text-align:center;line-height:1.2}
+.ring b{font-size:25px}
+.keyline{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0}
+.keyline b{margin-left:auto}
+.keyline i{width:9px;height:9px;border-radius:50%}
+.footSig{font:normal 44px Signature,cursive;color:#24505b91;text-align:right;margin:23px 12px 0}
+.studio.introDash .rail{animation:railIn .48s ease-out backwards}
+.studio.introDash .deskTop,.studio.introDash .deskContent{animation:liftDash .55s .06s ease-out backwards}
+.studio.introDash .report{animation:liftDash .55s .18s ease-out backwards}
+@keyframes railIn{from{transform:translateX(-24px);opacity:.25}}
+@keyframes liftDash{from{opacity:0;transform:translateY(18px)}}
+#detail .row .liveBadge{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:#096258;padding:4px 8px;background:#e7f5ef;border-radius:15px;flex:0 0 auto;min-width:0}
+#detail .tabs2 button[aria-pressed=true]{background:#103f50;color:white}
+#detail .safeList input{min-width:0}
+@media(max-width:1080px){.report{grid-template-columns:1fr}.ring{width:145px}.ringBox{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}}
+@media(max-width:720px){.report{margin-top:14px}.ring{width:115px}.report .big{font-size:24px}.trend text{font-size:17px}#box.studio .atlasBg .earth{width:90%}#box.studio .atlasBg .turkey{width:95%}.atlasBg i{bottom:8%}.footSig{font-size:36px}}
 </style>
 <!--
 Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
@@ -490,6 +531,7 @@ const preset={items:[],off:[],theme:{}};
 const deployed='NXCONFIG:';
 const decode64=x=>new TextDecoder().decode(Uint8Array.from(atob(x),v=>v.charCodeAt(0)));
 const released=deployed.slice(9)?JSON.parse(decode64(deployed.slice(9))):preset;
+const activeRevision=released.revision||'initial';
 let cfg=released;
 function esc(x){return String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')}
 function webURL(x){try{const u=new URL(x);return u.protocol==='https:'&&!u.username&&!u.password?u.href:''}catch{return ''}}
@@ -504,7 +546,7 @@ function db(write){
 }
 async function commit(next,msg='Değişiklikler bu tarayıcıda kaydedildi.'){
  if(!vault.read())return vault.ask();
- try{await db(next)}catch{return alert('Kaydedilemedi. Tarayıcı depolama iznini ve boş alanı kontrol edin.')}
+ try{await db({draft:next,origin:activeRevision})}catch{return alert('Kaydedilemedi. Tarayıcı depolama iznini ve boş alanı kontrol edin.')}
  cfg=next;paint();draw();if(panel.open&&vault.read())admin(msg)
 }
 function paint(){
@@ -560,16 +602,40 @@ const sections=[
  ['Yedekle','M4 16V21H20V16M12 3V16M7 11L12 16L17 11',()=>backupPage()],
  ['Yayınla','M12 16V3M7 8L12 3L17 8M4 15V21H20V15',()=>publishPage()]
 ];
+const backdrop=`<div class="atlasBg" aria-hidden="true"><svg class="turkey" viewBox="0 0 1008 461"><use href="#trmap"/></svg>
+<svg class="earth" viewBox="0 0 700 330"><defs><pattern id="landDots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.7" fill="currentColor"/></pattern></defs>
+<path fill="url(#landDots)" d="M15 55L67 34 95 42 139 24 157 49 178 53 195 81 168 97 144 130 127 128 127 149 146 161 122 160 98 136 81 126 63 76 30 77 10 93 25 69ZM97 24L152 6 180 29 154 34ZM183 18L239 6 271 18 249 45 218 71 204 48ZM145 162L168 151 197 163 207 178 238 188 228 217 209 230 182 290 180 317 164 297 166 250 155 224 135 201ZM265 55L281 52 284 60 268 62ZM292 84L304 62 311 91 293 98ZM310 110L328 82 342 80 335 59 369 33 387 41 373 61 357 78 388 67 400 50 471 34 493 18 547 27 571 39 623 30 690 49 647 67 629 98 616 74 590 83 592 110 568 113 561 145 530 155 542 189 527 198 509 166 491 151 467 184 457 178 447 144 413 136 432 159 405 175 388 142 353 118 343 130 330 107 302 122 299 109ZM313 128L349 125 385 141 404 182 426 181 398 215 389 244 361 275 346 268 338 225 330 199 296 196 279 177 286 153ZM410 228L421 220 412 253 404 251ZM595 110L609 94 600 124 582 136ZM505 197L531 211 562 217 584 208 602 219 574 227 521 219ZM544 191L563 177 574 201 551 210ZM603 202L647 215 648 231 618 222ZM554 252L587 238 604 224 622 244 637 231 655 272 634 295 608 288 590 276 556 286ZM669 301L687 282 693 286 674 314 662 317Z"/>
+<g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M380 117Q250 -12 140 95M380 117Q496 28 569 124M380 117Q551 102 620 263"/></g><g fill="#086269"><circle cx="380" cy="117" r="7"/><circle cx="140" cy="95" r="5"/><circle cx="569" cy="124" r="5"/><circle cx="620" cy="263" r="5"/></g></svg><i>Ege Bayar</i></div>`;
+function trend(days){
+ const a=[46,73,58,85,119,104,89,123,171,143,132,161,125,149,184,178,137,114,152,163,195,144,128,159,186,164,221,181,194,231].slice(-days);
+ const pts=a.map((v,i)=>[39+502*i/(days-1),205-v*.76]);
+ let path='M'+pts[0];for(let i=1;i<pts.length;i++){const [x,y]=pts[i-1],[u,v]=pts[i],mid=(x+u)/2;path+=' C'+mid+' '+y+' '+mid+' '+v+' '+u+' '+v}
+ return `<header><h3>Ziyaret eğilimi</h3><div class="periods">${[7,30].map(n=>'<button aria-pressed="'+(n===days)+'" onclick="by(\'lines\').innerHTML=trend('+n+')">'+n+' gün</button>').join('')}</div></header><strong class="big">${a.reduce((s,n)=>s+n,0).toLocaleString('tr-TR')}</strong><small>ziyaret</small>
+ <svg class="trend" viewBox="0 0 565 246" role="img" aria-label="Son ${days} gün için örnek ziyaret grafiği"><defs><linearGradient id="fog" x2="0" y2="1"><stop stop-color="#15a29b" stop-opacity=".26"/><stop offset="1" stop-color="#15a29b" stop-opacity=".01"/></linearGradient></defs>
+ ${[0,60,120,180,240].map(n=>'<path d="M39 '+(205-n*.76)+'H543" stroke="#d6e2e6" stroke-dasharray="4 5"/><text x="29" y="'+(209-n*.76)+'" text-anchor="end">'+n+'</text>').join('')}
+ <path d="${path} L541 205H39Z" fill="url(#fog)"/><path class="trace" pathLength="1" d="${path}"/>
+ ${pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="'+(days===7||i===days-1?5:2)+'" fill="#0a8583" stroke="#fff"><title>'+(i+1)+'. gün · '+a[i]+' ziyaret</title></circle>').join('')}
+ ${(days===7?[1,2,3,4,5,6,7]:[1,6,12,18,24,30]).map(n=>'<text x="'+pts[n-1][0]+'" y="232" text-anchor="middle">'+n+'. gün</text>').join('')}</svg><span class="tag">Örnek veri</span>`
+}
+function charts(){return `<div class="report"><section class="surface" id="lines">${trend(7)}</section><section class="surface"><header><h3>Cihaz dağılımı</h3><span class="tag">Örnek veri</span></header><div class="ringBox"><div class="ring"><div><b>%56</b><small>Mobil</small></div></div><div>${['Mobil','Bilgisayar','Tablet'].map((n,i)=>'<div class="keyline"><i style="background:'+['#123f50','#22a298','#ecaa70'][i]+'"></i>'+n+'<b>%'+[56,34,10][i]+'</b></div>').join('')}</div></div></section></div><div class="footSig">Ege Bayar</div>`}
+function builtRows(){
+ return [4,8,5,9,0,1,2,3,7,6].map(i=>{
+ const live=!released.off.includes(i)&&(i!==6||released.showRobot),visible=!hiddenApp(i)&&(i!==6||cfg.showRobot);
+ return `<div class="row" data-live="${live?'yes':'no'}" data-kind="${sources[i]?'html ':''}${url(i)||i===5?'url':''}"><b class="thumb" style="background:#${apps[i][3]};color:white">${esc(apps[i][0][0])}</b><span>${esc(apps[i][0])}<small>${esc(apps[i][1])} · ${visible?'Görünür':'Gizli'}</small></span>${live?'<span class="liveBadge">Yayında</span>':''}<button onclick="openStock(${i})">Aç</button><button onclick="changeStock(${i},true)">${visible?'Gizle':'Göster'}</button></div>`
+ }).join('')
+}
+function openStock(i){if(!vault.read())return; if(i===5)return menus(); if(sources[i])return launch(i);window.open(url(i),'_blank','noopener,noreferrer')}
 function workspace(index,title,body){
+ if(index!==6)sealClose();
  if(!vault.read())return vault.ask();
  const side=sections.map(([label,d],i)=>(['ÇALIŞMA ALANI','','','','KİŞİSELLEŞTİRME','','YÖNETİM','',''][i]?'<small>'+['ÇALIŞMA ALANI','','','','KİŞİSELLEŞTİRME','','YÖNETİM','',''][i]+'</small>':'')+'<button class="'+(i===index?'current':'')+'" onclick="sections['+i+'][2]()">'+glyph(d)+label+'</button>').join('');
- show(`<div class="console"><aside class="rail"><div class="wordmark">${document.querySelector('.hero .logo').innerHTML}</div>${side}</aside><div class="desk"><div class="deskTop"><button onclick="panel.close()">← Siteye dön</button><div class="profile">${avatar}<span>Yönetici</span>${lockBtn}</div></div><div class="deskContent"><div class="eyebrow">NEXUS &nbsp; / &nbsp; YÖNETİM</div><h2>${esc(title)}</h2>${body}</div></div></div>`);
+ show(`<div class="console"><aside class="rail"><div class="wordmark">${document.querySelector('.hero .logo').innerHTML}</div>${side}</aside><div class="desk">${backdrop}<div class="deskTop"><button onclick="panel.close()">← Siteye dön</button><div class="profile">${avatar}<span>Ege Bayar</span>${lockBtn}</div></div><div class="deskContent"><div class="eyebrow">NEXUS &nbsp; / &nbsp; YÖNETİM</div><h2>${esc(title)}</h2>${body}</div></div></div>`);
  panel.scrollTop=0
 }
 function sheet(title,html){workspace(({'Hazır projeler':3,'Görünüm':4,'Siteye yayınla':8,'Projeyi düzenle':1})[title]??2,title,'<div class="surface">'+html+'</div>')}
 const bytesUsed=()=>new Blob([JSON.stringify(cfg)]).size;
 function summaryRows(){
- return cfg.items.map((p,i)=>`<div class="row" data-kind="${p.html?'html':'url'}"><b class="thumb">${picture(p.img)||esc(p.badge||p.name.slice(0,1))}</b><span>${esc(p.name)}<small>${p.html?'HTML dosyası':'Web bağlantısı'} · ${p.hidden?'Gizli':'Görünür'}</small></span><button onclick="moveItem(${i},-1)" aria-label="Yukarı taşı" ${i?'':'disabled'}>↑</button><button onclick="moveItem(${i},1)" aria-label="Aşağı taşı" ${i+1===cfg.items.length?'disabled':''}>↓</button><button onclick="flipItem(${i})">${p.hidden?'Göster':'Gizle'}</button><button onclick="editor(${i})">Düzenle</button><button class="danger" onclick="erase(${i})">Sil</button></div>`).join('')||'<p>Henüz özel proje eklemediniz. Hazır uygulamalarınızı Hazır kartlar bölümünde yönetebilirsiniz.</p>'
+ return cfg.items.map((p,i)=>`<div class="row" data-live="${released.items.some(x=>x.id===p.id&&!x.hidden)?'yes':'no'}" data-kind="${p.html?'html':'url'}"><b class="thumb">${picture(p.img)||esc(p.badge||p.name.slice(0,1))}</b><span>${esc(p.name)}<small>${p.html?'HTML dosyası':'Web bağlantısı'} · ${released.items.some(x=>x.id===p.id&&!x.hidden)?'Yayında':'Yerel'} · ${p.hidden?'Gizli':'Görünür'}</small></span><button onclick="moveItem(${i},-1)" aria-label="Yukarı taşı" ${i?'':'disabled'}>↑</button><button onclick="moveItem(${i},1)" aria-label="Aşağı taşı" ${i+1===cfg.items.length?'disabled':''}>↓</button><button onclick="flipItem(${i})">${p.hidden?'Göster':'Gizle'}</button><button onclick="editor(${i})">Düzenle</button><button class="danger" onclick="erase(${i})">Sil</button></div>`).join('')||'<p>Henüz özel proje eklemediniz. Hazır uygulamalarınızı Hazır kartlar bölümünde yönetebilirsiniz.</p>'
 }
 function admin(msg=''){
  if(!vault.read())return vault.ask();
@@ -577,14 +643,21 @@ function admin(msg=''){
  const metrics=[['Ana sayfa kartları',visible],['Eklediğiniz projeler',cfg.items.length],['Gizli projeler',cfg.off.length+cfg.items.filter(p=>p.hidden).length],['Yerel düzen',bytesUsed()<1024?'1 KB':Math.ceil(bytesUsed()/1024)+' KB']];
  workspace(0,'Genel bakış',`${msg?'<div role="status" class="note">'+esc(msg)+'</div>':''}<div class="stats">${metrics.map(([l,v])=>'<div class="stat"><span>'+l+'</span><strong>'+v+'</strong></div>').join('')}</div>
  <div class="quick">${[2,4,8].map((i,k)=>'<button onclick="sections['+i+'][2]()">'+glyph(sections[i][1])+['Yeni proje ekle','Temayı düzenle','Siteye yayınla'][k]+'</button>').join('')}</div>
- <div class="surface"><div class="sectionTitle"><h3>Özel projeler</h3><button onclick="libraryPage()">Tümünü yönet →</button></div>${summaryRows()}</div>
- <div class="surface"><h3>Yayın durumu</h3><p>${JSON.stringify(cfg)===JSON.stringify(released)?'Bu tarayıcıdaki düzen, sayfa açıldığında yüklenen sürümle aynı.':'Bu tarayıcıda farklı bir düzen var. Tüm ziyaretçilere açmak için Yayınla bölümünü kullanın.'}</p><p>Oturum girişten 10 dakika sonra kilitlenir.</p></div>`)
+ ${charts()}`)
 }
 function libraryPage(){
- workspace(1,'Projeler',`<div class="surface"><div class="sectionTitle"><b>${cfg.items.length} özel proje</b><button class="primary" onclick="editor()">＋ Yeni proje</button></div><input id="findProject" placeholder="Proje ara" type="search"><div class="tabs2"><button onclick="filterRows('')">Tümü</button><button onclick="filterRows('html')">HTML</button><button onclick="filterRows('url')">Web</button></div><div id="customRows">${summaryRows()}</div></div>`);
+ const missing=released.items.filter(p=>!p.hidden&&!cfg.items.some(x=>x.id===p.id));
+ const older=missing.map(p=>'<div class="row" data-kind="'+(p.html?'html':'url')+'" data-live="yes"><span>'+esc(p.name)+'<small>Yerel taslaktan kaldırıldı</small></span><span class="liveBadge">Yayında</span></div>').join('');
+ workspace(1,'Projeler',`<div class="surface"><div class="sectionTitle"><b>Proje arşivi</b><button class="primary" onclick="editor()">＋ Yeni proje</button></div><input id="findProject" placeholder="Ad veya açıklama ile ara" type="search"><div class="tabs2">${[['','Tümü'],['live','Yayında'],['html','HTML'],['url','Web']].map(([v,t])=>'<button data-filter="'+v+'" aria-pressed="'+(!v)+'" onclick="filterRows(this.dataset.filter)">'+t+'</button>').join('')}</div><div id="customRows">${builtRows()}${cfg.items.length?summaryRows():''}${older}</div><p id="noHits" hidden>Aramanıza uyan proje yok.</p></div>`);
  by('findProject').oninput=()=>filterRows()
 }
-function filterRows(kind){const root=by('customRows');if(kind!==undefined)root.dataset.filter=kind;for(let r of root.querySelectorAll('.row'))r.hidden=!!(root.dataset.filter&&root.dataset.filter!==r.dataset.kind)||!norm(r.textContent).includes(norm(by('findProject').value))}
+function filterRows(kind){
+ const root=by('customRows');if(kind!==undefined)root.dataset.filter=kind;
+ const f=root.dataset.filter||'';let hits=0;
+ for(const b of content.querySelectorAll('[data-filter]'))if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.filter===f));
+ for(const r of root.querySelectorAll('.row')){r.hidden=!(f==='live'?r.dataset.live==='yes':!f||r.dataset.kind.includes(f))||!norm(r.textContent).includes(norm(by('findProject').value));if(!r.hidden)hits++}
+ by('noHits').hidden=hits>0
+}
 function flipItem(i){const n=structuredClone(cfg);n.items[i].hidden=!n.items[i].hidden;commit(n)}
 function settings(){
  const t=cfg.theme;
@@ -617,7 +690,7 @@ async function restoreBackup(){
 function moveItem(i,d){const n=structuredClone(cfg);n.items.splice(i+d,0,n.items.splice(i,1)[0]);commit(n)}
 function erase(i){if(vault.read()&&confirm(cfg.items[i].name+' silinsin mi?')){let n=structuredClone(cfg);n.items.splice(i,1);commit(n)}}
 function stock(){sheet('Hazır projeler','<p>Kartları gizleyebilir ve tekrar gösterebilirsiniz.</p>'+apps.map((p,i)=>'<div class="row"><span>'+esc(p[0])+'</span><button onclick="changeStock('+i+')">'+(hiddenApp(i)?'Göster':i===6&&!cfg.showRobot?'Ana sayfaya ekle':'Gizle')+'</button></div>').join(''))}
-async function changeStock(i){let n=structuredClone(cfg);if(i===6&&!n.showRobot)n.showRobot=true;else n.off=hiddenApp(i)?n.off.filter(v=>v!==i):[...n.off,i];await commit(n);if(panel.open&&vault.read())stock()}
+async function changeStock(i,fromList=false){let n=structuredClone(cfg);if(i===6&&!n.showRobot)n.showRobot=true;else n.off=hiddenApp(i)?n.off.filter(v=>v!==i):[...n.off,i];await commit(n);if(panel.open&&vault.read())fromList?libraryPage():stock()}
 function field(label,id,val='',max=45){return `<label>${label}<input id="${id}" maxlength="${max}" value="${esc(val)}"></label>`}
 async function logoData(f){
  if(f.size>5000000||!['image/png','image/jpeg','image/webp'].includes(f.type))throw Error('En fazla 5 MB PNG, JPG veya WebP seçin.');
@@ -661,7 +734,7 @@ function themePage(){
 const projectFile='https://api.github.com/repos/Egebayar/EgeBayar/contents/web/nexus/index.html';
 async function base64text(txt){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(new Blob([txt]))})}
 function publishPage(){
- sheet('Siteye yayınla',`<p>Bu tarayıcıdaki ${cfg.items.length} ek proje, görseller, HTML içerikleri ve görünüm ayarları tüm ziyaretçilere gönderilir. Gizli bilgi içeren dosya yayınlamayın.</p><p>GitHub · Egebayar/EgeBayar · nexus-web</p>
+ sheet('Siteye yayınla',`${safeDraft!==lockbox?'<div class="note">Şifreli kasa taslağı da gönderilecek. Kasa parolası gönderilmez.</div>':''}<p>Bu tarayıcıdaki ${cfg.items.length} ek proje (gizlenenler dahil), görseller, HTML içerikleri ve görünüm ayarları tüm ziyaretçilere gönderilir. Gizli bilgi içeren dosya yayınlamayın.</p><p>GitHub · Egebayar/EgeBayar · nexus-web</p>
  <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">GitHub’da belirteç oluştur ↗</a><p>Yalnızca Egebayar/EgeBayar deposunu seçin. Contents iznini Read and write olarak ayarlayın. Belirteci sohbet yoluyla paylaşmayın.</p><form id="pub"  class="editor"><label>GitHub erişim belirteci<input type="password" autocomplete="off" required id="pat"></label><small>Yalnızca bu depoya içerik yazabilen, kısa süreli bir belirteç kullanın. Sadece GitHub’a gönderilir, kaydedilmez.</small>
  <label><input type="checkbox" required>Canlı site düzenini bu sürümle değiştirmeyi onaylıyorum.</label><p id="progress" role="status"></p><button class="primary">GitHub’a gönder ve yayınla</button></form><button onclick="resetLocal()">Yerel değişiklikleri sil ve yayınlananı yükle</button>`);
  const form=by('pub'),status=by('progress');
@@ -677,8 +750,13 @@ function publishPage(){
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',await new Blob([prefix,bytes]).arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
  const marker="const deployed='"+deployed+"';";
  if(!src.includes(marker))throw Error('Site sürümü değişmiş. Sayfayı yenileyip güncel düzeni kontrol edin.');
- const next=src.replace(marker,"const deployed='NXCONFIG:"+await base64text(JSON.stringify(cfg))+"';");
- if(next===src)throw Error('Bu düzen zaten yayında.');
+ const sealMarker="const lockbox='"+lockbox+"';";
+ if(!src.includes(sealMarker))throw Error('Kasa başka bir cihazdan güncellendi. Önce sayfayı yenileyin.');
+ if((localStorage.getItem(safeSlot)||lockbox)!==safeDraft)throw Error('Başka sekmede kasa değişti. Sayfayı yenileyin.');
+ const edited=JSON.stringify(cfg)!==JSON.stringify(released);
+ const payload=edited?{...cfg,revision:crypto.randomUUID()}:released;
+ const next=src.replace(sealMarker,"const lockbox='"+safeDraft+"';").replace(marker,"const deployed='NXCONFIG:"+await base64text(JSON.stringify(payload))+"';");
+ if((!edited&&safeDraft===lockbox)||next===src)throw Error('Bu düzen zaten yayında.');
  if(next.length>18000000)throw Error('Yayın dosyası çok büyük. HTML boyutunu azaltın.');
  const body=JSON.stringify({branch:'nexus-web',sha,message:'Publish NEXUS projects and appearance',content:await base64text(next)});
  if(!form.isConnected||!vault.read()||!panel.open)return;
@@ -703,7 +781,7 @@ grid.insertAdjacentHTML('beforeend',`<article style="--c:#${c};--d:#${b};--t:#${
 ${actions(i)}<button class="mini run" aria-label="${n} aç" title="${n} aç" onclick="${action}">${glyph(i===9?icons.web:icons.open)}</button></div></article>`)}
 extras(query);count.textContent=grid.children.length+' proje';if(!grid.children.length)grid.textContent=mode==1&&!q.value?'Yıldızla işaretlediğin projeler burada görünür.':'Eşleşen proje yok.';addAdmin(query)}
 const by=id=>document.getElementById(id), panel=by('box'),content=by('detail');
-function show(s){panel.classList.toggle('studio',s.startsWith('<div class="console">'));content.innerHTML=s;if(!panel.open)panel.showModal()}
+function show(s){panel.classList.toggle('introDash',s.startsWith('<div class="console">')&&(!panel.open||!panel.classList.contains('studio')));panel.classList.toggle('studio',s.startsWith('<div class="console">'));content.innerHTML=s;if(!panel.open)panel.showModal()}
 const dayFmt=new Intl.DateTimeFormat('tr-TR',{dateStyle:'full',timeZone:'Europe/Istanbul'}),clockFmt=new Intl.DateTimeFormat('tr-TR',{timeStyle:'medium',hourCycle:'h23',timeZone:'Europe/Istanbul'});
 function tick(){const d=new Date();by('day').textContent=dayFmt.format(d);by('clock').textContent=clockFmt.format(d)}
 tick();setInterval(tick,1000);
@@ -719,12 +797,75 @@ function actions(i){
  return (url(i)&&sources[i]?`<a class="mini" href="${url(i)}" target="_blank" rel="noopener noreferrer" title="Web’de aç" aria-label="${n} web’de aç">${glyph(icons.web)}</a>`:'')+
  (sources[i]?`<button class="mini" onclick="downloadApp(${i})" aria-label="${n} HTML indir" title="HTML indir">${glyph(icons.save)}</button>`:'')
 }
+const lockbox='NXSAFE:';
+const from64=t=>Uint8Array.from(atob(t),x=>x.charCodeAt(0));
+const to64=b=>btoa(Array.from(new Uint8Array(b),x=>String.fromCharCode(x)).join(''));
+let safeDraft=lockbox, safeSession=null;
+const safeSlot='nx.safe.'+(lockbox.slice(7,40)||'initial');
+try{safeDraft=localStorage.getItem(safeSlot)||lockbox}catch{}
+function sealClose(){safeSession=null}
+async function safeKey(text,salt){
+ const basis=await crypto.subtle.importKey('raw',new TextEncoder().encode(text),'PBKDF2',false,['deriveKey']);
+ return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',iterations:1200000,salt},basis,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+}
+async function wrapEntries(key,salt,rows){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),data=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(rows)));
+ return 'NXSAFE:'+to64(iv)+'.'+to64(salt)+'.'+to64(data)
+}
+async function unwrapEntries(text,box){
+ const [iv,salt,ct]=box.slice(7).split('.').map(from64),key=await safeKey(text,salt);
+ const rows=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv},key,ct)));
+ return {key,salt,rows}
+}
+function safePanel(){
+ const pending=safeDraft!==lockbox;
+ return `<section class="surface safeList"><div class="sectionTitle"><h3>Kişisel kasa</h3><button class="primary" onclick="newEntry()">＋ Yeni parola ekle</button></div>
+ <p>${pending?'Bu cihazda yayınlanmamış şifreli kayıtlar var.':'Yeni kayıtlar kasa parolanızla şifrelenir.'} Diğer cihazlarda kullanmak için Yayınla bölümünden gönderin ve dağıtım sonrası sayfayı yenileyin.</p>
+ ${safeSession?safeSession.rows.map((p,i)=>'<div class="row"><span>'+esc(p.label)+'<small>'+esc(p.login)+'</small></span><button onclick="readEntry('+i+')">Aç</button><button onclick="newEntry('+i+')">Düzenle</button><button class="danger" onclick="dropEntry('+i+')">Sil</button></div>').join('')+'<button onclick="sealClose();passwords()">Kasayı kilitle</button>':safeDraft.length>7?'<button onclick="unlockSafe(false)">Kasayı aç</button>':''}
+ ${pending?'<button onclick="publishPage()">Şifreli değişiklikleri yayınla ↗</button>':''}</section>`
+}
+function unlockSafe(add){
+ if(!vault.read())return vault.ask();
+ const init=safeDraft.length===7;
+ workspace(6,init?'Kasa oluştur':'Kasayı aç',`<form class="surface editor" id="unlockForm"><p>${init?'Yeni parolalarınız için en az 16 karakterlik benzersiz bir kasa parolası seçin. Unutursanız kayıtlar kurtarılamaz.':'Kişisel kayıtları açmak için kasa parolanızı girin.'} Yönetici ID’si değişmez.</p><label>Kasa parolası<input type="password" id="master" required minlength="16" autocomplete="off"></label>${init?'<label>Kasa parolasını tekrarla<input id="again" type="password" required autocomplete="off"></label>':''}<p class="bad" id="vaultError" role="alert"></p><button class="primary">${init?'Devam et':'Kasayı aç'}</button><button type="button" onclick="passwords()">Vazgeç</button></form>`);
+ const form=by('unlockForm'),warning=by('vaultError');
+ form.onsubmit=async e=>{
+ e.preventDefault();const pass=by('master').value;
+ if(init&&(pass!==by('again').value||pass.trim().length<16)){warning.textContent='En az 16 karakter girin ve iki parolanın aynı olduğunu kontrol edin.';return}
+ form.reset();warning.textContent='Kontrol ediliyor…';const btn=form.querySelector('button');btn.disabled=true;
+ try{let session;if(init){const salt=crypto.getRandomValues(new Uint8Array(16));session={salt,key:await safeKey(pass,salt),rows:[]}}else session=await unwrapEntries(pass,safeDraft);
+ if(!form.isConnected||!panel.open||!vault.read())return;safeSession=session;add?newEntry():passwords()
+ }catch{warning.textContent='Kasa açılamadı. Parolanızı kontrol edin.';btn.disabled=false}
+ }
+}
+async function saveEntries(rows){
+ const session=safeSession;
+ if(!vault.read()||!session)return;
+ try{const next=await wrapEntries(session.key,session.salt,rows);
+ if(session!==safeSession||!vault.read()||!panel.open)return;
+ if((localStorage.getItem(safeSlot)||lockbox)!==safeDraft)throw Error();
+ localStorage.setItem(safeSlot,next);safeDraft=next;session.rows=rows;passwords()
+ }catch{alert('Kayıt yapılamadı. Başka sekmelerdeki değişiklikleri ve tarayıcı depolamasını kontrol edin.')}
+}
+function newEntry(i=-1){
+ if(!vault.read())return vault.ask();if(!safeSession)return unlockSafe(true);
+ const row=safeSession.rows[i]||{label:'',login:''};
+ workspace(6,i<0?'Yeni parola ekle':'Kaydı düzenle',`<form class="surface editor" id="entryForm">${field('Uygulama veya site','entryName',row.label,60)}${field('Kullanıcı adı · isteğe bağlı','entryLogin',row.login,160)}<label>Parola<input type="password" id="entryPass" maxlength="1024" autocomplete="new-password" ${i<0?'required':'placeholder="Değişmeyecekse boş bırakın"'}></label><p>Kaydet önce bu tarayıcıya şifreli bir taslak yazar. Yayınlama sonrası eski şifreli sürümler GitHub geçmişinde kalabilir.</p><button class="primary">Şifreleyerek kaydet</button><button type="button" onclick="passwords()">Vazgeç</button></form>`);
+ by('entryName').required=true;
+ by('entryForm').onsubmit=e=>{e.preventDefault();if(!vault.read()||!safeSession)return;const label=by('entryName').value.trim();if(!label)return;const list=safeSession.rows.slice();list[i<0?list.length:i]={label,login:by('entryLogin').value.trim(),pass:by('entryPass').value||row.pass};by('entryPass').value='';saveEntries(list)}
+}
+function dropEntry(i){if(vault.read()&&safeSession&&confirm('Bu kayıt yerel kasadan silinsin mi? Diğer cihazlar için ardından yayınlayın.'))saveEntries(safeSession.rows.filter((_,j)=>i!==j))}
+function readEntry(i){if(!vault.read()||!safeSession)return passwords();const p=safeSession.rows[i];
+ workspace(6,p.label,'<section class="surface"><div id="values"></div><p id="msg" role="status"></p><button onclick="passwords()">← Parolalar</button></section>');
+ showValues([...(p.login?[['Kullanıcı adı',p.login]]:[]),['Parola',p.pass]])
+}
+
 const vault=(()=>{
  let records=null,deadline=0,mono=0,timer;
  const unpack64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
  const [salt,iv,data]=["VS7XcCzRQi1tmikf47+Eow==", "LntlZJ2p3JN0x5TV", "EaBGCZZ0Iwv2vg3RqVshbjFlEoQIxuouqcUyi0qFxNtoNC2SDtn99CjmiCYVcUZ94fA1LE65fKvFz6BqHCBpXFGSVRwzkJ+3CIGOS1iBfmh1ti3QrhoBv4N9XDL2zCqNCfApn3zU5GXZwFmdN0lsWewCcNTn5fQuEEH+0L5uIS1KWQvbBLUpNLdn9a4FY2c+lTATKuM+4GTTfJuFeaZYSr3FVykqx0KYRWxAqQEMmWRwqaAyJq8Q+ya0gU0e8sQ+9V6Hx24GCq5X7RpCZIihNyMt34mmgk8UTFp/G4w6hWnZyAo5Z9T3PqvbUapgcKzR/87+oP6FvPk86OuajA5O+j7/n3vg3jQ8OyGp"].map(unpack64);
  function lock(){
-  clearTimeout(timer);records=null;deadline=mono=0;
+  sealClose();clearTimeout(timer);records=null;deadline=mono=0;
   if(panel.open&&by('vaultLock'))ask(true)
  }
  function read(){
@@ -751,20 +892,21 @@ const vault=(()=>{
   }
  }
  window.addEventListener('pagehide',()=>{lock();if(panel.open)panel.close()});
- document.addEventListener('visibilitychange',()=>{read();if(document.hidden&&by('values'))passwords()});
+ document.addEventListener('visibilitychange',()=>{read();if(document.hidden)sealClose();if(document.hidden&&panel.open&&(by('values')||by('entryForm')||by('unlockForm')||content.querySelector('.safeList'))){sealClose();passwords()}});
  window.addEventListener('focus',read);
  return {read,ask,lock}
 })();
 const lockBtn='<button id="vaultLock" onclick="vault.lock()">Şimdi kilitle</button>';
 function passwords(){
- workspace(6,'Parolalar','<div class="surface"><h3>Demo girişleri</h3><p>Bu kodlar yalnızca örnek uygulamalar içindir.</p>'+['EBANK','GİRDAP','VORTEX'].map((n,k)=>'<button class="choose" onclick="credentials('+k+')">'+n+' <span>›</span></button>').join('')+'<h3>Astra AI</h3><p>API anahtarını bu cihazda Astra bağlantı ekranından girebilirsiniz.</p><a href="/astra-ai/index.html#connect" target="_blank" rel="noopener">Bağlantıyı aç ↗</a></div>')
+ workspace(6,'Parolalar',safePanel()+'<div class="surface"><h3>Demo girişleri</h3><p>Bu kodlar yalnızca örnek uygulamalar içindir.</p>'+['EBANK','GİRDAP','VORTEX'].map((n,k)=>'<button class="choose" onclick="credentials('+k+')">'+n+' <span>›</span></button>').join('')+'<h3>Astra AI</h3><p>API anahtarını bu cihazda Astra bağlantı ekranından girebilirsiniz.</p><a href="/astra-ai/index.html#connect" target="_blank" rel="noopener">Bağlantıyı aç ↗</a></div>')
 }
 function goDemo(i){if(!vault.read())return vault.ask();if(!by('screen').hidden && by('appname').textContent===apps[i][0])panel.close();else launch(i)}
 function credentials(k){
 const names=['EBANK','GİRDAP','VORTEX','Astra AI'],i=[3,2,1][k],rows=vault.read()?.[k];
 if(!rows)return vault.ask();
 workspace(6,names[k],'<div class="surface"><p>Yerel demo bilgileri · Gerçek hesaplarınız için kullanmayın.</p><div id="values"></div><div id=msg role=status></div><button class=primary onclick="goDemo('+i+')">Demoya geç</button><button onclick="passwords()">← Parolalar</button></div>');
-rows.forEach(([label,value])=>{
+}
+function showValues(rows){rows.forEach(([label,value])=>{
  const row=document.createElement('div');row.className='passrow';
  const name=document.createElement('strong');name.textContent=label;
  const out=document.createElement('code');out.textContent='••••••••';
@@ -779,7 +921,7 @@ rows.forEach(([label,value])=>{
  row.append(name,out,toggle,copy);by('values').append(row)
 })}
 function launch(i){if(i===4)return location.assign(url(4));return openApp(i,null,sources[i])}
-panel.addEventListener('close',()=>content.replaceChildren());
+panel.addEventListener('close',()=>{sealClose();content.replaceChildren()});
 const prepared=new Map();
 async function unpack(source){
 try{return await new Response(new Blob([Uint8Array.from(atob(files[source]),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).text()}catch{return null}}
@@ -803,7 +945,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.open&&!by('s
 function info(i){if(url(i))return show('<h2>'+apps[i][0]+'</h2>'+link(url(i),'Web’de aç'));if(i===5)return menus();if(i===7)return demos();if(i===4)return astra();launch(i)}
 function webList(){show('<h2>Web bağlantıları</h2><p>Adresler yeni sekmede açılır.</p>'+apps.map((a,i)=>!hiddenApp(i)&&url(i)?link(url(i),a[0]):'').join('')+link('https://egebayar.onrender.com','EgeBayar • Render'))}
 q.oninput=()=>{grid.scrollTop=0;draw()};document.querySelectorAll('nav button').forEach((el,i)=>el.onclick=()=>{document.querySelector('.on').classList.remove('on');el.classList.add('on');mode=i;grid.scrollTop=0;draw()});paint();draw();
-db().then(x=>{if(x&&!x.usePublished){cfg=x;paint();draw()}}).catch(()=>{});
+db().then(x=>{if(x&&!x.usePublished){if(x.draft&&x.origin===activeRevision)cfg=x.draft;else if(!x.draft&&activeRevision==='initial')cfg=x;paint();draw()}}).catch(()=>{});
 let cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function art(t){let w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=w*2||cv.height!=h*2){cv.width=w*2;cv.height=h*2}ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w*.5,h*.5);ctx.rotate(-.38);let r=Math.min(152,w*.238,h*.32);for(let j=0;j<70;j++){let a=j*.09+t*.00032;ctx.beginPath();ctx.ellipse(r*.49*Math.cos(a),r*.42*Math.sin(a),r*.91,r*.45,a*.999,0,Math.PI*2);ctx.strokeStyle='hsla('+(183+j*.32)+',77%,79%,.53)';ctx.lineWidth=.85;ctx.stroke()}if(!still)requestAnimationFrame(art)}art(0);if(still)window.addEventListener("resize",()=>art(0))
 </script></html>
