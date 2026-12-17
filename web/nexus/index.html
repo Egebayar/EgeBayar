@@ -1,4 +1,4 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="0ddf8a16-c59a-4967-959a-3541282047a4"><title>NEXUS • Uygulamalarım</title>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="studio-33"><title>NEXUS • Uygulamalarım</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#152f32;--muted:#607071;--paper:#f8f8f4;--line:#dce2de;--mint:#aff3d9;--deep:#0b3439}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -365,6 +365,23 @@ body:has(#box.studio[open]){overflow:hidden}
 #detail .safeList input{min-width:0}
 @media(max-width:1080px){.report{grid-template-columns:1fr}.ring{width:145px}.ringBox{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}}
 @media(max-width:720px){.report{margin-top:14px}.ring{width:115px}.report .big{font-size:24px}.trend text{font-size:17px}#box.studio .atlasBg .earth{width:90%}#box.studio .atlasBg .turkey{width:95%}.atlasBg i{bottom:8%}.footSig{font-size:36px}}
+.rail .shipTools{border-top:1px solid #ffffff25;margin-top:16px;padding-top:12px}
+#detail .rail #resetLook{color:#f1e6d9;font-size:13px}
+#detail .rail #quickPublish{background:#f7c392;color:#142f39;font-weight:650;justify-content:center;margin:6px 0 12px}
+#detail .rail #quickPublish:hover{background:#ffdaad}
+#detail .rail .shipTools button[hidden]{display:none}
+#detail .rail .shipTools button:disabled{opacity:.6;cursor:wait}
+.shipBox{background:#061f2d80;border:1px solid #b9e0ea33;border-radius:14px;padding:14px;font-size:12px}
+.shipBox>div{display:flex;justify-content:space-between;gap:6px}
+.shipBox output{display:block;color:#c2dce1;line-height:1.5;overflow-wrap:anywhere}
+.shipBox progress{display:block;appearance:none;border:0;border-radius:8px;overflow:hidden;width:100%;height:7px;background:#375461;margin:11px 0}
+.shipBox progress::-webkit-progress-bar{background:#375461}
+.shipBox progress::-webkit-progress-value{background:linear-gradient(90deg,#48b6ad,#9ae6ce);transition:width .45s}
+.shipBox progress::-moz-progress-bar{background:#81e0ca}
+#detail .shipTools #shipToken{text-align:left;padding:9px;font-size:16px;color:#102732}
+#shipAuth{font-size:12px;margin:8px 0}
+#detail .rail .shipTools .shipBox button,#detail .rail #shipAuth button{font-size:12px;background:#ffffff13;justify-content:center;padding:7px;margin-top:8px}
+@media(max-width:720px){.rail .shipTools{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px;padding-top:8px}#detail .rail #quickPublish,#detail .rail #resetLook{margin:0;font-size:12px;justify-content:center}.shipBox,#shipAuth{grid-column:1/-1}.shipBox{padding:9px 12px}.shipBox progress{margin:6px 0}}
 </style>
 <!--
 Copyright 2015 The Great Vibes Pro Project Authors (https://github.com/googlefonts/great-vibes)
@@ -495,7 +512,7 @@ SOFTWARE.
 <section class=workspace><div aria-hidden=true class=signature>Ege Bayar</div><svg class="map" aria-hidden="true" viewBox="0 0 1008 461"><use href="#trmap"/></svg><div class=tools><h2>Projelerim</h2><label class=search><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="Proje ara" aria-label="Proje ara"></label></div>
 <nav><button class=on>Tümü</button><button>Favoriler</button><button>Web</button><button>HTML</button><span id=count></span></nav>
 <div id=grid tabindex="0" role="region" aria-label="Uygulamalar"></div>
-<footer><small style="margin-right:auto;opacity:.72;font-size:11px;letter-spacing:.08em">NEXUS · 3.2</small><button onclick="demos()">HTML dosyaları ↓</button></footer>
+<footer><small style="margin-right:auto;opacity:.72;font-size:11px;letter-spacing:.08em">NEXUS · 3.3</small><button onclick="demos()">HTML dosyaları ↓</button></footer>
 </section></main><div id=intro></div><dialog id=box><button class=close onclick="box.close()" aria-label="Kapat">✕</button><div id=detail></div></dialog>
 <script>
 const [intro,grid,q,count,box,detail]=['intro','grid','q','count','box','detail'].map(id=>document.getElementById(id));setTimeout(()=>intro.remove(),1650);intro.innerHTML=document.querySelector('.logo').outerHTML;intro.inert=true;
@@ -546,6 +563,8 @@ function db(write){
 }
 async function commit(next,msg='Taslak bu tarayıcıda kaydedildi. Diğer cihazlar için Siteye yayınla’ya basın.'){
  if(!vault.read())return vault.ask();
+ if(job.busy||job.step===4)return alert(job.busy?'Yayın işlemi sürüyor.':'Düzenlemeye devam etmek için Canlı sürümü aç düğmesine basın.');
+ stage(0,'Hazır',false);
  try{await db({draft:next,origin:activeRevision})}catch{return alert('Kaydedilemedi. Tarayıcı depolama iznini ve boş alanı kontrol edin.')}
  cfg=next;paint();draw();if(panel.open&&vault.read())admin(msg)
 }
@@ -625,12 +644,50 @@ function builtRows(){
  }).join('')
 }
 function openStock(i){if(!vault.read())return; if(i===5)return menus(); if(sources[i])return launch(i);window.open(url(i),'_blank','noopener,noreferrer')}
+let job={step:0,label:'Hazır',busy:false,rev:''};
+function railTools(){
+ return `<div class="shipTools"><button id="resetLook" onclick="resetLook()">${glyph('M3 4V10H9M3 10A9 9 0 1 1 4 17')}Varsayılana sıfırla</button>
+ <button id="quickPublish" onclick="quickPublish()">${glyph('M3 11L21 3L14 21L11 14L3 11ZM11 14L21 3')}Doğrudan gönder</button>
+ <form hidden id="shipAuth" onsubmit="event.preventDefault();quickPublish()"><label>GitHub erişim belirteci<input id="shipToken" type="password" autocomplete="off" required placeholder="Belirteci girin"></label><button type="submit">Yayını başlat →</button></form>
+ <section class="shipBox" aria-label="Yayın ilerlemesi"><div><b>Yayın ilerlemesi</b><span id="shipCount"></span></div><progress id="shipBar" aria-label="Tamamlanan yayın adımları" max="4" value="0"></progress><output id="shipText" role="status"></output><button id="recheck" hidden onclick="retryCheck()">Yeniden kontrol et</button><button id="viewLive" hidden onclick="location.replace('?v='+job.rev)">Canlı sürümü aç ↗</button></section></div>`
+}
+function syncRail(){
+ if(!by('shipBar'))return;
+ by('shipBar').value=job.step;by('shipCount').textContent=job.step+' / 4';
+ by('shipText').textContent=job.step===0&&!job.busy&&job.label==='Hazır'?(changes().length?'Taslak gönderime hazır':'Bekleyen değişiklik yok'):job.label;
+ by('quickPublish').disabled=by('resetLook').disabled=job.busy||job.step===4;
+ by('recheck').hidden=job.busy||job.step!==3;
+ by('viewLive').hidden=job.step!==4;
+}
+function stage(step,label,busy=true,rev=''){job={step,label,busy,rev};syncRail()}
+function resetLook(){
+ if(!vault.read())return vault.ask();
+ if(job.busy)return;
+ if(!Object.keys(cfg.theme).length)return stage(0,'Görünüm zaten varsayılan ayarlarda.',false);
+ if(!confirm('Renkler, karşılama yazısı ve sayfa düzeni ilk ayarlara dönsün mü? Projeler ve parolalar korunacak. Yayın için ayrıca gönderin.'))return;
+ stage(0,'Hazır',false);return commit({...cfg,theme:{}},'Varsayılan görünüm geri geldi. Tüm cihazlara uygulamak için Doğrudan gönder’i kullanın.')
+}
+function quickPublish(){
+ if(!vault.read())return vault.ask();
+ if(job.busy)return;
+ const pending=changes();
+ if(!pending.length)return stage(0,'Önce bir değişikliği kaydedin.',false);
+ const inline=by('shipToken'),field=by('pat')?.value?by('pat'):inline;
+ if(!field.value.trim()||/^\d+$/.test(field.value.trim())){
+ by('shipAuth').hidden=false;inline.focus();stage(0,'GitHub belirteci gerekli. Yönetici ID’si burada kullanılmaz.',false);return
+ }
+ if(!confirm('Gönderilecek değişiklikler · '+pending.join(', ')+'\nTüm proje dosyaları ve gizlenen kartlar site kaynağında herkese açık olacak. Şifreli kasa varsa o da gönderilecek. Yayınlansın mı?'))return;
+ const token=field.value.trim();field.value='';inline.value='';by('shipAuth').hidden=true;
+ return sendDraft(token,by('progress')||{})
+}
+function retryCheck(){if(!job.busy&&job.rev&&vault.read()){stage(3,'Render kontrol ediliyor…',true,job.rev);trackRelease(job.rev,by('progress')||{})}}
+
 function workspace(index,title,body){
  if(index!==6)sealClose();
  if(!vault.read())return vault.ask();
  const side=sections.map(([label,d],i)=>(['ÇALIŞMA ALANI','','','','KİŞİSELLEŞTİRME','','YÖNETİM','',''][i]?'<small>'+['ÇALIŞMA ALANI','','','','KİŞİSELLEŞTİRME','','YÖNETİM','',''][i]+'</small>':'')+'<button class="'+(i===index?'current':'')+'" onclick="sections['+i+'][2]()">'+glyph(d)+label+'</button>').join('');
- show(`<div class="console"><aside class="rail"><div class="wordmark">${document.querySelector('.hero .logo').innerHTML}</div>${side}</aside><div class="desk">${backdrop}<div class="deskTop"><button onclick="panel.close()">← Siteye dön</button><div class="profile">${avatar}<span>Ege Bayar</span>${lockBtn}</div></div><div class="deskContent"><div class="eyebrow">NEXUS &nbsp; / &nbsp; YÖNETİM</div><h2>${esc(title)}</h2>${body}</div></div></div>`);
- panel.scrollTop=0
+ show(`<div class="console"><aside class="rail"><div class="wordmark">${document.querySelector('.hero .logo').innerHTML}</div>${side}${railTools()}</aside><div class="desk">${backdrop}<div class="deskTop"><button onclick="panel.close()">← Siteye dön</button><div class="profile">${avatar}<span>Ege Bayar</span>${lockBtn}</div></div><div class="deskContent"><div class="eyebrow">NEXUS &nbsp; / &nbsp; YÖNETİM</div><h2>${esc(title)}</h2>${body}</div></div></div>`);
+ panel.scrollTop=0;syncRail()
 }
 function sheet(title,html){workspace(({'Hazır projeler':3,'Görünüm':4,'Siteye yayınla':8,'Projeyi düzenle':1})[title]??2,title,'<div class="surface">'+html+'</div>')}
 const bytesUsed=()=>new Blob([JSON.stringify(cfg)]).size;
@@ -744,21 +801,20 @@ function changes(){
 function publishMessage(code,write){
  return ({401:'GitHub belirteci geçersiz veya süresi dolmuş. Yönetici ID’si burada kullanılamaz.',403:'GitHub erişimi reddetti. Depo yetkisini, Contents → Read and write iznini ve istek sınırını kontrol edin.',404:'Depo veya dal bulunamadı. Belirtecin Egebayar/EgeBayar deposuna erişimini kontrol edin.',409:'GitHub dosyası değişmiş. Yerel yedeğinizi alıp sayfayı yenileyin.',422:'GitHub değişikliği kabul etmedi. Dosya boyutunu ve dal izinlerini kontrol edin.',429:'İstek sınırına ulaşıldı. Biraz sonra tekrar deneyin.'})[code]||('GitHub '+(write?'yazma':'okuma')+' işlemi başarısız oldu ('+code+').')
 }
-async function trackRelease(rev,status,form){
- if(!form.isConnected)return;
+async function trackRelease(rev,status){
  for(let i=0;i<12;i++){
   await new Promise(resolve=>setTimeout(resolve,5000));
-  if(!form.isConnected||!panel.open)return;
+  if(job.rev!==rev)return;
   try{
    const u=new URL(location.href);u.searchParams.set('v',rev+'-'+i);
    const response=await fetch(u,{cache:'no-store',credentials:'omit'});
    if(response.ok&&(await response.text()).includes('<meta name="nx-build" content="'+rev+'">')){
     status.textContent='Yayında. Yeni sürüm doğrulandı. Diğer cihazlarda sayfayı yenileyin.';
-    const a=document.createElement('a');a.href=u.href;a.textContent='Yayınlanan sürümü aç →';form.append(a);return
+    stage(4,'Yayında · Render doğrulandı',false,rev);return
    }
   }catch{}
  }
- status.textContent='GitHub kaydetti ancak Render yayını henüz doğrulanamadı. Biraz sonra sayfayı yenileyin.'
+ status.textContent='GitHub kaydetti ancak Render yayını henüz doğrulanamadı. Biraz sonra sayfayı yenileyin.';stage(3,status.textContent,false,rev)
 }
 
 function publishPage(){
@@ -783,11 +839,22 @@ function publishPage(){
  form.onsubmit=async e=>{
  e.preventDefault();if(!vault.read())return;
  if(/^\d+$/.test(by('pat').value.trim())){status.textContent='Yönetici ID’si ile yayın yapılamaz. GitHub belirteci gerekiyor.';return}
- const headers={Authorization:'Bearer '+by('pat').value.trim(),Accept:'application/vnd.github.raw+json'};by('pat').value='';
- const send=form.querySelector('button[type=submit]');send.disabled=true;probe.disabled=true;status.textContent='Yayın sürümü kontrol ediliyor…';
+ if(job.busy)return;
+ const token=by('pat').value.trim();by('pat').value='';
+ const send=form.querySelector('button[type=submit]');send.disabled=true;probe.disabled=true;
+ await sendDraft(token,status);
+ send.disabled=job.busy;probe.disabled=false
+ }
+}
+async function sendDraft(token,status){
+ if(job.busy||job.step===4||!vault.read())return;
+ const headers={Authorization:'Bearer '+token,Accept:'application/vnd.github.raw+json'};
+ const draft=cfg,sealed=safeDraft;
+ status.textContent='Yayın sürümü kontrol ediliyor…';stage(0,status.textContent);
  try{
  const r=await fetch(projectFile+'?ref=nexus-web',{headers,cache:'no-store',redirect:'error'});
  if(!r.ok)throw Error(publishMessage(r.status,false));
+ stage(1,'GitHub erişimi doğrulandı · Dosya hazırlanıyor');
  const bytes=await r.arrayBuffer(),src=new TextDecoder().decode(bytes);
  const prefix=new TextEncoder().encode('blob '+bytes.byteLength+'\0');
  const sha=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-1',await new Blob([prefix,bytes]).arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
@@ -803,14 +870,14 @@ function publishPage(){
  if((!edited&&safeDraft===lockbox)||next===src)throw Error('Bu düzen zaten yayında.');
  if(next.length>18000000)throw Error('Yayın dosyası çok büyük. HTML boyutunu azaltın.');
  const body=JSON.stringify({branch:'nexus-web',sha,message:'Publish NEXUS projects and appearance',content:await base64text(next)});
- if(!form.isConnected||!vault.read()||!panel.open)return;
+ if(!vault.read()||!panel.open||draft!==cfg||sealed!==safeDraft)throw Error('Gönderim durdu. Oturumu ve taslağı kontrol edin.');
+ stage(2,'Dosya hazır · GitHub’a gönderiliyor…');
  status.textContent='Değişiklikler GitHub’a gönderiliyor…';
  const out=await fetch(projectFile,{method:'PUT',headers:{...headers,Accept:'application/vnd.github+json','Content-Type':'application/json'},body,redirect:'error'});
  if(!out.ok)throw Error(publishMessage(out.status,true));
  status.textContent='GitHub güncellendi. Render yayını doğrulanıyor…';
- trackRelease(rev,status,form)
- }catch(err){status.textContent=err instanceof TypeError?'GitHub ile bağlantı kurulamadı. Ağ veya tarayıcı bağlantısını kontrol edin.':err.message;send.disabled=false;probe.disabled=false}
- }
+ stage(3,'GitHub kaydetti · Render bekleniyor…',true,rev);trackRelease(rev,status)
+ }catch(err){status.textContent=err instanceof TypeError?'GitHub ile bağlantı kurulamadı. Ağ veya tarayıcı bağlantısını kontrol edin.':err.message;stage(job.step,status.textContent,false)}
 }
 async function resetLocal(){if(vault.read()&&confirm('Bu cihazdaki yayınlanmamış değişiklikler silinsin mi?')){await db({usePublished:true});location.reload()}}
 
@@ -885,6 +952,7 @@ function unlockSafe(add){
  }
 }
 async function saveEntries(rows){
+ if(job.busy||job.step===4)return alert('Kayıt için önce yayınlanan sürümü açın.');
  const session=safeSession;
  if(!vault.read()||!session)return;
  try{const next=await wrapEntries(session.key,session.salt,rows);
@@ -919,7 +987,7 @@ const vault=(()=>{
   return records
  }
  function ask(expired=false){
-  show(`${avatar}<h2>Kullanıcı Girişi</h2><small>Yönetim paneli · 3.2</small><p>${expired?'Oturum sona erdi. Tekrar giriş yapın.':'Yönetim paneli 10 dakika sonra kilitlenir.'}</p><form id="access"><label for="vaultID">Yönetici ID</label><input type="password" id="vaultID" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder="6 haneli ID"><p role="alert" id="problem"></p><button class="primary">Giriş yap</button></form>`);
+  show(`${avatar}<h2>Kullanıcı Girişi</h2><small>Yönetim paneli · 3.3</small><p>${expired?'Oturum sona erdi. Tekrar giriş yapın.':'Yönetim paneli 10 dakika sonra kilitlenir.'}</p><form id="access"><label for="vaultID">Yönetici ID</label><input type="password" id="vaultID" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" required placeholder="6 haneli ID"><p role="alert" id="problem"></p><button class="primary">Giriş yap</button></form>`);
   panel.scrollTop=0;const form=by('access'),input=by('vaultID');input.focus();
   form.onsubmit=async e=>{
    e.preventDefault();if(input.disabled)return;
