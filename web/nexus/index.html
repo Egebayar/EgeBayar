@@ -1101,4 +1101,6 @@ let cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),still=matchMedia
 let lastArt=-100;function art(t){if(!still)requestAnimationFrame(art);if(document.hidden||document.body.classList.contains('aurora')||t-lastArt<40)return;lastArt=t;let w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=w*2||cv.height!=h*2){cv.width=w*2;cv.height=h*2}ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w*.5,h*.5);ctx.rotate(-.38);let r=Math.min(152,w*.238,h*.32);for(let j=0;j<70;j++){let a=j*.09+t*.00032;ctx.beginPath();ctx.ellipse(r*.49*Math.cos(a),r*.42*Math.sin(a),r*.91,r*.45,a*.999,0,Math.PI*2);ctx.strokeStyle='hsla('+(183+j*.32)+',77%,79%,.53)';ctx.lineWidth=.85;ctx.stroke()}}art(0);if(still)window.addEventListener("resize",()=>art(0))
 
 if(location.hash==='#admin')setTimeout(()=>{try{admin()}catch(e){}},1200);
+const legacyLaunch=new URLSearchParams(location.search).get('launch');
+if(['3','7','8'].includes(legacyLaunch))setTimeout(()=>{try{launch(Number(legacyLaunch))}catch(e){console.warn('Demo açılamadı',e)}},1300);
 </script></html>
