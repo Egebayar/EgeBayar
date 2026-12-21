@@ -11,7 +11,7 @@ function enter(){
 (()=>{
  const main=document.querySelector('main');
  if(main)main.setAttribute('aria-hidden','true');
- if(matchMedia('(prefers-reduced-motion:reduce)').matches){enter();return}
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)enter();
  const apps=document.getElementById('apps');
  // One listener for all cards instead of one per project.
  if(apps)apps.addEventListener('pointermove',e=>{
