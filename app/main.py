@@ -37,15 +37,18 @@ def health():
             and ">Başla</button>" in source
             and "Geleceğin merkezi." in source
             and "nexus-original-globe-2027.js" in source
+            and 'id="nx-workspace"' in source
+            and 'id="nx-workspace-frame"' in source
             and all((base / file).is_file() for file in files)
         )
     except (OSError, UnicodeError, IndexError):
         complete, cards, wide = False, 0, 0
     return JSONResponse(
         {"status": "ok" if complete else "incomplete",
-         "version": "NEXUS 2027 Original Design 27.6",
+         "version": "NEXUS 2027 Original Design 27.7",
          "project_cards": cards, "wide_cards": wide,
-         "original_entrance": complete},
+         "original_entrance": complete,
+         "same_page_html_workspace": complete},
         status_code=200 if complete else 503,
     )
 
