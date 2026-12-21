@@ -5,7 +5,7 @@
 (()=>{
  const canvas=document.getElementById('g');if(!canvas)return;
  const ctx=canvas.getContext('2d',{alpha:false});if(!ctx)return;
- const rad=Math.PI/180, reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const rad=Math.PI/180, reduced=matchMedia('(prefers-reduced-motion:reduce)').matches, lowPowerDevice=matchMedia('(pointer:coarse)').matches || (navigator.hardwareConcurrency||8)<=4;
  const pt=s=>s.split(' ').map(v=>v.split(',').map(Number));
  const coasts=[
  '-168,66 -140,70 -95,72 -80,73 -60,52 -70,43 -81,31 -80,25 -97,26 -97,18 -83,9 -105,20 -117,32 -124,48 -150,60',
@@ -26,7 +26,7 @@
  const cities=[[139.7,35.7],[-74,40.7],[-.1,51.5],[77.2,28.6],[36.8,-1.3],[-46.6,-23.5],[116.4,39.9]].map(q=>vec(...q));
  const stars=Array.from({length:165},()=>[Math.random(),Math.random(),Math.random()]);
  let W=0,H=0,DPR=1,drag=0,held=null,lastFrame=0,start=performance.now(),scrollPos=0,shown=true,openAmount=0,sunAt=0,lightCache=null;
- const fit=()=>{DPR=Math.min(devicePixelRatio||1,1.4);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};
+ const fit=()=>{DPR=Math.min(devicePixelRatio||1,lowPowerDevice?1.15:1.4);W=innerWidth;H=innerHeight;canvas.width=Math.round(W*DPR);canvas.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0)};
  addEventListener('resize',fit,{passive:true});fit();
  addEventListener('scroll',()=>{scrollPos=scrollY},{passive:true});
  document.addEventListener('visibilitychange',()=>{shown=!document.hidden;if(shown)lastFrame=0});
@@ -40,13 +40,13 @@
   return vec((12-hour)*15,-23.44*Math.cos(2*Math.PI*(day+10)/365));
  };
  function render(now){
-  if(!shown){requestAnimationFrame(render);return}
-  if(!reduced&&now-lastFrame<35){requestAnimationFrame(render);return}
+  if(!shown||document.body.classList.contains('workspace-open')){setTimeout(()=>requestAnimationFrame(render),250);return}
+  if(!reduced&&now-lastFrame<(lowPowerDevice?55:35)){requestAnimationFrame(render);return}
   lastFrame=now;
   const elapsed=reduced?20:(now-start)/1000;
   ctx.clearRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
   const lowPower=scrollPos>H*1.3;
-  if(lowPower&&!reduced){for(let i=0;i<stars.length;i++){const s=stars[i];ctx.fillStyle='rgba(255,255,255,'+(.14+s[2]*.35)+')';ctx.fillRect(s[0]*W,s[1]*H,s[2]*1.3,s[2]*1.3)}requestAnimationFrame(render);return}
+  if(lowPower&&!reduced){for(let i=0;i<stars.length;i++){const s=stars[i];ctx.fillStyle='rgba(255,255,255,'+(.14+s[2]*.35)+')';ctx.fillRect(s[0]*W,s[1]*H,s[2]*1.3,s[2]*1.3)}setTimeout(()=>requestAnimationFrame(render),240);return}
   for(const s of stars){ctx.fillStyle='rgba(255,255,255,'+(.12+s[2]*.40)+')';ctx.fillRect(s[0]*W,s[1]*H,s[2]*1.5,s[2]*1.5)}
   openAmount+=((document.body.classList.contains('in')?1:0)-openAmount)*(reduced?1:.07);
   const r=Math.min(W*.43,H*.31)*(1-openAmount*.3),cx=W*.5,cy=H*(.37-.14*openAmount)-scrollPos*.55;
