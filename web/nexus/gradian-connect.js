@@ -58,7 +58,7 @@
  }
  $('mouseAgentConnect').onclick=()=>{
    const pin=$('mouseAgentPin').value.trim();
-   if(!/^\\d{6}$/.test(pin))return notice('Windows yardımcı kodunu 6 haneli gir.','error');
+   if(!/^\d{6}$/.test(pin))return notice('Windows yardımcı kodunu 6 haneli gir.','error');
    if(mouseAgent){try{mouseAgent.close()}catch{}}
    let w;try{w=new WebSocket('ws://127.0.0.1:8765/')}catch{return notice('Yerel yardımcıya bağlantı başlatılamadı.','error')}
    mouseAgent=w;mouseHelperReady=false;$('mouseHelperState').textContent='Yerel fare yardımcısına bağlanılıyor…';
