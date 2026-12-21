@@ -46,3 +46,39 @@ footer .meta{display:block;margin-top:3px;font-size:11px;color:#5e5e69}
 /* Rendering optimization: offscreen archive cards keep the exact same 250px shape. */
 nav#apps a:nth-child(n+8){content-visibility:auto;contain-intrinsic-size:auto 250px}
 @media(hover:none){nav#apps a{backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}}
+
+/* In-page workspace: no navigation, no original card/layout changes. */
+body.workspace-open{overflow:hidden;overscroll-behavior:contain}
+.nx-workspace[hidden]{display:none!important}
+.nx-workspace{
+ position:fixed;inset:0;z-index:1100;background:#07090e;
+ display:flex;flex-direction:column;overflow:hidden;isolation:isolate;
+ animation:nxWorkspaceIn .19s cubic-bezier(.17,.68,.25,1) both;
+}
+.nx-workspace-toolbar{
+ flex:none;display:flex;align-items:center;gap:16px;
+ min-height:62px;padding:8px max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left));
+ color:#edf1fa;background:linear-gradient(125deg,#141b2a,#0b101a);border-bottom:1px solid #ffffff25;
+ box-shadow:0 6px 24px #0006;
+}
+.nx-workspace-toolbar button{
+ border:1px solid #ffffff35;border-radius:13px;background:#ffffff12;
+ color:#f0f4ff;font-weight:650;font-size:13px;padding:9px 14px;min-height:40px;
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;
+ transition:background .16s,border-color .16s;
+}
+.nx-workspace-toolbar button:hover{background:#ffffff26;border-color:#ffffff65}
+.nx-workspace-title{font-size:15px;line-height:1.2;font-weight:700;letter-spacing:.01em;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-workspace-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+#nx-workspace-status{font-size:11px;color:#a4b4ce}
+#nx-workspace-refresh{font-size:22px;font-weight:400;width:42px;padding:6px}
+.nx-workspace-frame{flex:1;display:block;width:100%;height:100%;min-height:0;border:0;background:#0b101a}
+@keyframes nxWorkspaceIn{from{opacity:.6;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(max-width:600px){
+ .nx-workspace-toolbar{min-height:55px;padding-top:calc(5px + env(safe-area-inset-top));padding-left:12px;padding-right:12px;gap:9px}
+ .nx-workspace-toolbar button{padding:8px 10px;min-height:38px}
+ .nx-workspace-title{font-size:13px}
+ .nx-workspace-right{gap:5px}
+ #nx-workspace-status{display:none}
+}
+@media(prefers-reduced-motion:reduce){.nx-workspace{animation:none}}
