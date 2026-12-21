@@ -1,4 +1,4 @@
-<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="description" content="NEXUS 2027, Türkiye'den dünyaya. Orijinal giriş ve 16 proje."><title>NEXUS 2027</title><link rel="stylesheet" href="nexus-original-2027.css?v=27.6"><body>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="description" content="NEXUS 2027, Türkiye'den dünyaya. Orijinal giriş ve 16 proje."><title>NEXUS 2027</title><link rel="stylesheet" href="nexus-original-2027.css?v=27.7"><body>
 <canvas id="g" aria-label="Türkiye merkezli, gerçek zamanlı gece gündüz gösteren dünya"></canvas>
 <section id="intro"><h1 class="r" style="animation-delay:.45s">NEXUS</h1><p class="r" style="animation-delay:1.05s">2027. Türkiye’den dünyaya.</p><button id="start" class="r" style="animation-delay:1.5s" onclick="enter()">Başla</button></section>
 <main><h2>Geleceğin merkezi.<br>Parmaklarının ucunda.</h2><div id="c"></div><nav id="apps" aria-label="Uygulamalar ve tüm projeler"><a class="w" href="nexus-earth.html"><h3>Earth</h3><p>Dünyayı keşfet.</p><i class="orb"></i></a>
@@ -19,4 +19,12 @@ nexus.başlat(yıl);</i></a>
 <a href="legacy-3.3.html?classic=1&amp;launch=8"><h3>İnsan Bataryası</h3><p>Enerjiye dönüşen fikirler.</p><i class="project-glyph" style="--glow:#7feccb;--shade:#2a9870">ϟ</i></a>
 <a href="https://www.instagram.com/egebayarss/" target="_blank" rel="noopener noreferrer"><h3>Instagram</h3><p>@egebayarss</p><i class="project-glyph" style="--glow:#ff89be;--shade:#ac3982">◎</i></a></nav>
 <footer>Kürede gece ve gündüz, cihazının saatine göre hesaplanır.<br><button onclick="location.reload()">Açılışı yeniden izle</button> · <a href="legacy-3.3.html?classic=1#admin">Yönetim paneli</a> · <a href="gradian-mono-2027.html">Mono tema</a><small class="meta">NEXUS 2027 · Ege Bayar · 16 Proje · Orijinal Tasarım</small></footer></main>
-<script src="nexus-original-2027.js?v=27.6" defer></script><script src="nexus-original-globe-2027.js?v=27.6" defer></script></body></html>
+<section id="nx-workspace" class="nx-workspace" role="dialog" aria-modal="true" aria-label="NEXUS uygulama çalışma alanı" hidden>
+ <header class="nx-workspace-toolbar">
+  <button id="nx-workspace-close" class="nx-workspace-back" type="button" aria-label="NEXUS ana sayfasına dön">← <span>Ana sayfa</span></button>
+  <strong id="nx-workspace-title" class="nx-workspace-title">NEXUS</strong>
+  <div class="nx-workspace-right"><small id="nx-workspace-status" role="status" aria-live="polite"></small><button id="nx-workspace-refresh" type="button" aria-label="Uygulamayı yenile" title="Yenile">↻</button></div>
+ </header>
+ <iframe id="nx-workspace-frame" class="nx-workspace-frame" title="NEXUS uygulaması" allow="fullscreen; display-capture; microphone; camera; clipboard-read; clipboard-write" referrerpolicy="same-origin"></iframe>
+</section>
+<script src="nexus-original-2027.js?v=27.7" defer></script><script src="nexus-original-globe-2027.js?v=27.7" defer></script></body></html>
