@@ -121,7 +121,7 @@ Yerel statik HTTP için taban adres: `http://127.0.0.1:8000/nexus/`.
 |---|---|
 | Winter ana sayfa | `gradian-2027.html` |
 | Mono önizleme | `gradian-mono-2027.html` |
-| Klasik yönetim | `index.html?classic=1` |
+| Klasik yönetim | `legacy-3.3.html?classic=1` |
 | OS | `nexus-os.html` |
 | Earth | `nexus-earth.html` |
 | Studio | `nexus-studio.html` |
