@@ -12,7 +12,7 @@ Bu klasör, NEXUS sitesinin **HTML, CSS, JavaScript, Python, PowerShell kaynakla
 
 | Alan | Ana kaynak dosyaları | Durum |
 |---|---|---|
-| **NEXUS 2027 Gradian Winter** | `web/nexus/gradian-2027.html` | Varsayılan görünüm; kahverengi, 2027 yazısı, kar, Ege Bayar filigranı |
+| **NEXUS 2027 Gradian Winter** | `web/nexus/gradian-2027.html` | Final Stable; siyah tasarım, gece/gündüz dünya ve 17 kart |
 | **Gradian Mono 2027** | `web/nexus/gradian-mono-2027.html` | Yönetim panelinden açılabilen siyah-beyaz önizleme; varsayılan değil |
 | **Klasik NEXUS ve yönetim paneli** | `web/nexus/index.html` | Eski profiller, yönetim, projeler ve gömülü demolar |
 | **6 büyük uygulamanın ortak çerçevesi** | `web/nexus/2027-app.html`, `gradian-apps.js`, `gradian-app-theme.css` | Uygulama seçimi, üst bar, stiller |
@@ -31,7 +31,7 @@ Bu klasör, NEXUS sitesinin **HTML, CSS, JavaScript, Python, PowerShell kaynakla
 2. **En pratik yöntem (Windows):** PowerShell'i arşivin kökünde aç, `powershell -ExecutionPolicy Bypass -File .\tools\Baslat-NEXUS-Lokal.ps1` komutunu çalıştır. Çalıştırma ilkesi değiştirilmez; yalnızca o süreç için baypas edilir.
 3. Alternatif: Arşiv kökünde `python -m http.server 8000 --directory web` çalıştır.
 4. Tarayıcı: **http://127.0.0.1:8000/nexus/gradian-2027.html**
-5. Klasik yönetim: **http://127.0.0.1:8000/nexus/index.html?classic=1**.
+5. Klasik yönetim: **http://127.0.0.1:8000/nexus/legacy-3.3.html?classic=1**.
 6. Siyah-beyaz tema önizlemesi: **http://127.0.0.1:8000/nexus/gradian-mono-2027.html**.
 
 HTML'yi dosya sisteminden `file://` ile açmak bazı uygulamaları bozabilir; yerel HTTP sunucusu önerilir. Çevrimiçi harita, müzik araması, dış CDN'ler ve iki cihaz arası eşleşme internet bağlantısı gerektirebilir.
@@ -41,7 +41,7 @@ HTML'yi dosya sisteminden `file://` ile açmak bazı uygulamaları bozabilir; ye
 - **Yayın 1 — statik:** https://nexus-2027-winter.onrender.com/gradian-2027.html
 - **Yayın 2 — Python/FastAPI:** https://nexus-2027-gradian.onrender.com/nexus/gradian-2027.html
 - **2027 Mono önizlemesi:** https://nexus-2027-winter.onrender.com/gradian-mono-2027.html
-- **Klasik yönetim:** https://nexus-2027-winter.onrender.com/index.html?classic=1
+- **Klasik yönetim:** https://nexus-2027-winter.onrender.com/legacy-3.3.html?classic=1
 - **Kaynak dalı:** https://github.com/Egebayar/EgeBayar/tree/nexus-web
 
 Adresler geçmiş yapılandırmayı anlatır; ileride hizmet adı, özel alan adı veya erişim durumu değişebilir.
