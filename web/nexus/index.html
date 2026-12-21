@@ -1,4 +1,4 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="aurora-41"><title>NEXUS • Uygulamalarım</title>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="aurora-42"><title>NEXUS • Uygulamalarım</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#152f32;--muted:#607071;--paper:#f8f8f4;--line:#dce2de;--mint:#aff3d9;--deep:#0b3439}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -528,7 +528,7 @@ body.aurora:not(:has(#box.studio[open])){overflow-y:auto!important;overflow-x:hi
 #intro.nxletters{animation:fade .35s 1.05s forwards}.letterline span{animation-duration:.72s;animation-delay:calc(var(--i)*45ms)}
 @media(max-width:900px){.aurora .workspace{min-height:0}.aurora .hero{height:auto!important;min-height:0!important}.aurora .orbit{display:grid;max-height:140px;min-height:100px}.aurora .nx-emblem{max-width:170px}}
 @media(prefers-reduced-motion:reduce){.nx-emblem *{animation:none!important}}
-</style><main>
+</style><style id="aurora42">.aurora .nx-emblem .core{display:none}.aurora .workspace{isolation:isolate}.aurora .workspace .signature{display:block;position:absolute;inset:0;top:0;right:0;left:0;bottom:0;transform:none;font-size:0;opacity:1;z-index:-1;overflow:hidden;pointer-events:none}.aurora .workspace .signature:after{content:"Ege Bayar";position:absolute;top:38%;left:50%;transform:translate(-50%,-50%) rotate(-17deg);font:italic clamp(65px,12vw,210px)/1.2 Signature,Georgia,cursive;color:#6858a1;opacity:.17;white-space:nowrap}.aurora .workspace .signature[style*="display: none"]{display:none!important}.aurora #grid article{min-width:0}.aurora .nx-emblem .rings{animation-duration:24s}@media(max-width:560px){.aurora .workspace .signature:after{font-size:19vw}}</style><main>
 <section class=hero><svg class="map" aria-hidden="true" viewBox="0 0 1008 461"><use href="#trmap"/></svg><header><div class=logo><svg viewBox="0 0 32 32"><path d="M4 26V6L20 26M12 6L28 26V6"/></svg>NEXUS</div><time id=clock title="Türkiye saati"></time></header>
 <div class=when><time id=day></time></div><h1>Hoş geldin, <span>Ege Bayar</span></h1>
 <div class=orbit aria-hidden=true><canvas></canvas><svg class="nx-emblem" viewBox="0 0 240 180" aria-hidden="true"><defs><linearGradient id="nx41g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#398fdb"/><stop offset="1" stop-color="#a15ed2"/></linearGradient></defs><g class="rings" fill="none" stroke="url(#nx41g)" stroke-width="1.1" opacity=".65"><ellipse cx="120" cy="90" rx="105" ry="44" transform="rotate(-28 120 90)"/><ellipse cx="120" cy="90" rx="105" ry="44" transform="rotate(32 120 90)"/><ellipse cx="120" cy="90" rx="105" ry="44" transform="rotate(88 120 90)"/><circle cx="215" cy="58" r="4" fill="#7189d8" stroke="none"/><circle cx="45" cy="147" r="3" fill="#b27ad8" stroke="none"/></g><g class="core"><rect x="83" y="53" width="74" height="74" rx="23" fill="#ffffff70" stroke="#fff"/><path d="M99 112V68L141 112V68" stroke="url(#nx41g)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
@@ -537,7 +537,7 @@ body.aurora:not(:has(#box.studio[open])){overflow-y:auto!important;overflow-x:hi
 <section class=workspace><div aria-hidden=true class=signature>Ege Bayar</div><svg class="map" aria-hidden="true" viewBox="0 0 1008 461"><use href="#trmap"/></svg><div class=tools><h2>Projelerim</h2><label class=search><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type=search id=q placeholder="Proje ara" aria-label="Proje ara"></label></div>
 <nav><button class=on>Tümü</button><button>Favoriler</button><button>Web</button><button>HTML</button><span id=count></span></nav>
 <div id=grid tabindex="0" role="region" aria-label="Uygulamalar"></div>
-<footer><small style="margin-right:auto;opacity:.72;font-size:11px;letter-spacing:.08em">NEXUS · 4.0</small><button onclick="demos()">HTML dosyaları ↓</button></footer>
+<footer><small style="margin-right:auto;opacity:.72;font-size:11px;letter-spacing:.08em">NEXUS · 4.2</small><button onclick="demos()">HTML dosyaları ↓</button></footer>
 </section></main><div id=intro></div><dialog id=box><button class=close onclick="box.close()" aria-label="Kapat">✕</button><div id=detail></div></dialog>
 <script>
 const [intro,grid,q,count,box,detail]=['intro','grid','q','count','box','detail'].map(id=>document.getElementById(id));setTimeout(()=>intro.remove(),1650);intro.innerHTML=document.querySelector('.logo').outerHTML;intro.inert=true;
