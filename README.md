@@ -1,44 +1,51 @@
-# NEXUS 2027 · GRADIAN
+# NEXUS 2027 · FINAL STABLE 27.5
 
-**Ege Bayar · NEXUS Dijital Çalışma Alanı**
+**Ege Bayar · Dijital Proje Merkezi**
 
-Bu dal (`nexus-web`), NEXUS 2027 **Gradian Winter 27.4** web sitesini; **Gradian Mono** siyah-beyaz alternatifini; klasik NEXUS 3.3 yönetim panelini; altı büyük uygulamanın HTML, CSS ve JavaScript kodlarını ve Windows Connect fare yardımcısını içerir.
+Bu dal (`nexus-web`), kullanıcının `nexus-2027.html` tasarımından hareketle hazırlanmış **siyah, yıldızlı, gece/gündüz aydınlatmalı ve sürüklenebilir dünya animasyonuna sahip son kararlı NEXUS** sürümüdür.
 
-### Tam Türkçe proje arşivi ve kurulum belgeleri
+### Canlı yayın
 
-**[NEXUS-2027-PAKET/README.md](NEXUS-2027-PAKET/README.md)** ile başla. Altında:
+- **Final Stable (özel yeni Render servisi):** https://nexus-egebayar-qk2o.onrender.com/
+- **Diğer aktif Render statik servisi:** https://nexus-2027-winter.onrender.com/
+- **Python Web Service:** https://nexus-2027-gradian.onrender.com/
 
-- `01-KURULUM-VE-YAYIN.md` — yerel kurulum ve Render
-- `02-MIMARI-VE-DOSYALAR.md` — mimari ve dosyalar
-- `03-16-PROJE-VE-OZELLIKLER.md` — 6 uygulama + 10 diğer proje
-- `04-TEMA-VE-YONETIM.md` — Winter, Mono ve klasik panel
-- `05-GUVENLIK-VERI-VE-SINIRLAR.md` — güvenlik ve teknik sınırlar
-- `DOSYA-ENVANTERI.json` — kaynak ağacının envanteri
+İstenen `nexus-egebayar.onrender.com` adı Render hesabında doğrudan tahsis edilemediğinden yeni servis `nexus-egebayar-qk2o.onrender.com` adresini aldı. Eski adın bir başka hesapta tahsisli olması mümkündür; bu repo tek başına o alan adının yönlendirmesini değiştiremez.
 
-### Hızlı başlatma
+### Ana sayfa
+
+- `web/nexus/index.html` **varsayılan Final Stable**
+- `web/nexus/gradian-2027.html` aynı aktif tasarım
+- `web/nexus/nexus-stable-2027.html` yedek stabil kopya
+- `web/nexus/nexus-stable-2027.css` ve `nexus-stable-2027.js` görünüm, filtre, favori ve yönetim menüsü
+- `web/nexus/nexus-globe-2027.js` optimize edilmiş etkileşimli dünya animasyonu
+- `web/nexus/assets/nexus-os-cover.svg` ve `assets/nexus-connect-cover.svg` özgün uygulama görselleri
+
+### Bütün projeler
+
+**16 proje + yönetim paneli = 17 eşit kart.** Altı özel Gradian uygulaması: NEXUS OS, Earth, Studio, E-Music, Code, Connect. Diğerleri: Astra AI, ETUBE, VORTEX, GİRDAP, EBANK, Menüler, Robotikşeyler, GİRDAP Discord, İnsan Bataryası, Instagram.
+
+### Arşivler
+
+- `web/nexus/legacy-3.3.html?classic=1#admin` — **korunan klasik yönetim paneli**
+- `web/nexus/gradian-winter-2027.html` — Winter 27.4
+- `web/nexus/gradian-mono-2027.html` — Mono siyah-beyaz görünüm
+
+### Yerel çalıştırma
 
 ```powershell
 python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Ardından **http://127.0.0.1:8000/nexus/gradian-2027.html** adresini aç.
+Ardından: `http://127.0.0.1:8000/nexus/`
 
-Python/FastAPI kurulumu için bkz. [kurulum rehberi](NEXUS-2027-PAKET/01-KURULUM-VE-YAYIN.md).
+Python Web Service ile: `pip install -r requirements.txt` sonra `uvicorn app.main:app --host 0.0.0.0 --port 8000`.
 
-### Güncel kaynak ana dosyalar
+### Belgeler
 
-- `web/nexus/gradian-2027.html` — kahverengi kar yağışlı Winter
-- `web/nexus/gradian-mono-2027.html` — siyah-beyaz Mono önizleme
-- `web/nexus/index.html?classic=1` — klasik NEXUS / yönetim paneli
-- `web/nexus/2027-app.html` — altı uygulamanın ortak çerçevesi
-- `web/nexus/gradian-*.js` — uygulama mantığı
-- `app/main.py` — FastAPI sunucusu
-- `web/nexus/NEXUS-Fare-Yardimcisi.ps1` — onaylı Windows fare yardımcısı
+- [Final Stable 27.5 sürüm notları](NEXUS-2027-PAKET/RELEASE-27.5.md)
+- [Tam proje arşivi](NEXUS-2027-PAKET/README.md)
+- [Mimari](NEXUS-2027-PAKET/02-MIMARI-VE-DOSYALAR.md)
+- [Uygulama detayları](NEXUS-2027-PAKET/03-16-PROJE-VE-OZELLIKLER.md)
 
-### ZIP olarak tam kaynak kodu
-
-```text
-https://github.com/Egebayar/EgeBayar/archive/refs/heads/nexus-web.zip
-```
-
-**Not:** ZIP GitHub'daki bu dalda bulunan kaynak dosyaları ve belgeleri içerir. Render hesap ayarları, tokenlar, canlı veri tabanları, tarayıcının yerel kullanıcı verileri veya ayrı projelerin başka depolardaki kodları otomatik olarak dahil değildir.
+**Güvenlik:** Klasik paneldeki istemci taraflı giriş kodu gerçek sunucu kimlik doğrulaması değildir. Kaynak ZIP kullanıcıların tarayıcı verilerini, API anahtarlarını veya harici projelerin tüm depolarını içermez.
