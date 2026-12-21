@@ -9,7 +9,7 @@ app = FastAPI(title="NEXUS", docs_url=None, redoc_url=None, openapi_url=None)
 
 @app.get("/", include_in_schema=False)
 def home():
-    return RedirectResponse("/nexus/index.html", status_code=307)
+    return RedirectResponse("/nexus/gradian-2027.html", status_code=307)
 
 @app.get("/healthz", include_in_schema=False)
 def health():
