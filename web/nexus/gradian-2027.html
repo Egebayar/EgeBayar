@@ -960,9 +960,9 @@ async function resetLocal(){if(vault.read()&&confirm('Bu cihazdaki yayınlanmam�
 function draw(){
 const query=norm(q.value.trim());grid.innerHTML='';
 for(const i of [4,8,10,11,12,13,14,15,5,9,0,1,2,3,7,6]){
-const [n,d,c,b,path]=apps[i]; if(i===4)grid.insertAdjacentHTML("beforeend",'<div class="nx27-heading">DİĞER PROJELERİM <small>10 klasik proje</small></div>');
+const [n,d,c,b,path]=apps[i]; if(i===4&&mode===0&&!query)grid.insertAdjacentHTML("beforeend",'<div class="nx27-heading">DİĞER PROJELERİM <small>10 klasik proje</small></div>');
 /* Keep all original project cards visible in the 2027 edition. */
-if(!labels[i].includes(query)||![true,state[i],url(i),sources[i]][mode])continue;
+if(!labels[i].includes(query)||![true,state[i],url(i),sources[i]||(i>=10&&i<=15)][mode])continue;
 const action=i===4?'location.assign(url(4))':i===9?'openInstagram()':sources[i]?'launch('+i+')':i===5?'menus()':'location.assign(url('+i+'))';
 grid.insertAdjacentHTML('beforeend',`<article data-app="${i}" style="--c:#${c};--d:#${b};--t:#${c}25"><div class="icon ${i===9?'insta':''}">${i===9?instagramMark:i===4?'<svg class="mark" viewBox="0 0 80 80" aria-hidden="true"><path fill="#fff" d="M5 69 32 12Q35 6 41 6H49L21 69Z"/><path fill="#bafaf4" d="M41 6H49L76 69H59L37 18Q34 10 41 6Z"/><path fill="#fff" d="M32 57 38 44H62L66 53Q65 57 59 57Z"/></svg>':glyph(path)}</div>
 <button class=description onclick="${action}"><strong>${n}</strong><small>${d}</small></button>
