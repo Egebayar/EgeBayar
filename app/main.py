@@ -7,11 +7,11 @@ from fastapi.staticfiles import StaticFiles
 WEB = Path(__file__).resolve().parents[1] / "web"
 app = FastAPI(title="NEXUS", docs_url=None, redoc_url=None, openapi_url=None)
 
-@app.get("/", include_in_schema=False)
+@app.api_route("/", methods=["GET", "HEAD"], include_in_schema=False)
 def home():
     return RedirectResponse("/nexus/gradian-2027.html", status_code=307)
 
-@app.get("/healthz", include_in_schema=False)
+@app.api_route("/healthz", methods=["GET", "HEAD"], include_in_schema=False)
 def health():
     return JSONResponse({"status": "ok"})
 
