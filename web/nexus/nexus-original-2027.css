@@ -42,3 +42,7 @@ footer a:hover{text-decoration:underline}
 footer .meta{display:block;margin-top:3px;font-size:11px;color:#5e5e69}
 @media(max-width:760px){nav#apps a,nav#apps a.w{grid-column:1/-1;min-height:250px}main{padding-top:42vh}.preview{width:69%;height:80%}}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}nav#apps a{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Rendering optimization: offscreen archive cards keep the exact same 250px shape. */
+nav#apps a:nth-child(n+8){content-visibility:auto;contain-intrinsic-size:auto 250px}
+@media(hover:none){nav#apps a{backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}}
