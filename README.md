@@ -1,54 +1,44 @@
-# Karekod Oluşturucu
+# NEXUS 2027 · GRADIAN
 
-FastAPI + MongoDB destekli, Türkçe neubrutalist web karekod uygulaması.
+**Ege Bayar · NEXUS Dijital Çalışma Alanı**
 
-## Özellikler
+Bu dal (`nexus-web`), NEXUS 2027 **Gradian Winter 27.4** web sitesini; **Gradian Mono** siyah-beyaz alternatifini; klasik NEXUS 3.3 yönetim panelini; altı büyük uygulamanın HTML, CSS ve JavaScript kodlarını ve Windows Connect fare yardımcısını içerir.
 
-- `POST/GET/PUT/DELETE /api/qrcodes`
-- `GET /api/qrcodes/next-number`
-- `GET /api/qrcodes/by-number/{n}`
-- `GET /api/qrcodes?category=...`
-- QR içeriği: `QR|<no>|<açıklama>`
-- Otomatik artan numara, isterse elle numara girme
-- Oluştur, Tara, Kodlarım, QR Detay ve Düzenle ekranları
-- Kategori chip filtreleri, düzenleme, silme, paylaşma ve PNG indirme
-- Sunucu verisi + cihaz cache + çevrimdışı işlem kuyruğu
+### Tam Türkçe proje arşivi ve kurulum belgeleri
 
-## Çalıştırma
+**[NEXUS-2027-PAKET/README.md](NEXUS-2027-PAKET/README.md)** ile başla. Altında:
 
-Hazır kurulu bağımlılıklarla:
+- `01-KURULUM-VE-YAYIN.md` — yerel kurulum ve Render
+- `02-MIMARI-VE-DOSYALAR.md` — mimari ve dosyalar
+- `03-16-PROJE-VE-OZELLIKLER.md` — 6 uygulama + 10 diğer proje
+- `04-TEMA-VE-YONETIM.md` — Winter, Mono ve klasik panel
+- `05-GUVENLIK-VERI-VE-SINIRLAR.md` — güvenlik ve teknik sınırlar
+- `DOSYA-ENVANTERI.json` — kaynak ağacının envanteri
 
-```powershell
-cd outputs\qr-kod-uygulamasi
-.\run_app.ps1
-```
-
-PowerShell script çalıştırmayı engellerse:
+### Hızlı başlatma
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\run_app.ps1
+python -m http.server 8000 --bind 127.0.0.1 --directory web
 ```
 
-Temiz kurulum yapmak istersen:
+Ardından **http://127.0.0.1:8000/nexus/gradian-2027.html** adresini aç.
 
-```powershell
-cd outputs\qr-kod-uygulamasi
-python -m venv .venv
-.\.venv\Scripts\python -m pip install -r requirements.txt
-$env:MONGO_URL="mongodb://localhost:27017"
-.\.venv\Scripts\python -m uvicorn app.main:app --reload --port 8000
-```
+Python/FastAPI kurulumu için bkz. [kurulum rehberi](NEXUS-2027-PAKET/01-KURULUM-VE-YAYIN.md).
 
-MongoDB yoksa uygulama geliştirme modunda `data/qrcodes.json` dosyasını kullanır.
+### Güncel kaynak ana dosyalar
 
-Tarayıcıda:
+- `web/nexus/gradian-2027.html` — kahverengi kar yağışlı Winter
+- `web/nexus/gradian-mono-2027.html` — siyah-beyaz Mono önizleme
+- `web/nexus/index.html?classic=1` — klasik NEXUS / yönetim paneli
+- `web/nexus/2027-app.html` — altı uygulamanın ortak çerçevesi
+- `web/nexus/gradian-*.js` — uygulama mantığı
+- `app/main.py` — FastAPI sunucusu
+- `web/nexus/NEXUS-Fare-Yardimcisi.ps1` — onaylı Windows fare yardımcısı
+
+### ZIP olarak tam kaynak kodu
 
 ```text
-http://127.0.0.1:8000
+https://github.com/Egebayar/EgeBayar/archive/refs/heads/nexus-web.zip
 ```
 
-## Test
-
-```powershell
-.\run_tests.ps1
-```
+**Not:** ZIP GitHub'daki bu dalda bulunan kaynak dosyaları ve belgeleri içerir. Render hesap ayarları, tokenlar, canlı veri tabanları, tarayıcının yerel kullanıcı verileri veya ayrı projelerin başka depolardaki kodları otomatik olarak dahil değildir.
