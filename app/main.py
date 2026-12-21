@@ -13,38 +13,40 @@ def home():
 
 @app.api_route("/healthz", methods=["GET", "HEAD"], include_in_schema=False)
 def health():
-    """Check that the final NEXUS portal, all project cards and app assets exist."""
+    """Verify exact uploaded NEXUS 2027 design and the 16 linked project cards."""
     base = WEB / "nexus"
-    required = [
-        "index.html", "gradian-2027.html", "nexus-stable-2027.html",
-        "legacy-3.3.html", "gradian-winter-2027.html",
-        "gradian-mono-2027.html",
-        "2027-app.html", "gradian-apps.js", "gradian-app-theme.css",
-        "nexus-globe-2027.js", "nexus-stable-2027.js", "nexus-stable-2027.css",
+    files = [
+        "index.html", "gradian-2027.html", "nexus-original-2027.html",
+        "nexus-original-2027.css", "nexus-original-2027.js",
+        "nexus-original-globe-2027.js", "legacy-3.3.html",
         "assets/nexus-os-cover.svg", "assets/nexus-connect-cover.svg",
+        "2027-app.html", "gradian-apps.js", "gradian-app-theme.css",
         "nexus-os.html", "nexus-earth.html", "nexus-studio.html",
         "e-music.html", "nexus-code.html", "nexus-connect.html",
         "gradian-os.js", "gradian-earth.js", "gradian-studio.js",
         "gradian-music.js", "gradian-code.js", "gradian-connect.js",
     ]
     try:
-        html = (base / "index.html").read_text(encoding="utf-8")
-        apps = html.count('data-type="apps"')
-        web = html.count('data-type="web"')
-        misc = html.count('data-type="html"')
-        ready = (
-            apps == 6 and web == 7 and misc == 4
-            and "NEXUS 2027 · FINAL STABLE" in html
-            and all((base / filename).is_file() for filename in required)
+        source = (base / "index.html").read_text(encoding="utf-8")
+        cards_html = source.split('<nav id="apps"', 1)[1].split("</nav>", 1)[0]
+        cards = cards_html.count("<a ")
+        wide = cards_html.count('class="w"')
+        complete = (
+            cards == 16 and wide == 4
+            and '<section id="intro">' in source
+            and ">Başla</button>" in source
+            and "Geleceğin merkezi." in source
+            and "nexus-original-globe-2027.js" in source
+            and all((base / file).is_file() for file in files)
         )
-    except (OSError, UnicodeError):
-        ready, apps, web, misc = False, 0, 0, 0
+    except (OSError, UnicodeError, IndexError):
+        complete, cards, wide = False, 0, 0
     return JSONResponse(
-        {"status": "ok" if ready else "incomplete",
-         "version": "NEXUS 2027 Final Stable 27.5",
-         "project_cards": apps + web + misc, "apps": apps,
-         "web_projects": web, "html_and_admin": misc},
-        status_code=200 if ready else 503,
+        {"status": "ok" if complete else "incomplete",
+         "version": "NEXUS 2027 Original Design 27.6",
+         "project_cards": cards, "wide_cards": wide,
+         "original_entrance": complete},
+        status_code=200 if complete else 503,
     )
 
 class FreshStaticFiles(StaticFiles):
