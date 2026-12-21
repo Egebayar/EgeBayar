@@ -1,246 +1,265 @@
 {
-  "archive_description": "NEXUS 2027 Gradian Winter 27.4 + Mono 2027 + six apps + legacy 3.3 + docs",
-  "repo": "Egebayar/EgeBayar",
-  "branch": "nexus-web",
-  "created": "2026-12-21",
-  "source_tree_sha": "13c6f41d3fe46f48b5b0c1d4b552db53aa09a551",
-  "note": "Inventory is a snapshot before this manifest was committed, so this JSON file does not list itself.",
-  "file_count_without_manifest": 39,
-  "total_bytes_without_manifest": 1039241,
+  "project": "NEXUS 2027 Gradian Winter 27.4 + Gradian Mono",
+  "archive_date": "2026-12-21",
+  "github_repository": "Egebayar/EgeBayar",
+  "github_branch": "nexus-web",
+  "git_tree_sha": "9abfbd2e6f400c63fa4bb0d47e3b72eaec3919b8",
+  "description": "Exact repository source files in the GitHub branch archive; excluding this manifest from its own entries.",
+  "source_file_count_without_this_manifest": 41,
+  "total_source_bytes_without_this_manifest": 1051984,
+  "groups": {
+    "site": 24,
+    "server": 1,
+    "docs": 8,
+    "tools": 2,
+    "other": 6
+  },
   "files": [
     {
       "path": "NEXUS-2027-PAKET/01-KURULUM-VE-YAYIN.md",
       "bytes": 6250,
-      "git_blob_sha": "073906b5c2c689565646e1706fca45e92af3e646",
+      "sha": "073906b5c2c689565646e1706fca45e92af3e646",
       "group": "docs"
     },
     {
       "path": "NEXUS-2027-PAKET/02-MIMARI-VE-DOSYALAR.md",
       "bytes": 9552,
-      "git_blob_sha": "73ffdeebb34ce5240417c3d01e39c0a6470ee55e",
+      "sha": "73ffdeebb34ce5240417c3d01e39c0a6470ee55e",
       "group": "docs"
     },
     {
       "path": "NEXUS-2027-PAKET/03-16-PROJE-VE-OZELLIKLER.md",
       "bytes": 9045,
-      "git_blob_sha": "f70ec83494eb4aa41f60d7d259ccb25120eb62bc",
+      "sha": "f70ec83494eb4aa41f60d7d259ccb25120eb62bc",
       "group": "docs"
     },
     {
       "path": "NEXUS-2027-PAKET/04-TEMA-VE-YONETIM.md",
       "bytes": 6089,
-      "git_blob_sha": "48462d46380c39c826742d3032ba8e3a14e8a6b6",
+      "sha": "48462d46380c39c826742d3032ba8e3a14e8a6b6",
       "group": "docs"
     },
     {
       "path": "NEXUS-2027-PAKET/05-GUVENLIK-VERI-VE-SINIRLAR.md",
       "bytes": 7051,
-      "git_blob_sha": "c3829a8860df4226194ef0b43ab98b607f7e6644",
+      "sha": "c3829a8860df4226194ef0b43ab98b607f7e6644",
       "group": "docs"
     },
     {
       "path": "NEXUS-2027-PAKET/ESKI-README-KAREKOD.md",
       "bytes": 1411,
-      "git_blob_sha": "8f56c904515794635446d3b4d6bf7f7df819b64a",
+      "sha": "8f56c904515794635446d3b4d6bf7f7df819b64a",
+      "group": "docs"
+    },
+    {
+      "path": "NEXUS-2027-PAKET/PROJE-REHBERI.html",
+      "bytes": 9916,
+      "sha": "c72310d2785d6fbff8ae2d4b665527ed78768d31",
       "group": "docs"
     },
     {
       "path": "NEXUS-2027-PAKET/README.md",
       "bytes": 5403,
-      "git_blob_sha": "0410a8204d5377a68b97ecc6b6e19b0e7e4a3e46",
+      "sha": "0410a8204d5377a68b97ecc6b6e19b0e7e4a3e46",
       "group": "docs"
     },
     {
       "path": "README.md",
       "bytes": 1970,
-      "git_blob_sha": "de68a20af4d2dd4b57de5e73b6909a06a7e79d37",
-      "group": "repo"
+      "sha": "de68a20af4d2dd4b57de5e73b6909a06a7e79d37",
+      "group": "other"
     },
     {
       "path": "app/main.py",
       "bytes": 2148,
-      "git_blob_sha": "9332afb383d1b0b899eddf3182f5990b8a144d8b",
+      "sha": "9332afb383d1b0b899eddf3182f5990b8a144d8b",
       "group": "server"
     },
     {
       "path": "pytest.ini",
       "bytes": 42,
-      "git_blob_sha": "4584de7e860925957a2daa58cfb4de8acc1e4802",
-      "group": "repo"
+      "sha": "4584de7e860925957a2daa58cfb4de8acc1e4802",
+      "group": "other"
     },
     {
       "path": "requirements.txt",
       "bytes": 118,
-      "git_blob_sha": "2ad48a9369849e537884d58d2cc28fc435950baf",
-      "group": "repo"
+      "sha": "2ad48a9369849e537884d58d2cc28fc435950baf",
+      "group": "other"
     },
     {
       "path": "run_app.ps1",
       "bytes": 402,
-      "git_blob_sha": "cfe7417ba960f041350d3274193433785f3990ea",
-      "group": "repo"
+      "sha": "cfe7417ba960f041350d3274193433785f3990ea",
+      "group": "other"
     },
     {
       "path": "run_tests.ps1",
       "bytes": 362,
-      "git_blob_sha": "01eebe70ad5924bdf6054cbcb601d1099b317988",
-      "group": "repo"
+      "sha": "01eebe70ad5924bdf6054cbcb601d1099b317988",
+      "group": "other"
     },
     {
       "path": "tools/Baslat-NEXUS-Lokal.ps1",
       "bytes": 1083,
-      "git_blob_sha": "c8f809abf5ed4cb37f93422d240b0a71305dbf32",
-      "group": "local_tools"
+      "sha": "c8f809abf5ed4cb37f93422d240b0a71305dbf32",
+      "group": "tools"
+    },
+    {
+      "path": "tools/Dogrula-NEXUS-Arsiv.py",
+      "bytes": 2827,
+      "sha": "9dd39ca1281927b07291c538de63fb5d1371f063",
+      "group": "tools"
     },
     {
       "path": "web/astra-ai/index.html",
       "bytes": 20790,
-      "git_blob_sha": "6ead5e108458517cf1517f96e6c37ebdd045bf01",
-      "group": "astra_ai"
+      "sha": "6ead5e108458517cf1517f96e6c37ebdd045bf01",
+      "group": "other"
     },
     {
       "path": "web/nexus/2027-app.html",
       "bytes": 19151,
-      "git_blob_sha": "3003124b492ebf8a5bfb04d32ed3617767e9f4a5",
-      "group": "nexus_site"
+      "sha": "3003124b492ebf8a5bfb04d32ed3617767e9f4a5",
+      "group": "site"
     },
     {
       "path": "web/nexus/NEXUS-Fare-Yardimcisi.ps1",
       "bytes": 6938,
-      "git_blob_sha": "aec36f1b7d24a4b5ae5867038c4f390cb7a0b20e",
-      "group": "nexus_site"
+      "sha": "aec36f1b7d24a4b5ae5867038c4f390cb7a0b20e",
+      "group": "site"
     },
     {
       "path": "web/nexus/apps.html",
       "bytes": 683,
-      "git_blob_sha": "364d313629b861cff914d7b1eff453bebd964577",
-      "group": "nexus_site"
+      "sha": "364d313629b861cff914d7b1eff453bebd964577",
+      "group": "site"
     },
     {
       "path": "web/nexus/apps.js",
       "bytes": 37513,
-      "git_blob_sha": "730116f6f138b184f7651b56c4a2fc11c7fd7f77",
-      "group": "nexus_site"
+      "sha": "730116f6f138b184f7651b56c4a2fc11c7fd7f77",
+      "group": "site"
     },
     {
       "path": "web/nexus/astra-ai/index.html",
       "bytes": 20790,
-      "git_blob_sha": "6ead5e108458517cf1517f96e6c37ebdd045bf01",
-      "group": "nexus_site"
+      "sha": "6ead5e108458517cf1517f96e6c37ebdd045bf01",
+      "group": "site"
     },
     {
       "path": "web/nexus/e-music.html",
       "bytes": 651,
-      "git_blob_sha": "0750a29842c11b5f8117a6cb48b6e16de5ba8cc5",
-      "group": "nexus_site"
+      "sha": "0750a29842c11b5f8117a6cb48b6e16de5ba8cc5",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-2027-theme.css",
       "bytes": 18181,
-      "git_blob_sha": "e338f61f3e6db2b0ef57717d5fe8108859e43832",
-      "group": "nexus_site"
+      "sha": "e338f61f3e6db2b0ef57717d5fe8108859e43832",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-2027-theme.js",
       "bytes": 10947,
-      "git_blob_sha": "87b922ea63564146fd5c2137305e276480c4130b",
-      "group": "nexus_site"
+      "sha": "87b922ea63564146fd5c2137305e276480c4130b",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-2027.html",
       "bytes": 50155,
-      "git_blob_sha": "1367bfc82c93f2dc08ef9bcef3f764eb967f4204",
-      "group": "nexus_site"
+      "sha": "1367bfc82c93f2dc08ef9bcef3f764eb967f4204",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-app-theme.css",
       "bytes": 12630,
-      "git_blob_sha": "54824ff96a881e4473991744dd85b0b5f2c4c728",
-      "group": "nexus_site"
+      "sha": "54824ff96a881e4473991744dd85b0b5f2c4c728",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-apps.js",
       "bytes": 2517,
-      "git_blob_sha": "abefde41b9b94967e4cabf1757c70d0ad15b3531",
-      "group": "nexus_site"
+      "sha": "abefde41b9b94967e4cabf1757c70d0ad15b3531",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-code.js",
       "bytes": 11738,
-      "git_blob_sha": "1e4ffa7e59091cbe1dbb86f3242ca51518793dda",
-      "group": "nexus_site"
+      "sha": "1e4ffa7e59091cbe1dbb86f3242ca51518793dda",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-connect.js",
       "bytes": 28173,
-      "git_blob_sha": "1b1217e594362da6afed813ca378065c6d4bff0e",
-      "group": "nexus_site"
+      "sha": "1b1217e594362da6afed813ca378065c6d4bff0e",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-earth.js",
       "bytes": 9229,
-      "git_blob_sha": "ed93d986925236e085a586db3447605d3dba9b3e",
-      "group": "nexus_site"
+      "sha": "ed93d986925236e085a586db3447605d3dba9b3e",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-mono-2027.html",
       "bytes": 56337,
-      "git_blob_sha": "6beab96468e781336123d3d4a4ed40887713f005",
-      "group": "nexus_site"
+      "sha": "6beab96468e781336123d3d4a4ed40887713f005",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-music.js",
       "bytes": 10967,
-      "git_blob_sha": "a078bf870a03b34e9384b605358ac2a370e4f37a",
-      "group": "nexus_site"
+      "sha": "a078bf870a03b34e9384b605358ac2a370e4f37a",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-os.js",
       "bytes": 12475,
-      "git_blob_sha": "5b1baf8f304339b7c1d21e8533c8c44307c93a0c",
-      "group": "nexus_site"
+      "sha": "5b1baf8f304339b7c1d21e8533c8c44307c93a0c",
+      "group": "site"
     },
     {
       "path": "web/nexus/gradian-studio.js",
       "bytes": 21210,
-      "git_blob_sha": "3a2c3968585b86d6368bac2475b0d0df9ed72927",
-      "group": "nexus_site"
+      "sha": "3a2c3968585b86d6368bac2475b0d0df9ed72927",
+      "group": "site"
     },
     {
       "path": "web/nexus/index.html",
       "bytes": 633950,
-      "git_blob_sha": "10d7bd862752007300421fa841f2c1e13e9f997e",
-      "group": "nexus_site"
+      "sha": "10d7bd862752007300421fa841f2c1e13e9f997e",
+      "group": "site"
     },
     {
       "path": "web/nexus/nexus-code.html",
       "bytes": 654,
-      "git_blob_sha": "573fc56abba767837cd065163c124c9c4727d7f7",
-      "group": "nexus_site"
+      "sha": "573fc56abba767837cd065163c124c9c4727d7f7",
+      "group": "site"
     },
     {
       "path": "web/nexus/nexus-connect.html",
       "bytes": 669,
-      "git_blob_sha": "80b447b061d14d801e67ca9a83dd45edc846b0c5",
-      "group": "nexus_site"
+      "sha": "80b447b061d14d801e67ca9a83dd45edc846b0c5",
+      "group": "site"
     },
     {
       "path": "web/nexus/nexus-earth.html",
       "bytes": 659,
-      "git_blob_sha": "2afb43883975022a2d48a454f38a4c7ee048bc41",
-      "group": "nexus_site"
+      "sha": "2afb43883975022a2d48a454f38a4c7ee048bc41",
+      "group": "site"
     },
     {
       "path": "web/nexus/nexus-os.html",
       "bytes": 644,
-      "git_blob_sha": "b50b72f7e93876642f25a6b387258e1a9a0dfd4f",
-      "group": "nexus_site"
+      "sha": "b50b72f7e93876642f25a6b387258e1a9a0dfd4f",
+      "group": "site"
     },
     {
       "path": "web/nexus/nexus-studio.html",
       "bytes": 664,
-      "git_blob_sha": "d1ccc8c5b46a501f201bd490d671cd31120de794",
-      "group": "nexus_site"
+      "sha": "d1ccc8c5b46a501f201bd490d671cd31120de794",
+      "group": "site"
     }
   ]
 }
