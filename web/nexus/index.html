@@ -527,7 +527,13 @@ apps=[
 ['Robotikşeyler','STEM setleri ve atölyeler','d48846','a85525','M4 7H20V19H4ZM12 7V3M10 3H14M9 12V14M15 12V14M1 11V15M23 11V15','https://www.robotikseyler.com','Mağaza ve HTML tasarımı. Ürün yönetim merkezi taslak aşamasında.'],
 ['GİRDAP Discord','Sunucular ve kanallar','507e96','21465c','M4 4H20V17H4ZM9 21H15M12 17V21M10 8L14 10.5L10 13Z','',''],
 ['İnsan Bataryası','Enerji asistanı','45988b','19665e','M2 6H20V18H2ZM22 10V14M12 8L9 12H14L11 16','',''],
-['Instagram','@egebayarss','f24b75','9935ba','','https://www.instagram.com/egebayarss?jplx=MTE1Y2I2MGVzNXo0Zg%3D%3D&utm_source=qr','']];
+['Instagram','@egebayarss','f24b75','9935ba','','https://www.instagram.com/egebayarss?jplx=MTE1Y2I2MGVzNXo0Zg%3D%3D&utm_source=qr',''],
+["NEXUS OS", "Sanal masaüstü ve pencereler", "329b9b", "185d64", "M3 5H21V17H3ZM8 21H16M12 17V21", "./apps.html#os", ""],
+["NEXUS Earth", "3D dünya ve yer arama", "478ec1", "23486b", "M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2M2 12H22M12 2Q4 12 12 22M12 2Q20 12 12 22", "./apps.html#earth", ""],
+["NEXUS Studio", "Fotoğraf düzenleme", "9a72c6", "56357b", "M12 2L14 8L22 12L14 16L12 22L10 16L2 12L10 8Z", "./apps.html#studio", ""],
+["E-Music", "Yerel müzik ve listeler", "d66f9a", "8f3b60", "M9 18V6L20 3V15M9 18A3 3 0 1 1 6 15A3 3 0 0 1 9 18M20 15A3 3 0 1 1 17 12A3 3 0 0 1 20 15", "./apps.html#music", ""],
+["NEXUS Code", "Canlı HTML, CSS ve JavaScript", "6b82c5", "334b83", "M8 5L2 12L8 19M16 5L22 12L16 19M14 3L10 21", "./apps.html#code", ""],
+["NEXUS Connect", "Cihaz eşleştirme ve dosya aktarımı", "3ca77d", "19674b", "M3 7H21M17 3L21 7L17 11M21 17H3M7 13L3 17L7 21", "./apps.html#connect", ""]];
 let mode=0,state={};try{state=JSON.parse(localStorage.nexus1||'{}')}catch{}
 function save(){try{localStorage.nexus1=JSON.stringify(state)}catch{alert('Değişiklikler yalnızca bu oturumda kalacak.')}}
 function url(i){return apps[i][5]}
@@ -638,7 +644,7 @@ function trend(days){
 }
 function charts(){return `<div class="report"><section class="surface" id="lines">${trend(7)}</section><section class="surface"><header><h3>Cihaz dağılımı</h3><span class="tag">Örnek veri</span></header><div class="ringBox"><div class="ring"><div><b>%56</b><small>Mobil</small></div></div><div>${['Mobil','Bilgisayar','Tablet'].map((n,i)=>'<div class="keyline"><i style="background:'+['#123f50','#22a298','#ecaa70'][i]+'"></i>'+n+'<b>%'+[56,34,10][i]+'</b></div>').join('')}</div></div></section></div><div class="footSig">Ege Bayar</div>`}
 function builtRows(){
- return [4,8,5,9,0,1,2,3,7,6].map(i=>{
+ return [4,8,10,11,12,13,14,15,5,9,0,1,2,3,7,6].map(i=>{
  const live=!released.off.includes(i)&&(i!==6||released.showRobot),visible=!hiddenApp(i)&&(i!==6||cfg.showRobot);
  return `<div class="row" data-live="${live?'yes':'no'}" data-kind="${sources[i]?'html ':''}${url(i)||i===5?'url':''}"><b class="thumb" style="background:#${apps[i][3]};color:white">${esc(apps[i][0][0])}</b><span>${esc(apps[i][0])}<small>${esc(apps[i][1])} · ${visible?'Görünür':'Gizli'}</small></span>${live?'<span class="liveBadge">Yayında</span>':''}<button onclick="openStock(${i})">Aç</button><button onclick="changeStock(${i},true)">${visible?'Gizle':'Göster'}</button></div>`
  }).join('')
@@ -883,7 +889,7 @@ async function resetLocal(){if(vault.read()&&confirm('Bu cihazdaki yayınlanmam�
 
 function draw(){
 const query=norm(q.value.trim());grid.innerHTML='';
-for(const i of [4,8,5,9,0,1,2,3,7,6]){
+for(const i of [4,8,10,11,12,13,14,15,5,9,0,1,2,3,7,6]){
 const [n,d,c,b,path]=apps[i];
 if(hiddenApp(i))continue; if(i===6 && mode===0 && !query&&!cfg.showRobot)continue;
 if(!labels[i].includes(query)||![true,state[i],url(i),sources[i]][mode])continue;
