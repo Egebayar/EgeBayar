@@ -97,6 +97,7 @@
     return true}
    return false;
  }
+ setInterval(()=>{if(mouseHelperReady&&mouseAgent?.readyState===WebSocket.OPEN)try{mouseAgent.send(JSON.stringify({type:'ping'}))}catch{}},20000);
  mouseRefresh();
  const ask=document.createElement('dialog');ask.innerHTML='<h3>Bağlantı isteği</h3><p><b id="requestid"></b> cihazı bağlanmak istiyor.</p><p>Güvenlik doğrulaması: <b id="requestcode"></b>. Bu kişiyi tanımıyorsan reddet.</p><div class="row"><button class="primary" id="acceptConn">✓ Onayla</button><button id="denyConn">Reddet</button></div>';document.body.append(ask);
  const offer=document.createElement('dialog');offer.innerHTML='<h3>Dosya alma izni</h3><p id="offerdetails"></p><div class="row"><button class="primary" id="allowFile">Dosyayı al</button><button id="denyFile">Reddet</button></div>';document.body.append(offer);
