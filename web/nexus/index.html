@@ -1,4 +1,4 @@
-<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="aurora-42"><title>NEXUS • Uygulamalarım</title>
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="nx-build" content="aurora-42"><script id="nx27-bridge">if(!new URLSearchParams(location.search).has("classic"))location.replace("./gradian-2027.html"+location.hash);</script><title>NEXUS • Uygulamalarım</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#152f32;--muted:#607071;--paper:#f8f8f4;--line:#dce2de;--mint:#aff3d9;--deep:#0b3439}
 body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -1099,4 +1099,6 @@ q.oninput=()=>{grid.scrollTop=0;draw()};document.querySelectorAll('nav button').
 db().then(x=>{if(x&&!x.usePublished){if(x.draft&&x.origin===activeRevision)cfg=x.draft;else if(!x.draft&&activeRevision==='initial')cfg=x;paint();draw()}}).catch(()=>{});
 let cv=document.querySelector('canvas'),ctx=cv.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let lastArt=-100;function art(t){if(!still)requestAnimationFrame(art);if(document.hidden||document.body.classList.contains('aurora')||t-lastArt<40)return;lastArt=t;let w=cv.clientWidth,h=cv.clientHeight;if(cv.width!=w*2||cv.height!=h*2){cv.width=w*2;cv.height=h*2}ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,w,h);ctx.translate(w*.5,h*.5);ctx.rotate(-.38);let r=Math.min(152,w*.238,h*.32);for(let j=0;j<70;j++){let a=j*.09+t*.00032;ctx.beginPath();ctx.ellipse(r*.49*Math.cos(a),r*.42*Math.sin(a),r*.91,r*.45,a*.999,0,Math.PI*2);ctx.strokeStyle='hsla('+(183+j*.32)+',77%,79%,.53)';ctx.lineWidth=.85;ctx.stroke()}}art(0);if(still)window.addEventListener("resize",()=>art(0))
+
+if(location.hash==='#admin')setTimeout(()=>{try{admin()}catch(e){}},1200);
 </script></html>
