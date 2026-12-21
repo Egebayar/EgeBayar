@@ -62,7 +62,7 @@
   ctx.fillStyle=glow;ctx.beginPath();ctx.arc(cx,cy,r*1.48,0,2*Math.PI);ctx.fill();
   ctx.beginPath();ctx.arc(cx,cy,r,0,2*Math.PI);ctx.fillStyle='rgba(2,6,16,'+born+')';ctx.fill();
   for(const node of nodes){
-    const v=rotate(node.v);if(v[2]<0)continue;
+    const v=rotate(node.v);if(v[2]<0&&elapsed>=3.8)continue;
     let X=cx+v[0]*r,Y=cy-v[1]*r;
     if(elapsed<3.8){const k=Math.min(1,Math.max(0,(elapsed-node.seed)/2.6)),ease=1-(1-k)**4;X=X*ease+(cx+Math.sin(node.seed*63.7)*W*.67)*(1-ease);Y=Y*ease+(cy+Math.cos(node.seed*49.8)*H*.67)*(1-ease)}
     const lit=node.v[0]*light[0]+node.v[1]*light[1]+node.v[2]*light[2];
