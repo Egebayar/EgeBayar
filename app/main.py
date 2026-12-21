@@ -13,31 +13,38 @@ def home():
 
 @app.api_route("/healthz", methods=["GET", "HEAD"], include_in_schema=False)
 def health():
-    """Verify the actual winter portal and its six app entrypoints before reporting healthy."""
-    hub = WEB / "nexus" / "gradian-2027.html"
-    six = [
+    """Check that the final NEXUS portal, all project cards and app assets exist."""
+    base = WEB / "nexus"
+    required = [
+        "index.html", "gradian-2027.html", "nexus-stable-2027.html",
+        "legacy-3.3.html", "gradian-winter-2027.html",
+        "gradian-mono-2027.html",
+        "2027-app.html", "gradian-apps.js", "gradian-app-theme.css",
+        "nexus-globe-2027.js", "nexus-stable-2027.js", "nexus-stable-2027.css",
+        "assets/nexus-os-cover.svg", "assets/nexus-connect-cover.svg",
         "nexus-os.html", "nexus-earth.html", "nexus-studio.html",
         "e-music.html", "nexus-code.html", "nexus-connect.html",
-    ]
-    modules = [
-        "gradian-apps.js", "gradian-os.js", "gradian-earth.js",
-        "gradian-studio.js", "gradian-music.js", "gradian-code.js",
-        "gradian-connect.js", "2027-app.html",
+        "gradian-os.js", "gradian-earth.js", "gradian-studio.js",
+        "gradian-music.js", "gradian-code.js", "gradian-connect.js",
     ]
     try:
-        source = hub.read_text(encoding="utf-8")
-        cards = source.count('data-kind="app"') + source.count('data-kind="classic"')
-        complete = (
-            6 == source.count('data-kind="app"')
-            and 10 == source.count('data-kind="classic"')
-            and all((WEB / "nexus" / name).is_file() for name in six + modules)
-            and (WEB / "nexus" / "NEXUS-Fare-Yardimcisi.ps1").is_file()
+        html = (base / "index.html").read_text(encoding="utf-8")
+        apps = html.count('data-type="apps"')
+        web = html.count('data-type="web"')
+        misc = html.count('data-type="html"')
+        ready = (
+            apps == 6 and web == 7 and misc == 4
+            and "NEXUS 2027 · FINAL STABLE" in html
+            and all((base / filename).is_file() for filename in required)
         )
     except (OSError, UnicodeError):
-        complete, cards = False, 0
+        ready, apps, web, misc = False, 0, 0, 0
     return JSONResponse(
-        {"status": "ok" if complete else "incomplete", "theme": "2027 Gradian Winter", "cards": cards, "app_files": 6},
-        status_code=200 if complete else 503,
+        {"status": "ok" if ready else "incomplete",
+         "version": "NEXUS 2027 Final Stable 27.5",
+         "project_cards": apps + web + misc, "apps": apps,
+         "web_projects": web, "html_and_admin": misc},
+        status_code=200 if ready else 503,
     )
 
 class FreshStaticFiles(StaticFiles):
