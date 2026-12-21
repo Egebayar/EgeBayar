@@ -1,104 +1,22 @@
-<!doctype html>
-<html lang="tr"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#020306">
-<meta name="description" content="NEXUS 2027 Final Stable: Ege Bayar'ın dijital proje merkezi. Etkileşimli dünya, 16 proje, altı büyük uygulama ve yönetim paneli.">
-<title>NEXUS 2027 · FINAL STABLE</title>
-<link rel="stylesheet" href="nexus-stable-2027.css?v=27.5">
-</head><body>
-<canvas id="g" aria-label="Türkiye merkezli, gündüz gece aydınlatmalı etkileşimli dünya"></canvas><div id="shade" aria-hidden="true"></div>
-<header class="site-top"><div class="top-inner">
-<a class="brand" href="#home" aria-label="NEXUS 2027 ana sayfa"><span class="brand-glyph"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 27V5L21 27M12 5L27 27V5" fill="none" stroke="#0c1431" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>NEXUS</strong><sup>2027 · FINAL</sup></a>
-<nav class="top-actions" aria-label="Üst menü">
-<a class="minor" href="#projects">Projeler</a>
-<a class="minor" href="gradian-mono-2027.html">Mono</a>
-<button id="adminBtn" type="button" aria-haspopup="dialog" aria-controls="adminDialog"><svg viewBox="0 0 24 24"><path d="M12 2l2.2 2.3 3.2-.3.7 3.1L21 9l-1.5 2.9L21 15l-2.9 1.8-.7 3.1-3.2-.3L12 22l-2.2-2.4-3.2.3-.7-3.1L3 15l1.5-3.1L3 9l2.9-1.9.7-3.1 3.2.3z"/><circle cx="12" cy="12" r="3"/></svg> Yönetim</button>
-</nav></div></header>
-<section id="splash" aria-hidden="true"><h1>NEXUS</h1><p>2027. Türkiye’den dünyaya.</p><div class="line"></div></section>
-<main class="page" id="home">
-<section class="hero-copy"><span class="eyebrow">EGE BAYAR · DİJİTAL EVREN</span>
-<h2>Geleceğin merkezi.<br><em>Parmaklarının ucunda.</em></h2>
-<p>Keşfet. Tasarla. Kodla. Bağlan. Tüm projeler tek bir profesyonel çalışma alanında.</p>
-<div id="countdown" aria-live="off"><i></i><span>2027 yükleniyor...</span></div></section>
-<section id="projects" aria-labelledby="projectsTitle">
-<div class="section-top"><div><h2 id="projectsTitle">Tüm projeler</h2><p>Altı özel uygulama, diğer çalışmaların ve yönetim paneli — hepsi aynı düzende.</p></div><span class="stat" id="stats">17 KART · FINAL 27.5</span></div>
-<div class="toolbar">
-<div class="tabs" role="group" aria-label="Proje türü">
-<button data-filter="all" aria-pressed="true">Tümü</button>
-<button data-filter="apps" aria-pressed="false">Uygulamalar</button>
-<button data-filter="web" aria-pressed="false">Web</button>
-<button data-filter="html" aria-pressed="false">HTML</button>
-<button data-filter="fav" aria-pressed="false">★ Favoriler</button>
-</div>
-<label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 5.5 5.5"/></svg><input id="search" type="search" autocomplete="off" placeholder="Proje veya uygulama ara... Ctrl+K" aria-label="Proje ara"></label>
-</div>
-<div class="project-grid" id="grid" aria-live="polite"><article class="card" data-id="earth" data-type="apps" data-search="nexus earth dünyayı keşfet, konumlarını kaydet ve mesafeleri ölç. coğrafya" style="--order:0;--c1:#15356c;--c2:#06254c">
- <a class="card-art" href="nexus-earth.html" aria-label="NEXUS Earth projesini aç"><span class="tag">COĞRAFYA</span><span class="art-sphere" aria-hidden="true"></span></a>
- <div class="card-content"><div class="card-title"><h3>NEXUS Earth</h3><button class="favorite" type="button" aria-label="NEXUS Earth favorilere ekle" aria-pressed="false" data-fav="earth">☆</button></div>
- <p>Dünyayı keşfet, konumlarını kaydet ve mesafeleri ölç.</p><div class="card-foot"><a href="nexus-earth.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">UYGULAMA</span></div></div></article><article class="card" data-id="astra" data-type="web" data-search="astra aı yapay zekâyla yeni fikirler geliştir, araştır ve üret. yapay zekâ" style="--order:1;--c1:#332067;--c2:#17102f">
- <a class="card-art" href="astra-ai/index.html" aria-label="Astra AI projesini aç"><span class="tag">YAPAY ZEKÂ</span><span class="art-ai" aria-hidden="true"></span></a>
- <div class="card-content"><div class="card-title"><h3>Astra AI</h3><button class="favorite" type="button" aria-label="Astra AI favorilere ekle" aria-pressed="false" data-fav="astra">☆</button></div>
- <p>Yapay zekâyla yeni fikirler geliştir, araştır ve üret.</p><div class="card-foot"><a href="astra-ai/index.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="code" data-type="apps" data-search="nexus code html, css, javascript yaz; önizle ve projeni indir. geliştirme" style="--order:2;--c1:#162f65;--c2:#0b172e">
- <a class="card-art" href="nexus-code.html" aria-label="NEXUS Code projesini aç"><span class="tag">GELİŞTİRME</span><span class="art-code" aria-hidden="true"><b>const</b> world = <em>"2027"</em>;<br><b>function</b> create(){<br>&nbsp; return nexus.launch();<br>}</span></a>
- <div class="card-content"><div class="card-title"><h3>NEXUS Code</h3><button class="favorite" type="button" aria-label="NEXUS Code favorilere ekle" aria-pressed="false" data-fav="code">☆</button></div>
- <p>HTML, CSS, JavaScript yaz; önizle ve projeni indir.</p><div class="card-foot"><a href="nexus-code.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">UYGULAMA</span></div></div></article><article class="card" data-id="music" data-type="apps" data-search="e-music şarkı aramaları, listeler ve kişisel müzik oynatıcı. müzik" style="--order:3;--c1:#7e164e;--c2:#360d39">
- <a class="card-art" href="e-music.html" aria-label="E-Music projesini aç"><span class="tag">MÜZİK</span><span class="art-bars" aria-hidden="true"><i style="--n:0;--h:32%"></i><i style="--n:1;--h:49%"></i><i style="--n:2;--h:66%"></i><i style="--n:3;--h:83%"></i><i style="--n:4;--h:20%"></i><i style="--n:5;--h:37%"></i><i style="--n:6;--h:54%"></i><i style="--n:7;--h:71%"></i><i style="--n:8;--h:88%"></i><i style="--n:9;--h:25%"></i><i style="--n:10;--h:42%"></i><i style="--n:11;--h:59%"></i><i style="--n:12;--h:76%"></i><i style="--n:13;--h:93%"></i><i style="--n:14;--h:30%"></i><i style="--n:15;--h:47%"></i><i style="--n:16;--h:64%"></i><i style="--n:17;--h:81%"></i><i style="--n:18;--h:18%"></i><i style="--n:19;--h:35%"></i><i style="--n:20;--h:52%"></i><i style="--n:21;--h:69%"></i><i style="--n:22;--h:86%"></i><i style="--n:23;--h:23%"></i><i style="--n:24;--h:40%"></i></span></a>
- <div class="card-content"><div class="card-title"><h3>E-Music</h3><button class="favorite" type="button" aria-label="E-Music favorilere ekle" aria-pressed="false" data-fav="music">☆</button></div>
- <p>Şarkı aramaları, listeler ve kişisel müzik oynatıcı.</p><div class="card-foot"><a href="e-music.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">UYGULAMA</span></div></div></article><article class="card" data-id="studio" data-type="apps" data-search="nexus studio video, görsel, zaman çizelgesi ve yaratıcı efektler. tasarım" style="--order:4;--c1:#62245d;--c2:#271038">
- <a class="card-art" href="nexus-studio.html" aria-label="NEXUS Studio projesini aç"><span class="tag">TASARIM</span><span class="art-layers" aria-hidden="true"><span></span><span></span><span></span></span></a>
- <div class="card-content"><div class="card-title"><h3>NEXUS Studio</h3><button class="favorite" type="button" aria-label="NEXUS Studio favorilere ekle" aria-pressed="false" data-fav="studio">☆</button></div>
- <p>Video, görsel, zaman çizelgesi ve yaratıcı efektler.</p><div class="card-foot"><a href="nexus-studio.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">UYGULAMA</span></div></div></article><article class="card" data-id="connect" data-type="apps" data-search="nexus connect cihaz eşleştir, ekran paylaş ve izinli erişim sağla. bağlantı" style="--order:5;--c1:#076078;--c2:#092c3f">
- <a class="card-art" href="nexus-connect.html" aria-label="NEXUS Connect projesini aç"><span class="tag">BAĞLANTI</span><img loading="lazy" decoding="async" alt="NEXUS Connect ekran paylaşımı ve fare bağlantısı görseli" src="assets/nexus-connect-cover.svg"></a>
- <div class="card-content"><div class="card-title"><h3>NEXUS Connect</h3><button class="favorite" type="button" aria-label="NEXUS Connect favorilere ekle" aria-pressed="false" data-fav="connect">☆</button></div>
- <p>Cihaz eşleştir, ekran paylaş ve izinli erişim sağla.</p><div class="card-foot"><a href="nexus-connect.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">UYGULAMA</span></div></div></article><article class="card" data-id="os" data-type="apps" data-search="nexus os pencereli masaüstü, dosyalar, notlar ve araçlar. sistem" style="--order:6;--c1:#303ba5;--c2:#151d4f">
- <a class="card-art" href="nexus-os.html" aria-label="NEXUS OS projesini aç"><span class="tag">SİSTEM</span><img loading="lazy" decoding="async" alt="NEXUS OS masaüstü önizleme görseli" src="assets/nexus-os-cover.svg"></a>
- <div class="card-content"><div class="card-title"><h3>NEXUS OS</h3><button class="favorite" type="button" aria-label="NEXUS OS favorilere ekle" aria-pressed="false" data-fav="os">☆</button></div>
- <p>Pencereli masaüstü, dosyalar, notlar ve araçlar.</p><div class="card-foot"><a href="nexus-os.html" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">UYGULAMA</span></div></div></article><article class="card" data-id="etube" data-type="web" data-search="etube video arama ve izleme platformu. video" style="--order:7;--c1:#a52345;--c2:#391323">
- <a class="card-art" href="https://ornate-liger-36d47e.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="ETUBE projesini aç"><span class="tag">VİDEO</span><span class="art-glyph " aria-hidden="true">▶</span></a>
- <div class="card-content"><div class="card-title"><h3>ETUBE</h3><button class="favorite" type="button" aria-label="ETUBE favorilere ekle" aria-pressed="false" data-fav="etube">☆</button></div>
- <p>Video arama ve izleme platformu.</p><div class="card-foot"><a href="https://ornate-liger-36d47e.netlify.app/" class="card-open" target="_blank" rel="noopener noreferrer">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="vortex" data-type="web" data-search="vortex özel mesajlar, gruplar ve sunucular. sohbet" style="--order:8;--c1:#0e6b82;--c2:#102d4e">
- <a class="card-art" href="https://girdap.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="VORTEX projesini aç"><span class="tag">SOHBET</span><span class="art-glyph " aria-hidden="true">◇</span></a>
- <div class="card-content"><div class="card-title"><h3>VORTEX</h3><button class="favorite" type="button" aria-label="VORTEX favorilere ekle" aria-pressed="false" data-fav="vortex">☆</button></div>
- <p>Özel mesajlar, gruplar ve sunucular.</p><div class="card-foot"><a href="https://girdap.onrender.com/" class="card-open" target="_blank" rel="noopener noreferrer">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="girdap" data-type="web" data-search="girdap davet bağlantıları ve yeni nesil mesajlaşma. sohbet" style="--order:9;--c1:#5940b1;--c2:#21205b">
- <a class="card-art" href="https://girdaponrender-v3.onrender.com/" target="_blank" rel="noopener noreferrer" aria-label="GİRDAP projesini aç"><span class="tag">SOHBET</span><span class="art-glyph " aria-hidden="true">◈</span></a>
- <div class="card-content"><div class="card-title"><h3>GİRDAP</h3><button class="favorite" type="button" aria-label="GİRDAP favorilere ekle" aria-pressed="false" data-fav="girdap">☆</button></div>
- <p>Davet bağlantıları ve yeni nesil mesajlaşma.</p><div class="card-foot"><a href="https://girdaponrender-v3.onrender.com/" class="card-open" target="_blank" rel="noopener noreferrer">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="ebank" data-type="html" data-search="ebank dijital cüzdan ve kart arayüzü demosu. html demo" style="--order:10;--c1:#0a775f;--c2:#12394b">
- <a class="card-art" href="legacy-3.3.html?classic=1&amp;launch=3" aria-label="EBANK projesini aç"><span class="tag">HTML DEMO</span><span class="art-glyph " aria-hidden="true">▣</span></a>
- <div class="card-content"><div class="card-title"><h3>EBANK</h3><button class="favorite" type="button" aria-label="EBANK favorilere ekle" aria-pressed="false" data-fav="ebank">☆</button></div>
- <p>Dijital cüzdan ve kart arayüzü demosu.</p><div class="card-foot"><a href="legacy-3.3.html?classic=1&amp;launch=3" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">HTML</span></div></div></article><article class="card" data-id="menus" data-type="web" data-search="menüler burger mühendisi ve ararat terrace menüleri. web tasarım" style="--order:11;--c1:#925b29;--c2:#49311d">
- <a class="card-art" href="https://burgermuhendisi.netlify.app/" target="_blank" rel="noopener noreferrer" aria-label="Menüler projesini aç"><span class="tag">WEB TASARIM</span><span class="art-glyph " aria-hidden="true">☷</span></a>
- <div class="card-content"><div class="card-title"><h3>Menüler</h3><button class="favorite" type="button" aria-label="Menüler favorilere ekle" aria-pressed="false" data-fav="menus">☆</button></div>
- <p>Burger Mühendisi ve Ararat Terrace menüleri.</p><div class="card-foot"><a href="https://burgermuhendisi.netlify.app/" class="card-open" target="_blank" rel="noopener noreferrer">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="robotik" data-type="web" data-search="robotikşeyler stem ve robotik projelerin ürün platformu. eğitim" style="--order:12;--c1:#a76026;--c2:#513018">
- <a class="card-art" href="https://www.robotikseyler.com/" target="_blank" rel="noopener noreferrer" aria-label="Robotikşeyler projesini aç"><span class="tag">EĞİTİM</span><span class="art-glyph " aria-hidden="true">⚙</span></a>
- <div class="card-content"><div class="card-title"><h3>Robotikşeyler</h3><button class="favorite" type="button" aria-label="Robotikşeyler favorilere ekle" aria-pressed="false" data-fav="robotik">☆</button></div>
- <p>STEM ve robotik projelerin ürün platformu.</p><div class="card-foot"><a href="https://www.robotikseyler.com/" class="card-open" target="_blank" rel="noopener noreferrer">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="discord" data-type="html" data-search="girdap discord sunucu ve kanal yapısının tarayıcı demosu. html demo" style="--order:13;--c1:#34569c;--c2:#1a284f">
- <a class="card-art" href="legacy-3.3.html?classic=1&amp;launch=7" aria-label="GİRDAP Discord projesini aç"><span class="tag">HTML DEMO</span><span class="art-glyph " aria-hidden="true">☰</span></a>
- <div class="card-content"><div class="card-title"><h3>GİRDAP Discord</h3><button class="favorite" type="button" aria-label="GİRDAP Discord favorilere ekle" aria-pressed="false" data-fav="discord">☆</button></div>
- <p>Sunucu ve kanal yapısının tarayıcı demosu.</p><div class="card-foot"><a href="legacy-3.3.html?classic=1&amp;launch=7" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">HTML</span></div></div></article><article class="card" data-id="battery" data-type="html" data-search="insan bataryası enerji temalı etkileşimli web projesi. html demo" style="--order:14;--c1:#127a60;--c2:#193b3b">
- <a class="card-art" href="legacy-3.3.html?classic=1&amp;launch=8" aria-label="İnsan Bataryası projesini aç"><span class="tag">HTML DEMO</span><span class="art-glyph " aria-hidden="true">ϟ</span></a>
- <div class="card-content"><div class="card-title"><h3>İnsan Bataryası</h3><button class="favorite" type="button" aria-label="İnsan Bataryası favorilere ekle" aria-pressed="false" data-fav="battery">☆</button></div>
- <p>Enerji temalı etkileşimli web projesi.</p><div class="card-foot"><a href="legacy-3.3.html?classic=1&amp;launch=8" class="card-open">Projeyi aç <span>↗</span></a><span class="card-status">HTML</span></div></div></article><article class="card" data-id="instagram" data-type="web" data-search="ınstagram @egebayarss · sosyal medya çalışmaları. sosyal" style="--order:15;--c1:#8e367f;--c2:#43246a">
- <a class="card-art" href="https://www.instagram.com/egebayarss/" target="_blank" rel="noopener noreferrer" aria-label="Instagram projesini aç"><span class="tag">SOSYAL</span><span class="art-glyph " aria-hidden="true">◎</span></a>
- <div class="card-content"><div class="card-title"><h3>Instagram</h3><button class="favorite" type="button" aria-label="Instagram favorilere ekle" aria-pressed="false" data-fav="instagram">☆</button></div>
- <p>@egebayarss · Sosyal medya çalışmaları.</p><div class="card-foot"><a href="https://www.instagram.com/egebayarss/" class="card-open" target="_blank" rel="noopener noreferrer">Projeyi aç <span>↗</span></a><span class="card-status">WEB</span></div></div></article><article class="card" data-id="admin" data-type="html" data-search="yönetim paneli projeler, görünüm, sürümler, parolalar ve yayın araçları. yönetim" style="--order:16;--c1:#3c4b60;--c2:#161c2a">
- <a class="card-art" href="legacy-3.3.html?classic=1#admin" aria-label="Yönetim Paneli projesini aç"><span class="tag">YÖNETİM</span><span class="art-glyph " aria-hidden="true">⚙</span></a>
- <div class="card-content"><div class="card-title"><h3>Yönetim Paneli</h3><button class="favorite" type="button" aria-label="Yönetim Paneli favorilere ekle" aria-pressed="false" data-fav="admin">☆</button></div>
- <p>Projeler, görünüm, sürümler, parolalar ve yayın araçları.</p><div class="card-foot"><a href="legacy-3.3.html?classic=1#admin" class="card-open">Paneli aç <span>↗</span></a><span class="card-status">HTML</span></div></div></article></div>
-<p class="empty" id="empty" hidden>Bu aramayla eşleşen proje bulunamadı. Arama metnini veya filtreyi değiştirebilirsin.</p>
-</section>
-<footer class="site-footer"><span>© 2027 Ege Bayar · NEXUS FINAL STABLE 27.5</span><span>Türkiye merkezli dünya · Gündüz & gece · <a href="legacy-3.3.html?classic=1#admin">Yönetim paneli</a> · <a href="gradian-winter-2027.html">Winter</a> · <a href="gradian-mono-2027.html">Mono</a></span></footer>
-</main>
-<dialog id="adminDialog" aria-label="NEXUS Yönetim Merkezi">
-<div class="dialog-head"><div><h2>NEXUS Yönetim Merkezi</h2><p>Güvenli yönetim için eski yönetim panelini, tema arşivini ve proje yedeğini buradan açabilirsin.</p></div><button id="closeDialog" class="dialog-close" type="button" aria-label="Kapat">×</button></div>
-<div class="admin-links">
-<a href="legacy-3.3.html?classic=1#admin"><strong>⚙ Klasik Yönetim Paneli</strong><small>Proje yönetimi, görünümler, parolalar ve yayınlama</small></a>
-<a href="legacy-3.3.html?classic=1"><strong>◈ NEXUS 3.3</strong><small>Özgün tasarım ve eski uygulamalar</small></a>
-<a href="gradian-winter-2027.html"><strong>❄ Gradian Winter</strong><small>Kahverengi ve kar yağışlı önceki sürüm</small></a>
-<a href="gradian-mono-2027.html"><strong>◐ Gradian Mono</strong><small>Siyah-beyaz alternatif tema</small></a>
-<a href="https://github.com/Egebayar/EgeBayar/archive/refs/heads/nexus-web.zip" target="_blank" rel="noopener"><strong>↓ Kaynak Kod Yedeği</strong><small>GitHub'dan bütün proje dosyalarını ZIP indir</small></a>
-<a href="nexus-connect.html"><strong>⇄ NEXUS Connect</strong><small>Ekran paylaşımı ve cihaz bağlantısı</small></a>
-</div>
-</dialog>
-<script src="nexus-stable-2027.js?v=27.5" defer></script><script src="nexus-globe-2027.js?v=27.5" defer></script>
-</body></html>
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#000000"><meta name="description" content="NEXUS 2027, Türkiye'den dünyaya. Orijinal giriş ve 16 proje."><title>NEXUS 2027</title><link rel="stylesheet" href="nexus-original-2027.css?v=27.6"><body>
+<canvas id="g" aria-label="Türkiye merkezli, gerçek zamanlı gece gündüz gösteren dünya"></canvas>
+<section id="intro"><h1 class="r" style="animation-delay:.45s">NEXUS</h1><p class="r" style="animation-delay:1.05s">2027. Türkiye’den dünyaya.</p><button id="start" class="r" style="animation-delay:1.5s" onclick="enter()">Başla</button></section>
+<main><h2>Geleceğin merkezi.<br>Parmaklarının ucunda.</h2><div id="c"></div><nav id="apps" aria-label="Uygulamalar ve tüm projeler"><a class="w" href="nexus-earth.html"><h3>Earth</h3><p>Dünyayı keşfet.</p><i class="orb"></i></a>
+<a class="w" href="astra-ai/index.html"><h3>Astra AI</h3><p>Sor, düşün, üret.</p><i class="ai"></i></a>
+<a href="nexus-code.html"><h3>Code</h3><p>Fikrini çalıştır.</p><i class="code">const yıl = 2027;
+nexus.başlat(yıl);</i></a>
+<a href="e-music.html"><h3>Music</h3><p>Ritmini bul.</p><i class="bars"></i></a>
+<a href="nexus-studio.html"><h3>Studio</h3><p>Hayal et, tasarla.</p><i class="layer"></i></a>
+<a class="w" href="nexus-connect.html"><h3>Connect</h3><p>İnsanlarla bağlantıda kal.</p><img class="preview" src="assets/nexus-connect-cover.svg" alt="" loading="lazy" decoding="async"></a>
+<a class="w" href="nexus-os.html"><h3>NEXUS OS</h3><p>Her şey tek bir yerde.</p><img class="preview" src="assets/nexus-os-cover.svg" alt="" loading="lazy" decoding="async"></a>
+<a href="https://ornate-liger-36d47e.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>ETUBE</h3><p>Video dünyanı keşfet.</p><i class="project-glyph" style="--glow:#ff6374;--shade:#aa0e39">▶</i></a>
+<a href="https://girdap.onrender.com/" target="_blank" rel="noopener noreferrer"><h3>VORTEX</h3><p>Sohbet et, sunucu kur.</p><i class="project-glyph" style="--glow:#70d8ff;--shade:#1f7dbd">◇</i></a>
+<a href="https://girdaponrender-v3.onrender.com/" target="_blank" rel="noopener noreferrer"><h3>GİRDAP</h3><p>Bağlantıda kal.</p><i class="project-glyph" style="--glow:#a692ff;--shade:#7147d0">◈</i></a>
+<a href="legacy-3.3.html?classic=1&amp;launch=3"><h3>EBANK</h3><p>Finans ve kart cüzdanı.</p><i class="project-glyph" style="--glow:#63f0d1;--shade:#238967">▣</i></a>
+<a href="https://burgermuhendisi.netlify.app/" target="_blank" rel="noopener noreferrer"><h3>Menüler</h3><p>Dijital restoran menüleri.</p><i class="project-glyph" style="--glow:#f8b77c;--shade:#a75e1b">☷</i></a>
+<a href="https://www.robotikseyler.com/" target="_blank" rel="noopener noreferrer"><h3>Robotikşeyler</h3><p>Bilimle üret, keşfet.</p><i class="project-glyph small" style="--glow:#ffb066;--shade:#d76e2c">✳</i></a>
+<a href="legacy-3.3.html?classic=1&amp;launch=7"><h3>GİRDAP Discord</h3><p>Kanallar ve topluluklar.</p><i class="project-glyph" style="--glow:#96b3ff;--shade:#4363c9">▤</i></a>
+<a href="legacy-3.3.html?classic=1&amp;launch=8"><h3>İnsan Bataryası</h3><p>Enerjiye dönüşen fikirler.</p><i class="project-glyph" style="--glow:#7feccb;--shade:#2a9870">ϟ</i></a>
+<a href="https://www.instagram.com/egebayarss/" target="_blank" rel="noopener noreferrer"><h3>Instagram</h3><p>@egebayarss</p><i class="project-glyph" style="--glow:#ff89be;--shade:#ac3982">◎</i></a></nav>
+<footer>Kürede gece ve gündüz, cihazının saatine göre hesaplanır.<br><button onclick="location.reload()">Açılışı yeniden izle</button> · <a href="legacy-3.3.html?classic=1#admin">Yönetim paneli</a> · <a href="gradian-mono-2027.html">Mono tema</a><small class="meta">NEXUS 2027 · Ege Bayar · 16 Proje · Orijinal Tasarım</small></footer></main>
+<script src="nexus-original-2027.js?v=27.6" defer></script><script src="nexus-original-globe-2027.js?v=27.6" defer></script></body></html>
