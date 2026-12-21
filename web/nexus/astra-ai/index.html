@@ -1,0 +1,183 @@
+<!doctype html><html lang=tr><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Astra AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;--bg:#0c1316;--side:#080e10;--panel:#151f23;--line:#253539;--text:#eef8f7;--muted:#91a5aa;--a:#54e3cf;--bubble:#124842;color:var(--text);background:var(--bg);font:15px system-ui,sans-serif;display:flex;height:100dvh;color-scheme:dark}
+body.light{--bg:#fafdfd;--side:#eff6f5;--panel:white;--line:#d8e5e4;--text:#13292a;--muted:#52696b;--a:#008579;--bubble:#cff5ef;color-scheme:light}
+button,input,textarea{color:inherit;font:inherit;background:none;border:0}button{cursor:pointer;display:inline-flex;align-items:center;gap:10px;padding:10px;border-radius:12px}button:hover,.active{background:color-mix(in srgb,var(--a) 9%,transparent)}svg{width:20px;height:20px;flex:none;vertical-align:middle;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+aside{background:var(--side);width:266px;flex:none;display:flex;flex-direction:column;padding:16px 14px;border-right:1px solid var(--line)}.brand,header,footer,.row{display:flex;align-items:center;gap:10px}.brand{font-size:19px;font-weight:650;padding:5px 8px 24px}.star{color:var(--a);width:32px;height:32px}.brand button,header button:last-child,.send{margin-left:auto}
+.new,.send,.primary{background:#55e5cf;color:#032922;font-weight:650}.new:hover,.send:hover,.primary:hover{background:#89ffeb}.new{justify-content:center;padding:12px}
+label{display:flex;align-items:center;gap:9px;padding:12px 10px;color:var(--muted);margin-top:8px}input{width:100%;min-width:0}small,.muted,footer{color:var(--muted);font-size:13px}aside small{padding:20px 10px 10px}#list{overflow:auto;flex:1}.item{display:flex;border-radius:12px}.item button:first-child{flex:1;min-width:0;display:block;text-align:left;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}.item button+button{color:var(--muted)}#prefs{border-top:1px solid var(--line);border-radius:0;padding-top:17px}
+main{min-width:0;flex:1;display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 43%,color-mix(in srgb,var(--a) 5%,transparent),transparent 49%)}header{padding:12px 20px;font-weight:600}header button:last-child{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:30px;padding:7px 12px}
+#feed{overflow:auto;flex:1;scrollbar-width:thin}#welcome{text-align:center;padding:26px 15px 32px}#welcome .star{width:68px;height:68px;filter:drop-shadow(0 0 24px #23ebc04a)}h1{font-size:clamp(42px,6vw,62px);letter-spacing:-3px;margin:11px 0 6px;font-weight:650}span.accent{color:var(--a)}p{line-height:1.55;color:var(--muted);margin:6px 0 16px}
+.empty #feed{flex:0 1 auto}.empty header{margin-bottom:auto}.empty #bottom{margin-bottom:auto}.empty footer{margin-top:0}
+#bottom,#messages{width:min(750px,94%);margin-inline:auto}.box{background:var(--panel);border:1px solid var(--line);border-radius:25px;box-shadow:0 10px 36px #0001;padding:13px}.box:focus-within{border-color:var(--a)}textarea{width:100%;resize:none;outline:none;padding:6px 8px;line-height:1.5;max-height:145px}textarea::placeholder,input::placeholder{color:var(--muted)}.send{border-radius:50%}.send:disabled{opacity:.55;cursor:default}.row button:not(.send){font-size:13px;color:var(--muted);padding:8px}.row svg,#tips svg{color:var(--a)}.send svg{color:#062c28}
+#tips{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:19px 0}#tips button{border:1px solid var(--line);border-radius:25px;font-size:13px;padding:9px 14px}footer{justify-content:center;padding:11px;text-align:center;font-size:12px}
+.msg{display:flex;gap:10px;margin:20px 0;align-items:flex-start}.msg div{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;padding:12px 17px;background:var(--panel);border-radius:4px 19px 19px;max-width:85%}.me{justify-content:end}.me div{background:var(--bubble);border-radius:19px 19px 4px}.actions{display:flex;justify-content:flex-end;margin-top:-18px}.actions button{font-size:12px;color:var(--muted)}
+dialog{background:var(--panel);color:inherit;border:1px solid var(--line);border-radius:22px;width:min(430px,94%);padding:24px}dialog::backdrop,#shade{background:#0009}dialog textarea{border:1px solid var(--line);border-radius:10px}dialog h2{margin-top:0}dialog button{margin:6px 3px}dialog label{color:inherit}input[type=checkbox]{width:20px;accent-color:var(--a)}[hidden],.closed aside,main:not(.empty) #welcome,main:not(.empty) #tips,.empty #messages{display:none!important}
+@media(max-width:750px){aside{position:fixed;inset:0 auto 0 0;z-index:3;width:min(300px,88%)}body:not(.closed) #shade{position:fixed;inset:0;z-index:2}header{padding:9px}#tips button{padding:8px;font-size:12px;gap:5px}#tips{gap:5px}#tips svg{width:16px}textarea{font-size:16px}#welcome{padding-bottom:16px}.row{gap:2px}footer{font-size:11px}}
+
+body{font:15px/1.5 "Segoe UI Variable Text","Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;--purple:#b7a5ff;--tint:#29243f}
+body.light{--bg:#fff;--side:#f8f9fc;--panel:#fff;--line:#e2e5ed;--text:#202337;--muted:#626a7e;--a:#007e80;--bubble:#f1effd;--purple:#6147ba;--tint:#f3f0ff}
+main{background:var(--bg)}
+header{padding:18px 28px;gap:13px;letter-spacing:-.35px;font-size:18px}
+header #about{margin-left:auto;border:1px solid var(--line);font-weight:500;color:var(--muted);font-size:13px;padding:7px 13px;border-radius:10px}
+header #about svg{color:var(--a);width:16px}
+header button:last-child{margin:0;padding:8px;border-radius:10px;color:var(--text)}
+button{transition:background .18s,box-shadow .18s,transform .18s;border-radius:10px}
+button:hover,.active{background:var(--tint)}button:active{transform:scale(.97)}
+.new,.send,.primary{color:white;background:#654cc4;font-weight:600}
+.new:hover,.send:hover,.primary:hover{background:#5236b1}
+.send{border-radius:13px;padding:11px;box-shadow:0 3px 8px #573ead22}
+.send:disabled{background:#8674cc;opacity:1;box-shadow:none}
+.send svg{color:white;stroke-width:2}
+.star{stroke:none;overflow:visible}
+#welcome{padding:12px 8px 29px}
+#welcome .star{width:76px;height:76px;filter:none;animation:arrive .85s cubic-bezier(.22,.72,.2,1) both}
+#welcome .star path{transform-box:fill-box;transform-origin:center}
+#welcome .star .wing{animation:fold 1.15s cubic-bezier(.2,.7,.2,1) both}
+#welcome .star .bar{animation:slide .75s .38s both}
+@keyframes arrive{from{opacity:0;transform:translateY(9px) scale(.93)}}
+@keyframes fold{from{opacity:0;transform:translateX(-6px) rotate(-12deg)}}
+@keyframes slide{from{opacity:0;transform:translateX(-8px)}}
+@keyframes appear{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:clamp(34px,4vw,44px);line-height:1.2;font-weight:600;letter-spacing:-1.6px;margin:14px 0 9px}
+span.accent{color:var(--purple)}
+#welcome p{margin:0;font-size:17px;letter-spacing:-.2px}
+.empty #bottom{animation:appear .55s .12s both}
+#bottom,#messages{width:min(744px,92%)}
+.box{border-radius:21px;border-color:var(--line);padding:14px 16px;box-shadow:0 8px 32px #2724510b,0 2px 5px #27245106}
+.box:focus-within{border-color:#aa99eb;box-shadow:0 0 0 3px #7152cf0c,0 8px 32px #2724510b}
+textarea{font-size:16px;padding:6px;letter-spacing:-.1px}
+.row button:not(.send){font-weight:500;padding:8px 7px}
+.row button:not(.send) svg{width:17px;height:17px}
+#mode svg{color:var(--purple)}
+#tips{gap:12px;margin:20px auto}
+#tips button{padding:10px 15px;gap:9px;border-radius:11px;font-weight:500;letter-spacing:-.1px}
+#tips svg{width:18px;height:18px}
+#tips button:nth-child(odd) svg{color:var(--purple)}
+.msg{animation:appear .3s both}
+.msg div{border-radius:5px 17px 17px;border:1px solid var(--line)}
+.me div{border:0;border-radius:17px 17px 5px}
+footer{padding:15px 18px 20px;line-height:1.5}
+aside{padding-top:19px}.brand{letter-spacing:-.5px}
+@media(max-width:750px){header{padding:12px;gap:7px;font-size:16px}header #about{padding:7px 9px}#tips{gap:6px}#tips button{padding:8px;gap:5px;font-size:12px}#welcome .star{width:62px;height:62px}#welcome p{font-size:15px}.box{padding:10px}.row{gap:3px}.row button:not(.send){font-size:12px;gap:5px}footer{padding:12px}#welcome{padding-bottom:22px}}
+@media(max-height:550px){.empty main{overflow:auto}.empty #feed{flex:none}#welcome .star{width:42px;height:42px}#welcome{padding:4px 0 14px}h1{font-size:28px;margin:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#send{font-size:14px;gap:7px;padding:10px 14px}#send i{transform:rotate(90deg)}#handoff{font-size:13px;color:var(--muted);padding:10px 6px}#handoff:focus{outline:2px solid var(--purple);border-radius:9px}.msg div{min-width:0}.actions{flex-wrap:wrap}@media(max-width:500px){#send{padding:9px;font-size:13px}.row{flex-wrap:wrap}}#api{border:1px solid var(--line);padding:12px;margin:14px 0 0;border-radius:10px}dialog a{color:var(--purple)}footer{min-height:44px}#send i{transform:none}#warn{color:#bc4258}#mode{white-space:nowrap}@media(max-width:440px){#mode svg{display:none}.row #mode{font-size:11px}#send{padding:10px}#send i{display:none}}</style><body class="light closed">
+<div id=shade></div><aside><div class=brand><i data-i=star></i>Astra AI<button data-i=panel aria-label="Menüyü kapat" id=hide></button></div>
+<button class=new id=fresh><i data-i=plus></i>Yeni sohbet</button>
+<label><i data-i=search></i><input id=search placeholder="Sohbetlerde ara"></label><small>Sohbetler</small><div id=list></div><button id=prefs><i data-i=gear></i>Ayarlar</button></aside>
+<main class=empty><header><button id=menu aria-label=Menü data-i=panel></button>Astra AI<button id=about><i data-i=link></i>Bağlan</button><button id=quick data-i=pen title="Yeni sohbet" aria-label="Yeni sohbet"></button></header>
+<div id=feed><div id=welcome><i data-i=star></i><h1>Astra <span class=accent>AI</span></h1><p>Bugün size nasıl yardımcı olabilirim?</p></div><div id=messages></div></div>
+<div id=bottom><div class=box><textarea rows=2 id=prompt placeholder="Mesajınızı yazın…" aria-label=Mesaj></textarea><div class=row><button id=mode><i data-i=link></i>Gemini 3.1 Flash-Lite</button><button class=send id=send title="Gönder" aria-label="Gönder" disabled><span>Gönder</span><i data-i=up></i></button></div></div>
+<div id=tips><button><i data-i=bulb></i>Fikir üret</button><button><i data-i=pen></i>Metin yaz</button><button><i data-i=code></i>Kod yaz</button></div></div>
+<footer role=status aria-live=polite></footer></main>
+<dialog id=modal><h2 id=title></h2><div id=content></div><button id=cancel>Kapat</button><button id=ok class=primary>Tamam</button></dialog>
+<script>
+const $=s=>document.querySelector(s),paths={star:'M12 1C13.5 9 15 10.5 23 12C15 13.5 13.5 15 12 23C10.5 15 9 13.5 1 12C9 10.5 10.5 9 12 1Z M19 1V6M16.5 3.5H21.5',panel:'M3 4H21V20H3Z M9 4V20',plus:'M12 4V20M4 12H20',search:'M17 10A7 7 0 1 1 3 10A7 7 0 1 1 17 10M15 15L21 21',gear:'M3 7H8M12 7H21M3 17H14M18 17H21M12 7A2 2 0 1 1 8 7A2 2 0 1 1 12 7M18 17A2 2 0 1 1 14 17A2 2 0 1 1 18 17',link:'M10 14L14 10M8 10L5 13A4 4 0 0 0 11 19L14 16M10 8L13 5A4 4 0 0 1 19 11L16 14',up:'M12 20V4M5 11L12 4L19 11',paste:'M8 5H4V22H20V5H16M8 3H16V8H8Z M8 13H16M8 17H14',bulb:'M9 17C9 14 5 13 5 9A7 7 0 0 1 19 9C19 13 15 14 15 17ZM10 21H14',pen:'M4 16L17 3L21 7L8 20L3 21ZM14 6L18 10',code:'M7 6L1 12L7 18M17 6L23 12L17 18M14 3L10 21'};
+let logoId=0;
+function icon(k){
+ if(k==='star'){
+ const n=++logoId;
+ return `<svg class="star" viewBox="0 0 80 80" aria-hidden="true"><defs>
+ <linearGradient id="v${n}" x2=".85" y2="1"><stop stop-color="#9980ed"/><stop offset="1" stop-color="#4c35ad"/></linearGradient>
+ <linearGradient id="t${n}" x1="0" x2=".8" y2="1"><stop stop-color="#24d1c0"/><stop offset="1" stop-color="#008d99"/></linearGradient></defs>
+ <path fill="url(#v${n})" d="M5 69 32 12Q35 6 41 6H49L21 69Z"/>
+ <path class="wing" fill="url(#t${n})" d="M41 6H49L76 69H59L37 18Q34 10 41 6Z"/>
+ <path class="bar" fill="url(#v${n})" d="M32 57 38 44H62L66 53Q65 57 59 57Z"/>
+ </svg>`
+ }
+ return '<svg aria-hidden="true" class="'+k+'" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i));
+const mobile=matchMedia('(max-width:750px)'),body=document.body,q=$('#prompt'),modal=$('#modal'),key='astra.local.test.1';
+function closeSide(){body.classList.add('closed')}
+closeSide();mobile.onchange=closeSide;
+$('#menu').onclick=()=>body.classList.toggle('closed');$('#hide').onclick=$('#shade').onclick=closeSide;
+let state={chats:[],light:true,save:true},chat=null;
+try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
+if(!state.appearanceVersion){state.light=true;state.appearanceVersion=1;save()}
+function save(){try{localStorage.setItem(key,JSON.stringify({...state,chats:state.save?state.chats:[]}))}catch{$('footer').textContent='Tarayıcı kayıt yapamadı. Sohbetler yalnızca bu sayfada kalacak.'}}
+function popup(title,html,ok,fn){
+ $('#title').textContent=title;$('#content').innerHTML=html;$('#ok').hidden=!ok;$('#ok').textContent=ok||'';$('#ok').onclick=()=>{if(fn()!==false)modal.close()};modal.showModal()
+}
+$('#cancel').onclick=()=>modal.close();
+$('#prefs').onclick=()=>popup('Ayarlar','<label><input id=light type=checkbox '+(state.light?'checked':'')+'>Açık tema</label><label><input id=keep type=checkbox '+(state.save?'checked':'')+'>Sohbetleri bu tarayıcıda sakla</label><p>Bu seçeneği kapatırsanız kaydedilmiş yerel geçmiş silinir. Açık oturum sayfa yenilenene kadar kalır.</p>','Kaydet',()=>{state.light=$('#light').checked;state.save=$('#keep').checked;save();draw()});
+let sessionKey='',busy=false,controller=null;
+const endpoint='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent';
+function statusLine(t){$('footer').textContent=t}
+function connect(sendAfter=false){
+ if(busy)return;
+ popup('Gemini 3.1 Flash-Lite','<p>Yalnızca ücretsiz katmandaki projenizin anahtarını kullanın. Anahtar bu sekme kapanınca veya yenilenince silinir. Son mesajlarınız yanıt üretmek için Google’a gönderilir. Özel bilgi paylaşmayın.</p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a><input type=password id=api autocomplete=off placeholder="Gemini API anahtarı" aria-label="Gemini API anahtarı"><label><input type=checkbox id=free>Projemin ücretsiz katmanda olduğunu kontrol ettim.</label><p role=alert id=warn></p>'+(sessionKey?'<button id=forget>Bağlantıyı kes</button>':''),sendAfter?'Bağla ve gönder':'Bağla',()=>{
+ const v=$('#api').value.trim();
+ if(v.length<20||/\s/.test(v)||!$('#free').checked){$('#warn').textContent='Anahtarı ve ücretsiz kullanım onayını kontrol edin.';return false}
+ sessionKey=v;$('#api').value='';$('#about').textContent='Gemini · Hazır';statusLine('Yanıtları kontrol edin.');if(sendAfter)queueMicrotask(sendMessage)
+ });
+ if(sessionKey)$('#forget').onclick=()=>{sessionKey='';$('#about').textContent='Bağlan';modal.close();statusLine('Bağlantı kesildi.')};
+ $('#api').focus()
+}
+modal.onclose=()=>$('#content').replaceChildren();
+$('#about').onclick=$('#mode').onclick=()=>connect();
+async function sendMessage(){
+ if(busy){controller.abort();return}
+ const text=q.value.trim();if(!text)return;
+ if(!sessionKey)return connect(true);
+ if(text.includes(sessionKey)){statusLine('API anahtarınızı mesajda paylaşmayın.');return}
+ add(text,true);remember();const target=chat;
+ const contents=[];
+ for(const m of target.items.slice(-12)){
+  let role=m.me?'user':'model';
+  if(!contents.length&&!m.me)continue;
+  if(contents.at(-1)?.role===role)contents.at(-1).parts.push({text:m.text});
+  else contents.push({role,parts:[{text:m.text}]})
+ }
+ q.value='';busy=true;controller=new AbortController();q.oninput();$('#send').textContent='Durdur';statusLine('Yanıt hazırlanıyor…');
+ let timeout=false;const timer=setTimeout(()=>{timeout=true;controller.abort()},60000);
+ try{
+ const response=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':sessionKey},body:JSON.stringify({contents,systemInstruction:{parts:[{text:'Sen Astra AI adlı yardımcı asistansın. Kullanıcı farklı bir dil istemedikçe Türkçe yanıt ver.'}]}})});
+ if(!response.ok){
+ if(response.status===401||response.status===403){sessionKey='';$('#about').textContent='Bağlan'}
+ throw new Error(({400:'Anahtarı ve mesaj uzunluğunu kontrol edin.',401:'Anahtar geçersiz. Yeniden bağlanın.',403:'Bu anahtar için erişim reddedildi.',404:'Bu model kullanılamıyor.',429:'Kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin.'})[response.status]||'Gemini şu an yanıt veremiyor.')
+ }
+ const data=await response.json(),reply=data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('\n').trim();
+ if(!reply)throw new Error('Bu soruya yanıt alınamadı. Sorunuzu yeniden yazın.');
+ if(state.chats.includes(target)){target.items.push({text:reply,me:false});save();if(target===chat)draw()}
+ statusLine('Yanıtları kontrol edin.')
+ }catch(err){
+ if(target===chat&&!q.value)q.value=text;
+ if(target.items.at(-1)?.me&&target.items.at(-1).text===text){target.items.pop();if(!target.items.length){state.chats=state.chats.filter(c=>c!==target);if(chat===target)chat=null}save();draw()}
+ statusLine(timeout?'İstek zaman aşımına uğradı.':controller.signal.aborted?'İstek durduruldu.':err instanceof TypeError?'Bağlantı kurulamadı. İnternet erişiminizi kontrol edin.':err.message)
+ }finally{clearTimeout(timer);busy=false;controller=null;$('#send').textContent='Gönder';q.oninput()}
+}
+
+function button(parent,name,fn){let b=document.createElement('button');b.textContent=name;b.onclick=fn;parent.append(b);return b}
+function historyList(){
+ let l=$('#list');l.replaceChildren();
+ for(let c of state.chats){
+ if(!c.items.some(m=>m.text.toLocaleLowerCase('tr').includes($('#search').value.toLocaleLowerCase('tr'))))continue;
+ let row=document.createElement('div');row.className='item'+(chat===c?' active':'');l.append(row);
+ button(row,c.items[0].text,()=>choose(c));button(row,'×',()=>popup('Sohbet silinsin mi?','<p>Bu sohbet Astra’dan kaldırılacak.</p>','Sil',()=>{state.chats=state.chats.filter(x=>x!==c);save();if(chat===c)choose(null);else historyList()})).title='Sohbeti sil'
+ }
+ if(!l.children.length)l.innerHTML='<p style="padding:10px;font-size:13px">'+(state.chats.length?'Sonuç bulunamadı.':'Henüz sohbet yok.')+'</p>'
+}
+function choose(c){chat=c;remember();q.value='';q.oninput();$('#search').value='';draw();if(mobile.matches)closeSide();q.focus()}
+$('#search').oninput=historyList;$('#quick').onclick=$('#fresh').onclick=()=>choose(null);
+function draw(){
+ body.classList.toggle('light',state.light);historyList();$('main').classList.toggle('empty',!chat);
+ let box=$('#messages');box.replaceChildren();
+ for(let m of chat?.items||[]){
+ let r=document.createElement('div');r.className='msg'+(m.me?' me':'');if(!m.me)r.innerHTML=icon('star');
+ let d=document.createElement('div');d.textContent=m.text;r.append(d);box.append(r);
+ let a=document.createElement('div');a.className='actions';box.append(a);
+ button(a,'Kopyala',async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(m.text);b.textContent='Kopyalandı'}catch{let range=document.createRange();range.selectNodeContents(d);getSelection().removeAllRanges();getSelection().addRange(range);b.textContent='Seçildi · Ctrl+C'}});
+ if(m.me)button(a,'Düzenle',()=>{q.value=m.text;q.oninput();q.focus()})
+ }
+ $('#feed').scrollTop=$('#feed').scrollHeight
+}
+function add(text,me){if(!chat)chat={items:[]};chat.items.push({text,me});state.chats=[chat,...state.chats.filter(c=>c!==chat)];save();draw()}
+function remember(){try{if(state.save&&chat){chat.id ||= crypto.randomUUID();save();sessionStorage.setItem('astra.return',chat.id)}else sessionStorage.removeItem('astra.return')}catch{}}
+q.oninput=()=>{q.style.height='auto';q.style.height=q.scrollHeight+'px';$('#send').disabled=!busy&&!q.value.trim()};
+$('#send').onclick=sendMessage;
+q.onkeydown=e=>{if(!busy&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&!mobile.matches){e.preventDefault();$('#send').click()}};
+document.querySelectorAll('#tips button').forEach((b,i)=>b.onclick=()=>{q.value=['Bana yaratıcı fikirler öner. Konu: ','Şu konuda kısa bir metin yaz: ','Şu işlevi yapan bir kod yaz: '][i];q.oninput();q.focus()});try{const last=sessionStorage.getItem('astra.return');if(last)chat=state.chats.find(c=>c.id===last)||null}catch{}draw()
+if(location.hash==='#connect'){history.replaceState(null,'',location.pathname+location.search);connect()}
+</script></html>
+
