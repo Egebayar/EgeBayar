@@ -138,7 +138,7 @@ nav#apps a{transform:none}
 @keyframes nxShadeAppear{from{opacity:0}to{opacity:1}}
 @keyframes nxWindowEnter{from{opacity:.75;transform:translate3d(0,16px,0) scale(.976)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @media(max-width:640px){
- .nx-workspace{padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))}
+ .nx-workspace{padding:max(10px,env(safe-area-inset-top)) 9px max(10px,env(safe-area-inset-bottom))}
  .nx-window,.nx-workspace[data-mode="admin"] .nx-window{width:100%;height:100%;min-height:0;border-radius:16px}
  .nx-workspace-toolbar{min-height:43px;padding:5px 8px;gap:8px}
  .nx-workspace-toolbar .nx-workspace-back{width:31px;height:29px}
