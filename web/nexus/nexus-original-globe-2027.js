@@ -46,7 +46,7 @@
   if(!shown||document.body.classList.contains('workspace-open')){setTimeout(()=>requestAnimationFrame(render),350);return}
   // The fixed canvas is behind the project cards. Keep the last frame while scrolling;
   // redrawing thousands of points here caused frame drops and layout jank on phones.
-  if(scrollPos>H*.76&&document.body.classList.contains('in')){setTimeout(()=>requestAnimationFrame(render),360);return}
+  if(scrollPos>H*.35&&document.body.classList.contains('in')){setTimeout(()=>requestAnimationFrame(render),360);return}
   const cap=performanceMode==='eco'?84:performanceMode==='balanced'?50:performanceMode==='smooth'?34:(lowPowerDevice?65:38);
   if(!reduced&&now-lastFrame<cap){requestAnimationFrame(render);return}
   lastFrame=now;
