@@ -68,7 +68,7 @@ function enter(){
    document.body.classList.remove('workspace-open');
    const finish=()=>{
      workspace.hidden=true;workspace.classList.remove('nx-closing');
-     frame.src='about:blank';applyCardSettings();
+     frame.src='about:blank';applyCardSettings();observeCards();
      indicator.textContent='';closeTimeout=null;
      if(previouslyFocused?.isConnected)previouslyFocused.focus({preventScroll:true});
    };
