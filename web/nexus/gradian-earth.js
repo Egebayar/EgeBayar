@@ -34,8 +34,7 @@
      map.attributionControl.setPrefix('Leaflet');
      map.on('moveend zoomend',coords);map.on('click',onClick);
      switchLayer('satellite');coords();
-     resizeObserver=new ResizeObserver(()=>map?.invalidateSize({animate:false}));
-     resizeObserver.observe($('earthmap'));
+     if(typeof ResizeObserver==='function'){resizeObserver=new ResizeObserver(()=>map?.invalidateSize({animate:false}));resizeObserver.observe($('earthmap'))}
      setTimeout(()=>map?.invalidateSize({animate:false}),250);
      setTimeout(()=>map?.invalidateSize({animate:false}),1200);
      N.notice('Harita hazır.');
@@ -60,7 +59,37 @@
  let measuring=false,measurePolyline=null;function drawMeasure(){if(measurePolyline)measurePolyline.remove();if(measure.length>1)measurePolyline=L.polyline(measure,{color:'#f2b8ff',dashArray:'9,7',weight:4}).addTo(map);let total=0;for(let i=1;i<measure.length;i++)total+=km(measure[i-1],measure[i]);$('measureInfo').textContent=measure.length+' nokta · '+total.toFixed(2)+' km kuş uçuşu'}
  $('measure').onclick=()=>{measuring=!measuring;$('measure').classList.toggle('on',measuring);$('measure').textContent=measuring?'✓ Ölçüm açık — haritaya tıkla':'⌖ Mesafe ölç';notice(measuring?'Haritaya tıklayarak nokta ekle.':'Ölçüm durduruldu.')};$('clearMeasure').onclick=()=>{measure=[];if(measurePolyline)measurePolyline.remove();drawMeasure()};
  let lastSearch=0,abort=null;
- $('geosearch').onsubmit=async e=>{e.preventDefault();const text=$('geoquery').value.trim();if(!text)return;const co=text.match(/^\s*(-?\d{1,3}\.\d+)\s*[,; ]\s*(-?\d{1,3}\.\d+)\s*$/);if(co){go({lat:+co[1],lon:+co[2],label:'Koordinat '+co[1]+', '+co[2]});return}if(Date.now()-lastSearch<1200){notice('Aramalar arasında kısa bir süre bırakın.');return}lastSearch=Date.now();$('georesults').textContent='Aranıyor…';try{if(abort)abort.abort();abort=new AbortController();const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&q='+encodeURIComponent(text),{signal:abort.signal});if(!r.ok)throw Error('Arama servisi '+r.status);const data=await r.json();$('georesults').innerHTML=data.length?data.map((p,i)=>'<button class="navitem" data-search="'+i+'">⌖ <span class="truncate">'+html(p.display_name)+'</span></button>').join(''):'<div class="mutedbox">Sonuç bulunamadı.</div>';document.querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>{const p=data[+b.dataset.search],item={lat:+p.lat,lon:+p.lon,label:p.display_name};go(item);searches=[item,...searches.filter(v=>v.label!==item.label)].slice(0,15);save('earth.recent',searches);recent()})}catch(e){if(e.name!=='AbortError')$('georesults').textContent='Konum servisine ulaşılamadı. Tekrar deneyin.'}}
+ $('geosearch').onsubmit=async e=>{
+ e.preventDefault();const text=$('geoquery').value.trim();if(!text)return;
+ if(!map)return notice('Harita hazır değil. Yeniden dene.','error');
+ const coordinate=text.match(/^\s*(-?\d{1,3}(?:\.\d+)?)\s*[,; ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/);
+ if(coordinate){const lat=Number(coordinate[1]),lon=Number(coordinate[2]);if(Math.abs(lat)>90||Math.abs(lon)>180)return notice('Geçerli enlem ve boylam gir.','error');go({lat,lon,label:'Koordinat '+lat+', '+lon});return}
+ if(Date.now()-lastSearch<1000)return notice('Aramalar arasında bir saniye bırak.');
+ lastSearch=Date.now();if(abort)abort.abort();abort=new AbortController();const signal=abort.signal;
+ $('georesults').textContent='Konum aranıyor…';
+ const timer=setTimeout(()=>abort.abort(),12000);
+ try{
+  let data=[];
+  try{
+   const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&limit=6&q='+encodeURIComponent(text),{signal,headers:{'Accept-Language':'tr'}});
+   if(!r.ok)throw Error('Nominatim '+r.status);
+   data=(await r.json()).map(p=>({lat:Number(p.lat),lon:Number(p.lon),display_name:p.display_name}));
+  }catch(err){
+   if(signal.aborted)throw err;
+   const fallback=await fetch('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(text)+'&count=6&language=tr&format=json',{signal});
+   if(!fallback.ok)throw Error('Yer arama servisleri cevap vermiyor');
+   const result=await fallback.json();
+   data=(result.results||[]).map(p=>({lat:p.latitude,lon:p.longitude,display_name:[p.name,p.admin1,p.country].filter(Boolean).join(', ')}));
+  }
+  if(signal.aborted)return;
+  $('georesults').innerHTML=data.length?data.map((p,i)=>'<button class="navitem" data-search="'+i+'">⌖ '+html(p.display_name)+'</button>').join(''):'<div class="mutedbox">Konum bulunamadı. Daha kısa şehir adı veya koordinat dene.</div>';
+  $('georesults').querySelectorAll('[data-search]').forEach(b=>b.onclick=()=>{
+   const p=data[Number(b.dataset.search)],item={lat:p.lat,lon:p.lon,label:p.display_name};go(item);
+   searches=[item,...searches.filter(v=>v.label!==item.label)].slice(0,15);save('earth.recent',searches);recent()
+  });
+ }catch(err){if(err.name!=='AbortError')$('georesults').textContent='Konum servisine ulaşılamadı. Koordinat gir veya tekrar dene.'}
+ finally{clearTimeout(timer)}
+ };
  $('addplace').onclick=()=>{if(!map)return;let p=map.getCenter(),name=prompt('Konuma isim ver:',($('geoquery').value||'Yeni konum').slice(0,70));if(!name)return;places.unshift({lat:p.lat,lon:p.lng,label:name.slice(0,90)});save('earth.places',places);bookmarks();notice('Konum kaydedildi.')};
  $('locate').onclick=()=>{if(!navigator.geolocation){notice('Cihaz konum paylaşımını desteklemiyor.','error');return}navigator.geolocation.getCurrentPosition(p=>{go({lat:p.coords.latitude,lon:p.coords.longitude,label:'Konumum'});notice('Konum bulundu.')},()=>notice('Konum izni verilmedi.','error'),{enableHighAccuracy:false,timeout:14000})};
  $('zoomIn').onclick=()=>map?.zoomIn();$('zoomOut').onclick=()=>map?.zoomOut();$('fullEarth').onclick=()=>document.querySelector('.mapview').requestFullscreen?.();$('copyEarth').onclick=async()=>{if(!map)return;const p=map.getCenter();try{await navigator.clipboard.writeText(p.lat.toFixed(6)+', '+p.lng.toFixed(6));notice('Koordinat kopyalandı.')}catch{notice('Kopyalanamadı.','error')}};
