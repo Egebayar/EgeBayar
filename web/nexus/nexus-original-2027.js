@@ -66,27 +66,43 @@ function enter(){
    indicator.textContent='Yeniden yükleniyor…';
    try{frame.contentWindow?.location.reload()}catch{frame.src=frame.src}
  });
+
+ // Messages from a same-origin child window always target the existing NEXUS shell.
+ window.addEventListener('message',e=>{
+   if(e.origin!==location.origin||e.source!==frame?.contentWindow)return;
+   const d=e.data;if(!d||typeof d!=='object')return;
+   if(d.type==='nexus:home'){closeWorkspace();return}
+   if(d.type==='nexus:open'&&typeof d.href==='string'){
+     try{const u=new URL(d.href,location.href);
+       if(u.origin===location.origin && u.pathname.endsWith('.html'))openWorkspace(u.href,d.title||'NEXUS');
+     }catch{}
+   }
+ });
  frame?.addEventListener('load',()=>{
    if(workspace.hidden)return;
    indicator.textContent='';
    try{
-     const inner=frame.contentDocument;
-     if(!inner)return;
-     // Application toolbar's home button should return to the actual parent page.
+     const inner=frame.contentDocument,child=frame.contentWindow;
+     if(!inner||!child||child.location.href==='about:blank')return;
+     // Restore focus/position on child loads, including launcher -> common app shell redirects.
+     child.addEventListener('pagehide',()=>{if(!workspace.hidden)indicator.textContent='Uygulama değiştiriliyor…'},{once:true});
      inner.addEventListener('click',e=>{
        if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-       const a=e.target.closest('a[href]');
-       if(!a)return;
-       let u;try{u=new URL(a.href,frame.contentWindow.location.href)}catch{return}
-       if(u.origin===location.origin&&/\/(?:gradian-2027|nexus-original-2027|index)\.html$/.test(u.pathname)){
-         e.preventDefault();closeWorkspace();
+       const a=e.target.closest?.('a[href]');if(!a||a.hasAttribute('download'))return;
+       let u;try{u=new URL(a.href,child.location.href)}catch{return}
+       if(u.origin!==location.origin)return;
+       if(/\/(?:gradian-2027|nexus-original-2027|index)\.html$/.test(u.pathname)){
+         e.preventDefault();closeWorkspace();return
        }
-     });
+       if(a.target==='_top'||a.target==='_parent'){
+         e.preventDefault();openWorkspace(u.href,a.textContent?.trim()||'NEXUS');return
+       }
+     },true);
    }catch{}
  });
  document.addEventListener('keydown',e=>{
    if(workspace?.hidden||!workspace)return;
-   if(e.key==='Escape'){e.preventDefault();closeWorkspace()}
+   if(e.key==='Escape'&&e.target===document.body){e.preventDefault();closeWorkspace()}
  });
  const target=Date.UTC(2026,11,31,21,0,0);
  function count(){
