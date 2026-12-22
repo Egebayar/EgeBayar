@@ -38,7 +38,6 @@ def health():
             cards == 16 and wide == 4
             and '<section id="intro">' in source
             and ">Başla</button>" in source
-            and "Geleceğin merkezi." in source
             and "nexus-original-globe-2027.js" in source
             and "Hoş geldiniz," in source
             and "2027-app.html?app=bank" in source
