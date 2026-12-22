@@ -153,3 +153,7 @@ nav#apps a{transform:none}
 @keyframes nxShadeLeave{to{opacity:0}}
 @keyframes nxWindowLeave{to{opacity:.5;transform:translate3d(0,10px,0) scale(.984)}}
 nav#apps a:active{transform:scale(.988)}
+
+#nx-workspace-admin-tools{padding:6px 10px;border:1px solid #90beef44;background:#b2d3ff13;color:#badbff;font-size:10px;font-weight:700;white-space:nowrap}
+#nx-workspace-admin-tools:hover{background:#c3dbff;color:#122238}
+#nx-workspace-admin-tools[hidden]{display:none!important}
