@@ -77,6 +77,7 @@
  }
  async function mono(verified=false){
    if(!verified)await auth.requireAccess({force:true,reason:'Gradian Mono temasına geçişi yönetici parolanla onayla.'});
+   sessionStorage.setItem('nx27.mono.oneTimeAccess','1');
    openInParent('gradian-mono-2027.html','Gradian Mono 2027')
  }
  $('monoOpen').onclick=()=>mono();
