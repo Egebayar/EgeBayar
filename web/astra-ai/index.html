@@ -62,7 +62,7 @@ aside{padding-top:19px}.brand{letter-spacing:-.5px}
 @media(max-width:750px){header{padding:12px;gap:7px;font-size:16px}header #about{padding:7px 9px}#tips{gap:6px}#tips button{padding:8px;gap:5px;font-size:12px}#welcome .star{width:62px;height:62px}#welcome p{font-size:15px}.box{padding:10px}.row{gap:3px}.row button:not(.send){font-size:12px;gap:5px}footer{padding:12px}#welcome{padding-bottom:22px}}
 @media(max-height:550px){.empty main{overflow:auto}.empty #feed{flex:none}#welcome .star{width:42px;height:42px}#welcome{padding:4px 0 14px}h1{font-size:28px;margin:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-#send{font-size:14px;gap:7px;padding:10px 14px}#send i{transform:rotate(90deg)}#handoff{font-size:13px;color:var(--muted);padding:10px 6px}#handoff:focus{outline:2px solid var(--purple);border-radius:9px}.msg div{min-width:0}.actions{flex-wrap:wrap}@media(max-width:500px){#send{padding:9px;font-size:13px}.row{flex-wrap:wrap}}#api{border:1px solid var(--line);padding:12px;margin:14px 0 0;border-radius:10px}dialog a{color:var(--purple)}footer{min-height:44px}#send i{transform:none}#warn{color:#bc4258}#mode{white-space:nowrap}@media(max-width:440px){#mode svg{display:none}.row #mode{font-size:11px}#send{padding:10px}#send i{display:none}}</style><body class="light closed">
+#send{font-size:14px;gap:7px;padding:10px 14px}#send i{transform:rotate(90deg)}#handoff{font-size:13px;color:var(--muted);padding:10px 6px}#handoff:focus{outline:2px solid var(--purple);border-radius:9px}.msg div{min-width:0}.actions{flex-wrap:wrap}@media(max-width:500px){#send{padding:9px;font-size:13px}.row{flex-wrap:wrap}}#api{border:1px solid var(--line);padding:12px;margin:14px 0 0;border-radius:10px}dialog a{color:var(--purple)}footer{min-height:44px}#send i{transform:none}#warn{color:#bc4258}#mode{white-space:nowrap}@media(max-width:440px){#mode svg{display:none}.row #mode{font-size:11px}#send{padding:10px}#send i{display:none}}</style><link rel="stylesheet" href="astra-pro-2027.css?v=28.0"><body class="closed">
 <div id=shade></div><aside><div class=brand><i data-i=star></i>Astra AI<button data-i=panel aria-label="Menüyü kapat" id=hide></button></div>
 <button class=new id=fresh><i data-i=plus></i>Yeni sohbet</button>
 <label><i data-i=search></i><input id=search placeholder="Sohbetlerde ara"></label><small>Sohbetler</small><div id=list></div><button id=prefs><i data-i=gear></i>Ayarlar</button></aside>
@@ -92,30 +92,49 @@ const mobile=matchMedia('(max-width:750px)'),body=document.body,q=$('#prompt'),m
 function closeSide(){body.classList.add('closed')}
 closeSide();mobile.onchange=closeSide;
 $('#menu').onclick=()=>body.classList.toggle('closed');$('#hide').onclick=$('#shade').onclick=closeSide;
-let state={chats:[],light:true,save:true},chat=null;
+let state={chats:[],light:false,save:true},chat=null;
 try{state=JSON.parse(localStorage.getItem(key))||state}catch{}
-if(!state.appearanceVersion){state.light=true;state.appearanceVersion=1;save()}
+if(!state.appearanceVersion){state.light=typeof state.light==='boolean'?state.light:false;state.appearanceVersion=2;save()}
 function save(){try{localStorage.setItem(key,JSON.stringify({...state,chats:state.save?state.chats:[]}))}catch{$('footer').textContent='Tarayıcı kayıt yapamadı. Sohbetler yalnızca bu sayfada kalacak.'}}
 function popup(title,html,ok,fn){
  $('#title').textContent=title;$('#content').innerHTML=html;$('#ok').hidden=!ok;$('#ok').textContent=ok||'';$('#ok').onclick=()=>{if(fn()!==false)modal.close()};modal.showModal()
 }
 $('#cancel').onclick=()=>modal.close();
 $('#prefs').onclick=()=>popup('Ayarlar','<label><input id=light type=checkbox '+(state.light?'checked':'')+'>Açık tema</label><label><input id=keep type=checkbox '+(state.save?'checked':'')+'>Sohbetleri bu tarayıcıda sakla</label><p>Bu seçeneği kapatırsanız kaydedilmiş yerel geçmiş silinir. Açık oturum sayfa yenilenene kadar kalır.</p>','Kaydet',()=>{state.light=$('#light').checked;state.save=$('#keep').checked;save();draw()});
-let sessionKey='',busy=false,controller=null;
-const endpoint='https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite:generateContent';
+let sessionKey=sessionStorage.getItem('astra.session.key')||'',busy=false,controller=null;
+const endpoint=model=>'https://generativelanguage.googleapis.com/v1beta/models/'+model+':generateContent';
+if(sessionKey)$('#about').textContent='Gemini · Hazır';
 function statusLine(t){$('footer').textContent=t}
 function connect(sendAfter=false){
  if(busy)return;
- popup('Gemini 3.1 Flash-Lite','<p>Yalnızca ücretsiz katmandaki projenizin anahtarını kullanın. Anahtar bu sekme kapanınca veya yenilenince silinir. Son mesajlarınız yanıt üretmek için Google’a gönderilir. Özel bilgi paylaşmayın.</p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a><input type=password id=api autocomplete=off placeholder="Gemini API anahtarı" aria-label="Gemini API anahtarı"><label><input type=checkbox id=free>Projemin ücretsiz katmanda olduğunu kontrol ettim.</label><p role=alert id=warn></p>'+(sessionKey?'<button id=forget>Bağlantıyı kes</button>':''),sendAfter?'Bağla ve gönder':'Bağla',()=>{
- const v=$('#api').value.trim();
- if(v.length<20||/\s/.test(v)||!$('#free').checked){$('#warn').textContent='Anahtarı ve ücretsiz kullanım onayını kontrol edin.';return false}
- sessionKey=v;$('#api').value='';$('#about').textContent='Gemini · Hazır';statusLine('Yanıtları kontrol edin.');if(sendAfter)queueMicrotask(sendMessage)
+ popup('Gemini 3.1 Flash-Lite','<p>Anahtar sekme kapanana kadar bu tarayıcıda saklanır. Mesajlar yanıt üretimi için Google Gemini servisine gönderilir. Özel bilgi paylaşmayın.</p><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Google AI Studio ↗</a><input type=password id=api autocomplete=off placeholder="Gemini API anahtarı" aria-label="Gemini API anahtarı"><label><input type=checkbox id=free>API kullanım koşullarını inceledim (isteğe bağlı).</label><p role=alert id=warn></p>'+(sessionKey?'<button id=forget>Bağlantıyı kes</button>':''),sendAfter?'Bağla ve gönder':'Bağla',()=>{
+ const v=$('#api').value.trim()||sessionKey;
+ if(v.length<20||/\s/.test(v)){$('#warn').textContent='Lütfen geçerli API anahtarı gir.';return false}
+ sessionKey=v;sessionStorage.setItem('astra.session.key',v);$('#api').value='';$('#about').textContent='Gemini · Hazır';statusLine('Yanıtları kontrol edin.');if(sendAfter)queueMicrotask(sendMessage)
  });
- if(sessionKey)$('#forget').onclick=()=>{sessionKey='';$('#about').textContent='Bağlan';modal.close();statusLine('Bağlantı kesildi.')};
+ if(sessionKey)$('#forget').onclick=()=>{sessionKey='';sessionStorage.removeItem('astra.session.key');$('#about').textContent='Bağlan';modal.close();statusLine('Bağlantı kesildi.')};
  $('#api').focus()
 }
 modal.onclose=()=>$('#content').replaceChildren();
 $('#about').onclick=$('#mode').onclick=()=>connect();
+async function requestGemini(contents,signal){
+ const models=['gemini-3.1-flash-lite','gemini-3.5-flash-lite'];let last=null;
+ for(const model of models)for(let attempt=0;attempt<2;attempt++){
+  if(signal.aborted)throw new DOMException('İstek iptal edildi','AbortError');
+  let res;
+  try{res=await fetch(endpoint(model),{method:'POST',credentials:'omit',redirect:'error',signal,headers:{'Content-Type':'application/json','x-goog-api-key':sessionKey},body:JSON.stringify({contents,systemInstruction:{parts:[{text:'Sen Astra AI adlı yardımcı asistansın. Kullanıcı farklı bir dil istemedikçe Türkçe yanıt ver. Açık ve yararlı cevaplar üret.'}]}})})}
+  catch(err){if(signal.aborted)throw err;last=err;if(!attempt){await new Promise(r=>setTimeout(r,650));continue}break}
+  if(res.ok){$('#mode').textContent=model+' · Hazır';return res.json()}
+  let apiError='';try{apiError=(await res.json())?.error?.message||''}catch{}
+  if([401,403].includes(res.status)){sessionKey='';sessionStorage.removeItem('astra.session.key');$('#about').textContent='Bağlan'}
+  const errors={400:'Soru veya istek biçimini kontrol et.',401:'API anahtarı geçersiz.',403:'Bu API anahtarına izin verilmiyor.',404:'Bu model hesabın için kullanılamıyor.',429:'API kotan doldu, daha sonra tekrar dene.',503:'Gemini servisi geçici olarak yoğun.'};
+  last=new Error(errors[res.status]||apiError.slice(0,170)||('API hatası '+res.status));
+  if(res.status===404)break;
+  if([500,502,503,504].includes(res.status)&&attempt===0){await new Promise(r=>setTimeout(r,1150));continue}
+  throw last
+ }
+ throw last||new Error('Gemini yanıt veremiyor.')
+}
 async function sendMessage(){
  if(busy){controller.abort();return}
  const text=q.value.trim();if(!text)return;
@@ -132,12 +151,8 @@ async function sendMessage(){
  q.value='';busy=true;controller=new AbortController();q.oninput();$('#send').textContent='Durdur';statusLine('Yanıt hazırlanıyor…');
  let timeout=false;const timer=setTimeout(()=>{timeout=true;controller.abort()},60000);
  try{
- const response=await fetch(endpoint,{method:'POST',credentials:'omit',redirect:'error',signal:controller.signal,headers:{'Content-Type':'application/json','x-goog-api-key':sessionKey},body:JSON.stringify({contents,systemInstruction:{parts:[{text:'Sen Astra AI adlı yardımcı asistansın. Kullanıcı farklı bir dil istemedikçe Türkçe yanıt ver.'}]}})});
- if(!response.ok){
- if(response.status===401||response.status===403){sessionKey='';$('#about').textContent='Bağlan'}
- throw new Error(({400:'Anahtarı ve mesaj uzunluğunu kontrol edin.',401:'Anahtar geçersiz. Yeniden bağlanın.',403:'Bu anahtar için erişim reddedildi.',404:'Bu model kullanılamıyor.',429:'Kullanım sınırına ulaşıldı. Daha sonra tekrar deneyin.'})[response.status]||'Gemini şu an yanıt veremiyor.')
- }
- const data=await response.json(),reply=data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('\n').trim();
+ const data=await requestGemini(contents,controller.signal);
+ const reply=data.candidates?.[0]?.content?.parts?.filter(p=>!p.thought).map(p=>p.text||'').join('\n').trim();
  if(!reply)throw new Error('Bu soruya yanıt alınamadı. Sorunuzu yeniden yazın.');
  if(state.chats.includes(target)){target.items.push({text:reply,me:false});save();if(target===chat)draw()}
  statusLine('Yanıtları kontrol edin.')
