@@ -1,0 +1,32 @@
+'use strict';
+(()=>{const N=window.NX27,{app,$,html,store,save,notice}=N;
+const K='bank.demo.2027',starter=()=>({balance:25840.50,entries:[{name:'Örnek gelir',type:'in',amount:5000,date:'2026-12-21'},{name:'Örnek alışveriş',type:'out',amount:785,date:'2026-12-20'}]});
+let data=store(K,starter());if(!data||!Array.isArray(data.entries)||!Number.isFinite(data.balance))data=starter();
+const lira=v=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(v);
+app.innerHTML=`
+<style>
+.bank{min-height:calc(100dvh - 74px);padding:clamp(18px,3vw,38px);background:radial-gradient(ellipse at 78% 0%,#2a82784f,transparent 45%),#080e1a;color:#f2fff9;font:14px/1.5 system-ui}
+.bank-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 27px}.bank-header h1{font-size:clamp(30px,4vw,44px);letter-spacing:-2px;margin:6px 0}.bank-tag{font-size:10px;letter-spacing:1px;background:#68dfbb30;border:1px solid #97efcf70;padding:7px 10px;border-radius:100px}
+.bank-layout{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.bank-card{border:1px solid #ffffff25;background:#182535b8;border-radius:25px;padding:24px;box-shadow:0 17px 34px #0003}
+.bank-bal{background:radial-gradient(ellipse at 84% 8%,#8df3c657,transparent 47%),linear-gradient(126deg,#206e6c,#1b3359);min-height:254px;display:flex;flex-direction:column;justify-content:space-between}
+.bank-bal b{display:block;font-size:clamp(35px,4.4vw,56px);letter-spacing:-2px;margin:10px 0}.bank-bal small{color:#cfe6dc}.bank-number{font-size:14px;letter-spacing:3px}
+.bank-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:13px 0}.bank-actions button{border:1px solid #ffffff30;border-radius:14px;padding:14px 9px;background:#ffffff10;color:#f4fffc;font-weight:700}.bank-actions button:hover{background:#ffffff29}
+.bank-note{font-size:12px;color:#b2c7ca;line-height:1.7}.bank-entries{max-height:530px;overflow:auto}.bank-entry{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:17px 0;border-bottom:1px solid #ffffff19}.bank-entry:last-child{border:0}.bank-entry strong{display:block;font-size:13px}.bank-entry small{display:block;font-size:11px;color:#94acb5;margin-top:5px}.bank-entry em{font-style:normal;font-weight:760;white-space:nowrap}.bank-entry em.plus{color:#82eec8}
+.bank-dialog{background:#162536;color:#f1fbfa;border:1px solid #ffffff40;border-radius:22px;padding:24px;width:min(450px,95vw)}.bank-dialog::backdrop{background:#000b}.bank-dialog form{display:grid;gap:12px}.bank-dialog label{display:grid;gap:6px}.bank-dialog input{padding:11px;background:#0d1825;border:1px solid #ffffff2a;border-radius:10px;color:#fff}.bank-dialog button{padding:10px 14px;border-radius:11px}
+@media(max-width:850px){.bank-layout{grid-template-columns:1fr}.bank-card{padding:19px}}@media(max-width:380px){.bank-actions{grid-template-columns:1fr}.bank-bal b{font-size:32px}}
+</style><div class="bank"><header class="bank-header"><div><small>FINANCIAL WORKSPACE · 2027</small><h1>EBANK <span style="color:#98edcf">2027</span></h1></div><span class="bank-tag">● YEREL DEMO</span></header>
+<div class="bank-layout"><section><div class="bank-card bank-bal"><div><small>Örnek hesap bakiyesi</small><b id="bankBalance">—</b></div><div class="between"><span class="bank-number">NEXUS •••• 2027</span><span>▣ EBANK</span></div></div>
+<div class="bank-actions"><button type="button" data-act="in">＋ Gelir ekle</button><button type="button" data-act="out">⇄ Demo transfer</button><button type="button" data-act="reset">⟲ Sıfırla</button></div>
+<p class="bank-note">Gerçek bir banka bağlantısı değildir. Bakiye, kart ve transferler yalnızca bu tarayıcıda tutulan örnek verilerdir. Kişisel banka bilgisi girmeyin.</p></section>
+<section class="bank-card"><div class="between"><h2 style="font-size:21px;margin:0">İşlem geçmişi</h2><button id="bankExport">↓ CSV</button></div><div id="bankEntries" class="bank-entries"></div></section></div></div>
+<dialog id="bankDialog" class="bank-dialog"><form id="bankForm"><h2 id="bankDialogTitle" style="margin:0">Demo işlem</h2><label>Açıklama<input id="bankName" maxlength="65" required placeholder="Örn. Deneme işlemi"></label><label>Tutar (TL)<input id="bankAmount" type="number" min=".01" max="100000000" step=".01" required inputmode="decimal"></label><div class="row"><button type="button" id="bankCancel">Vazgeç</button><button type="submit" class="primary">Kaydet</button></div></form></dialog>`;
+const write=()=>save(K,data);
+function paint(){$('bankBalance').textContent=lira(data.balance);$('bankEntries').innerHTML=data.entries.slice(0,130).map(x=>'<div class="bank-entry"><div><strong>'+html(x.name)+'</strong><small>'+html(x.date)+'</small></div><em class="'+(x.type==='in'?'plus':'')+'">'+(x.type==='in'?'+':'−')+lira(x.amount)+'</em></div>').join('')||'<p class="muted">Örnek işlem bulunmuyor.</p>'}
+let kind='in';const modal=$('bankDialog');
+document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{kind=b.dataset.act;if(kind==='reset'){if(confirm('Demo verileri sıfırlansın mı?')){data=starter();write();paint()}return}$('bankDialogTitle').textContent=kind==='in'?'Demo gelir ekle':'Demo transfer';$('bankName').value='';$('bankAmount').value='';modal.showModal()});
+$('bankCancel').onclick=()=>modal.close();
+$('bankForm').onsubmit=e=>{e.preventDefault();const name=$('bankName').value.trim(),amount=Number($('bankAmount').value);if(!name||!Number.isFinite(amount)||amount<=0||amount>1e8)return notice('İşlem bilgileri geçerli değil.','error');if(kind==='out'&&amount>data.balance)return notice('Demo bakiyesi yetersiz.','error');data.balance=Math.round((data.balance+(kind==='in'?amount:-amount))*100)/100;data.entries.unshift({name,amount,type:kind,date:new Date().toLocaleDateString('tr-TR')});data.entries=data.entries.slice(0,130);write();paint();modal.close();notice('Demo işlem kaydedildi.')};
+$('bankExport').onclick=()=>{const rows=['Tarih;Açıklama;Tür;Tutar',...data.entries.map(x=>[x.date,'"'+x.name.replaceAll('"','""')+'"',x.type==='in'?'Gelir':'Gider',String(x.amount).replace('.',',')].join(';'))];N.download('EBANK-2027-demo.csv','\ufeff'+rows.join('\r\n'),'text/csv;charset=utf-8')};
+paint();
+})();
