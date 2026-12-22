@@ -1,0 +1,42 @@
+/* ASTRA AI · NEXUS 2027 — modern assistant workspace */
+body{--bg:#0b0e16;--side:#101520;--panel:#181e2b;--line:#293243;--text:#f1f5ff;--muted:#a6b2c6;--a:#bdabff;--bubble:#29364d;--purple:#c8b5ff;--tint:#28243d;font:15px/1.55 "Segoe UI Variable",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+body.light{--bg:#fff;--side:#f7f8fd;--panel:#fff;--line:#e2e7f0;--text:#1a2237;--muted:#66728b;--a:#7254d8;--bubble:#ecedfc;--purple:#7353d1;--tint:#efedfc}
+body aside{background:linear-gradient(160deg,var(--side),color-mix(in srgb,var(--side) 90%,var(--a)));border-color:var(--line);width:280px;padding:19px 13px}
+.brand{font-size:20px;font-weight:760;letter-spacing:-.7px;gap:12px;padding:6px 11px 25px}
+.brand .star{width:38px!important;height:38px!important;filter:drop-shadow(0 0 12px #b7a5ff5a)}
+#fresh{border-radius:12px!important;justify-content:center;background:linear-gradient(110deg,#8768e4,#6850bf);box-shadow:0 7px 22px #7055ce35;font-size:13px;font-weight:750;padding:12px}
+#fresh:hover{background:linear-gradient(110deg,#997cf1,#785dd3)}
+aside label{background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:15px 0 5px}
+aside label input{font-size:12px}aside small{padding:17px 10px 8px;font-size:10px!important;letter-spacing:1.4px;text-transform:uppercase;font-weight:800}
+#list{scrollbar-width:thin;padding:0 2px}#list .item{border-radius:10px;margin:3px 0}#list .item button:first-child{font-size:12px;padding:11px 12px}
+#prefs{margin-top:12px;border-color:var(--line)!important;font-size:13px;color:var(--muted);font-weight:700}
+body main{background:radial-gradient(ellipse at 50% 46%,color-mix(in srgb,var(--a) 4%,transparent),transparent 58%),var(--bg)}
+main header{border-bottom:1px solid var(--line);min-height:66px;padding:13px 27px;background:color-mix(in srgb,var(--bg) 95%,transparent);font-weight:740;font-size:16px}
+main header #about{font-size:12px;font-weight:670;background:color-mix(in srgb,var(--a) 7%,var(--bg));border:1px solid var(--line);padding:10px 15px}
+main header #about:hover{border-color:var(--a)}
+#feed{scrollbar-width:thin}#welcome{padding:40px 15px 32px!important}
+#welcome .star{width:85px!important;height:85px!important;filter:drop-shadow(0 12px 22px #aa8df447)}
+#welcome h1{font-size:clamp(37px,5vw,54px)!important;font-weight:750;letter-spacing:-2.5px;margin:18px 0 8px}
+#welcome p{font-size:16px!important;color:var(--muted)}
+#bottom,#messages{width:min(820px,92%)!important}
+#messages{padding-top:24px;padding-bottom:23px}
+.msg{gap:15px;margin:20px 0}.msg>svg{width:34px;height:34px;flex:none;background:linear-gradient(135deg,#b0a4f7,#6fdad1);border-radius:13px;padding:8px;box-shadow:0 4px 18px #866ce334}
+.msg div{background:color-mix(in srgb,var(--panel) 65%,transparent);border:1px solid var(--line);border-radius:18px!important;padding:15px 19px!important;font-size:14px;line-height:1.75!important;max-width:90%}
+.msg.me div{background:var(--bubble);border-color:color-mix(in srgb,var(--a) 13%,var(--line));border-radius:18px!important}
+.actions button{font-size:11px;border-radius:8px!important}
+.box{border-radius:21px!important;background:var(--panel);box-shadow:0 12px 40px #0002;border:1px solid var(--line);padding:15px!important}
+.box:focus-within{border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 13%,transparent),0 12px 40px #0001}
+#prompt{min-height:53px;font-size:15px;line-height:1.65}
+.row button:not(.send){font-size:12px;font-weight:650}
+.send{background:linear-gradient(130deg,#8a6ee4,#6651c3)!important;border-radius:12px!important;padding:10px 14px!important;color:#fff!important;box-shadow:0 5px 16px #7d5ce342}
+.send:hover{filter:brightness(1.13)}
+#tips{gap:10px;margin:23px auto}
+#tips button{border:1px solid var(--line)!important;border-radius:14px!important;background:var(--panel);padding:12px 17px!important}
+#tips button:hover{border-color:color-mix(in srgb,var(--a) 43%,var(--line))!important}
+footer{min-height:30px;padding:8px 16px;font-size:11px;line-height:1.6}
+#modal{border-radius:24px;background:var(--panel);color:var(--text);box-shadow:0 30px 100px #0007}
+#modal input[type=password]{width:100%;border:1px solid var(--line);padding:13px;border-radius:12px;background:var(--bg);color:var(--text);margin-top:9px}
+#modal select{width:100%;border-radius:10px;padding:10px;background:var(--bg);border:1px solid var(--line);color:var(--text)}
+#modal #content{line-height:1.7;color:var(--muted)}
+@media(max-width:750px){body aside{width:min(302px,86vw)}main header{padding:11px 13px;min-height:57px}#bottom,#messages{width:94%!important}#welcome{padding:15px 10px!important}.box{padding:11px!important}#prompt{font-size:16px}.msg{gap:8px}.msg div{padding:12px!important;font-size:13px}#tips button{font-size:11px!important;padding:9px 11px!important}footer{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.star,.wing,.bar{animation:none!important}}
