@@ -17,7 +17,14 @@
 #adminFile{display:none}.muted{color:#a3b2ca;font-size:12px;line-height:1.75}.small-note{margin-top:20px;color:#a0aabd;font-size:11px}
 @media(max-width:890px){.dashboard{grid-template-columns:1fr}.sidebar{padding:11px;flex-direction:row;align-items:center;flex-wrap:wrap;border-right:0;border-bottom:1px solid #ffffff22}.brand{margin:2px 12px 5px 0}.brand small{display:none}.sidebutton{width:auto;font-size:12px;padding:9px}.sidebutton b{display:none}.sidebottom{margin:0 0 0 auto;border:0;padding:0}.sidebottom span{display:none}.content{padding:22px}.stats{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:600px){.sidebar{gap:3px}.brand strong{font-size:13px}.brand-logo{width:33px;height:33px}.sidebutton{font-size:11px;padding:7px}.top{flex-wrap:wrap}.stats{grid-template-columns:1fr 1fr}.project-list,.themegrid{grid-template-columns:1fr}.card{padding:17px}.setting{flex-wrap:wrap}.setting select{max-width:100%}}
-</style><style id="nx-auth-prehide">html.nx-auth-locked body>*{visibility:hidden!important}html.nx-auth-locked body>#nx-auth-screen{visibility:visible!important}</style></head><body>
+</style><style id="nx-auth-prehide">html.nx-auth-locked body>*{visibility:hidden!important}html.nx-auth-locked body>#nx-auth-screen{visibility:visible!important}
+.section.on{animation:nxPanelReveal .3s cubic-bezier(.2,.75,.3,1) both}
+@keyframes nxPanelReveal{from{opacity:.4;transform:translateY(9px);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+.card,.project,.theme{transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.card:hover,.theme:hover{transform:translateY(-3px);border-color:#b7d5ff61;box-shadow:0 14px 32px #0006}
+.project:hover{background:#253248b7;border-color:#b7d5ff4e}
+@media(prefers-reduced-motion:reduce){.section.on{animation:none}.card,.project,.theme{transition:none}}
+</style></head><body>
 <div class="dashboard"><aside class="sidebar"><div class="brand"><span class="brand-logo">N</span><div><strong>NEXUS 2027</strong><small>YÖNETİM MERKEZİ</small></div></div>
 <button class="sidebutton on" data-panel="overview"><b>▦</b> Genel bakış</button><button class="sidebutton" data-panel="projects"><b>◇</b> Projeler</button><button class="sidebutton" data-panel="themes"><b>◈</b> Temalar</button><button class="sidebutton" data-panel="settings"><b>⚙</b> Ayarlar</button><button class="sidebutton" data-panel="backup"><b>↓</b> Yedekleme</button>
 <div class="sidebottom"><span>GRADIAN · 2027<br>Yönetici çalışma alanı</span><button id="adminLock">Kilitle</button></div></aside>
