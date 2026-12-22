@@ -7,6 +7,7 @@ function enter(){
  if(main)main.setAttribute('aria-hidden','false');
  const button=document.getElementById('start');
  if(button)button.disabled=true;
+ window.dispatchEvent(new Event('nexus:entered'));
 }
 (()=>{
  const main=document.querySelector('main');
@@ -30,26 +31,47 @@ function enter(){
  const indicator=document.getElementById('nx-workspace-status');
  const closeButton=document.getElementById('nx-workspace-close');
  const reloadButton=document.getElementById('nx-workspace-refresh');
- let previouslyFocused=null;
+ let previouslyFocused=null,closeTimeout=null;
+ const aliases={'nexus-os.html':'os','nexus-earth.html':'earth','nexus-studio.html':'studio','nexus-code.html':'code','nexus-connect.html':'connect','e-music.html':'music'};
+ function canonical(url){
+   const u=new URL(url,location.href);
+   if(u.origin!==location.origin)return u.href;
+   const app=aliases[u.pathname.split('/').pop()];
+   if(app){
+     const next=new URL('2027-app.html',location.href);next.searchParams.set('app',app);next.hash=u.hash;return next.href;
+   }
+   return u.href;
+ }
  function openWorkspace(url,label){
    if(!workspace||!frame)return;
-   previouslyFocused=document.activeElement;
-   title.textContent=label||'NEXUS Uygulaması';
-   indicator.textContent='Yükleniyor…';
+   const target=canonical(url);
+   if(closeTimeout){clearTimeout(closeTimeout);closeTimeout=null}
+   workspace.classList.remove('nx-closing');
+   if(workspace.hidden)previouslyFocused=document.activeElement;
+   title.textContent=label||'NEXUS';
+   const parsed=new URL(target,location.href);
+   const admin=parsed.pathname.endsWith('/legacy-3.3.html')&&parsed.searchParams.has('nxembed');
+   workspace.dataset.mode=admin?'admin':'app';
+   indicator.textContent='';
    workspace.hidden=false;
    document.body.classList.add('workspace-open');
-   frame.title=title.textContent+' çalışma alanı';
-   frame.src=url;
+   frame.title=title.textContent+' · NEXUS pencere';
+   if(frame.src!==target)frame.src=target;
    closeButton.focus({preventScroll:true});
  }
  function closeWorkspace(){
    if(!workspace||workspace.hidden)return;
-   workspace.hidden=true;
+   if(closeTimeout)clearTimeout(closeTimeout);
+   workspace.classList.add('nx-closing');
    document.body.classList.remove('workspace-open');
-   frame.src='about:blank';
-   applyCardSettings();
-   indicator.textContent='';
-   if(previouslyFocused?.isConnected)previouslyFocused.focus({preventScroll:true});
+   const finish=()=>{
+     workspace.hidden=true;workspace.classList.remove('nx-closing');
+     frame.src='about:blank';applyCardSettings();
+     indicator.textContent='';closeTimeout=null;
+     if(previouslyFocused?.isConnected)previouslyFocused.focus({preventScroll:true});
+   };
+   if(matchMedia('(prefers-reduced-motion:reduce)').matches)finish();
+   else closeTimeout=setTimeout(finish,180);
  }
  const frameLinks=document.querySelector('main');
  frameLinks?.addEventListener('click',e=>{
@@ -80,11 +102,17 @@ function enter(){
    }
  });
  frame?.addEventListener('load',()=>{
-   if(workspace.hidden)return;
+   if(workspace.hidden||workspace.classList.contains('nx-closing'))return;
    indicator.textContent='';
    try{
      const inner=frame.contentDocument,child=frame.contentWindow;
      if(!inner||!child||child.location.href==='about:blank')return;
+     if(workspace.dataset.mode==='admin'&&child.location.pathname.endsWith('/legacy-3.3.html')){
+       // Run the original 3.3 administration console inside the existing floating window.
+       child.admin?.();
+       const oldDialog=inner.getElementById('box');
+       oldDialog?.addEventListener('close',()=>{if(!workspace.hidden&&workspace.dataset.mode==='admin')closeWorkspace()});
+     }
      // Restore focus/position on child loads, including launcher -> common app shell redirects.
      child.addEventListener('pagehide',()=>{if(!workspace.hidden)indicator.textContent='Uygulama değiştiriliyor…'},{once:true});
      inner.addEventListener('click',e=>{
@@ -136,9 +164,25 @@ function enter(){
      const glyph=document.createElement('i');glyph.className='project-glyph small';glyph.textContent='◇';
      a.append(h,p,glyph);apps.append(a)
    })
+   // Custom cards are observed after initial setup to avoid layout thrash.
  }
  applyCardSettings();
  window.addEventListener('storage',e=>{if(e.key===CARD_KEY)applyCardSettings()});
+ // Never hide cards pending an observer callback; they are visible immediately.
+ // Only cards entering the viewport receive a short, non-blocking reveal motion.
+ const cardObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{
+   for(const e of entries){
+     if(!e.isIntersecting)continue;
+     e.target.classList.add('nx-sighted');cardObserver.unobserve(e.target);
+   }
+ },{rootMargin:'0px 0px 65px 0px',threshold:.015}):null;
+ function observeCards(){
+   apps?.querySelectorAll(':scope > a:not(.nx-sighted)').forEach(el=>{
+     if(cardObserver)cardObserver.observe(el);else el.classList.add('nx-sighted')
+   })
+ }
+ observeCards();
+ window.addEventListener('nexus:entered',observeCards);
  const target=Date.UTC(2026,11,31,21,0,0);
  function count(){
    const el=document.getElementById('c');if(!el)return;
