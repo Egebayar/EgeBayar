@@ -47,6 +47,7 @@ function enter(){
    workspace.hidden=true;
    document.body.classList.remove('workspace-open');
    frame.src='about:blank';
+   applyCardSettings();
    indicator.textContent='';
    if(previouslyFocused?.isConnected)previouslyFocused.focus({preventScroll:true});
  }
@@ -104,6 +105,40 @@ function enter(){
    if(workspace?.hidden||!workspace)return;
    if(e.key==='Escape'&&e.target===document.body){e.preventDefault();closeWorkspace()}
  });
+
+ // Admin project's saved edits are applied to the exact original cards, never replacing their layout.
+ const CARD_KEY='nx27.admin.cards.v1';
+ const originalCards=[...apps.querySelectorAll(':scope > a')].map(a=>({
+   el:a,href:a.getAttribute('href'),name:a.querySelector('h3')?.textContent||'',description:a.querySelector('p')?.textContent||'',target:a.getAttribute('target')
+ }));
+ function applyCardSettings(){
+   let conf;try{conf=JSON.parse(localStorage.getItem(CARD_KEY)||'{}')}catch{conf={}}
+   apps.querySelectorAll('[data-nx-custom]').forEach(n=>n.remove());
+   originalCards.forEach((o,i)=>{
+     const cfg=conf?.overrides?.[String(i)]||{},a=o.el;
+     a.style.display=cfg.hidden?'none':'';
+     if(a.querySelector('h3'))a.querySelector('h3').textContent=cfg.name||o.name;
+     if(a.querySelector('p'))a.querySelector('p').textContent=cfg.description??o.description;
+     let u;try{u=new URL(cfg.href||o.href,location.href)}catch{u=new URL(o.href,location.href)}
+     if(!['http:','https:'].includes(u.protocol))u=new URL(o.href,location.href);
+     a.href=u.href;
+     if(u.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}else{a.removeAttribute('target');a.removeAttribute('rel')}
+   });
+   const custom=Array.isArray(conf?.custom)?conf.custom.slice(0,30):[];
+   custom.forEach((v,i)=>{
+     if(v.hidden||!v.name)return;
+     let u;try{u=new URL(v.href,location.href)}catch{return}
+     if(!['http:','https:'].includes(u.protocol))return;
+     const a=document.createElement('a');a.dataset.nxCustom='1';a.href=u.href;
+     if(u.origin!==location.origin){a.target='_blank';a.rel='noopener noreferrer'}
+     const h=document.createElement('h3');h.textContent=v.name;
+     const p=document.createElement('p');p.textContent=v.description||'Özel proje';
+     const glyph=document.createElement('i');glyph.className='project-glyph small';glyph.textContent='◇';
+     a.append(h,p,glyph);apps.append(a)
+   })
+ }
+ applyCardSettings();
+ window.addEventListener('storage',e=>{if(e.key===CARD_KEY)applyCardSettings()});
  const target=Date.UTC(2026,11,31,21,0,0);
  function count(){
    const el=document.getElementById('c');if(!el)return;
