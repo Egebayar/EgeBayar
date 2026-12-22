@@ -103,8 +103,8 @@ nav#apps a,nav#apps a.w{
  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
  background:rgba(20,21,28,.94);
 }
-nav#apps a{transform:translateZ(0);backface-visibility:hidden}
-.in nav#apps a.nx-sighted{animation:nxCardArrival .36s cubic-bezier(.19,.72,.3,1) both}
+nav#apps a{transform:none}
+.in nav#apps a.nx-sighted{animation:nxCardArrival .36s cubic-bezier(.19,.72,.3,1) backwards}
 @keyframes nxCardArrival{from{opacity:.86;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 @media(hover:hover){nav#apps a:hover{transform:translate3d(0,-4px,0) scale(1.005)}}
 .preview{content-visibility:visible!important}
@@ -147,3 +147,9 @@ nav#apps a{transform:translateZ(0);backface-visibility:hidden}
 @media(prefers-reduced-motion:reduce){
  .nx-workspace,.nx-window,.in nav#apps a.nx-sighted{animation:none!important}
 }
+
+.nx-workspace.nx-closing{animation:nxShadeLeave .17s ease forwards;pointer-events:none}
+.nx-workspace.nx-closing .nx-window{animation:nxWindowLeave .17s ease forwards}
+@keyframes nxShadeLeave{to{opacity:0}}
+@keyframes nxWindowLeave{to{opacity:.5;transform:translate3d(0,10px,0) scale(.984)}}
+nav#apps a:active{transform:scale(.988)}
