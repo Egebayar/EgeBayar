@@ -2,7 +2,7 @@
 'use strict';
 function enter(){
  document.body.classList.add('in');
- window.scrollTo({top:0,left:0,behavior:'instant'});
+ window.scrollTo(0,0);
  const main=document.querySelector('main');
  if(main)main.setAttribute('aria-hidden','false');
  const button=document.getElementById('start');
@@ -31,6 +31,7 @@ function enter(){
  const indicator=document.getElementById('nx-workspace-status');
  const closeButton=document.getElementById('nx-workspace-close');
  const reloadButton=document.getElementById('nx-workspace-refresh');
+ const adminTools=document.getElementById('nx-workspace-admin-tools');
  let previouslyFocused=null,closeTimeout=null;
  const aliases={'nexus-os.html':'os','nexus-earth.html':'earth','nexus-studio.html':'studio','nexus-code.html':'code','nexus-connect.html':'connect','e-music.html':'music'};
  function canonical(url){
@@ -52,6 +53,7 @@ function enter(){
    const parsed=new URL(target,location.href);
    const admin=parsed.pathname.endsWith('/legacy-3.3.html')&&parsed.searchParams.has('nxembed');
    workspace.dataset.mode=admin?'admin':'app';
+   if(adminTools)adminTools.hidden=!admin;
    indicator.textContent='';
    workspace.hidden=false;
    document.body.classList.add('workspace-open');
@@ -84,6 +86,7 @@ function enter(){
    openWorkspace(target.href,a.querySelector('h3')?.textContent?.trim()||a.textContent.trim()||'NEXUS');
  });
  closeButton?.addEventListener('click',closeWorkspace);
+ adminTools?.addEventListener('click',()=>openWorkspace(new URL('nexus-admin-2027.html',location.href).href,'2027 Kart Ayarları'));
  reloadButton?.addEventListener('click',()=>{
    if(!frame||workspace.hidden)return;
    indicator.textContent='Yeniden yükleniyor…';
