@@ -262,5 +262,5 @@ document.addEventListener('pointerout',e=>{if(!e.relatedTarget){newX=-200;newY=-
 }
 
 })();</script><script src="nexus-auth-2027.js" defer></script><script defer>
-window.addEventListener('DOMContentLoaded',()=>window.NXAuth?.requireAccess({reason:'Gradian Mono temasını açmak için yönetici parolanı gir.'}));
+window.addEventListener('DOMContentLoaded',()=>{const ticket=sessionStorage.getItem('nx27.mono.oneTimeAccess');sessionStorage.removeItem('nx27.mono.oneTimeAccess');if(ticket==='1'){document.documentElement.classList.remove('nx-auth-locked')}else window.NXAuth?.requireAccess({force:true,reason:'Gradian Mono temasını açmak için yönetici parolanı gir.'})});
 </script></body></html>
