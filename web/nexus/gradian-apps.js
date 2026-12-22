@@ -6,7 +6,8 @@
  studio:{name:'NEXUS Studio',icon:'✳',color:'#e695e1'},
  music:{name:'E-Music',icon:'♫',color:'#f3a0bc'},
  code:{name:'NEXUS Code',icon:'⌘',color:'#82b5ff'},
- connect:{name:'NEXUS Connect',icon:'⇄',color:'#76e8b8'}
+ connect:{name:'NEXUS Connect',icon:'⇄',color:'#76e8b8'},
+ bank:{name:'EBANK 2027',icon:'▣',color:'#9eefd0'}
  };
  let route=new URLSearchParams(location.search).get('app')||'os';if(!config[route])route='os';
  const $=id=>document.getElementById(id),app=$('app'),toast=$('toast');
@@ -22,5 +23,5 @@
  function hhmm(seconds){if(!Number.isFinite(seconds))return '0:00';let m=Math.floor(seconds/60),s=Math.floor(seconds%60);return m+':'+String(s).padStart(2,'0')}
  const meta=config[route];document.title=meta.name+' · 2027 Gradian';document.documentElement.style.setProperty('--accent',meta.color);$('brand-icon').textContent=meta.icon;$('brand-name').textContent=meta.name;
  window.NX27={app,$,html,attr,store,save,notice,download,fileURL,load,clamp,hhmm,route,meta};
- const src='gradian-'+route+'.js';load(src).catch(err=>{app.innerHTML='<section class="mainpane"><h1>Uygulama açılamadı</h1><p class="muted">'+html(err.message)+'</p><a href="gradian-2027.html">Ana sayfaya dön</a></section>';notice('Modül yüklenemedi','error')});
+ const src='gradian-'+route+'.js';load(src).catch(err=>{app.innerHTML='<section class="mainpane"><h1>Uygulama açılamadı</h1><p class="muted">'+html(err.message)+'</p><button onclick="window.NXHome?.()">Ana sayfaya dön</button></section>';notice('Modül yüklenemedi','error')});
 })();
