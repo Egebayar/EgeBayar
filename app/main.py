@@ -23,6 +23,7 @@ def health():
         "nexus-admin-2027.html", "nexus-admin-2027.js", "nexus-auth-2027.js",
         "nexus-discord-2027.html", "nexus-battery-2027.html", "gradian-mono-2027.html",
         "gradian-bank.js", "gradian-earth-pro.css", "gradian-music-pro.css",
+        "gradian-music-classic-2027.css",
         "2027-app.html", "gradian-apps.js", "gradian-app-theme.css",
         "nexus-os.html", "nexus-earth.html", "nexus-studio.html",
         "e-music.html", "nexus-code.html", "nexus-connect.html",
@@ -42,6 +43,10 @@ def health():
             and "Hoş geldiniz," in source
             and "2027-app.html?app=bank" in source
             and "nexus-admin-2027.html" in source
+            and "nxembed=1" in source
+            and 'class="nx-window"' in source
+            and "2027-app.html?app=earth" in source
+            and "2027-app.html?app=music" in source
             and 'id="nx-workspace"' in source
             and 'id="nx-workspace-frame"' in source
             and all((base / file).is_file() for file in files)
@@ -50,11 +55,14 @@ def health():
         complete, cards, wide = False, 0, 0
     return JSONResponse(
         {"status": "ok" if complete else "incomplete",
-         "version": "NEXUS 2027 Original Stable 28.0",
+         "version": "NEXUS 2027 Original Stable 28.2",
          "project_cards": cards, "wide_cards": wide,
          "original_entrance": complete,
          "same_page_html_workspace": complete,
-         "admin_redesigned": complete, "api_fallbacks": True},
+         "legacy_admin_window": complete,
+         "direct_app_launch": complete,
+         "music_classic_theme": complete,
+         "api_fallbacks": True},
         status_code=200 if complete else 503,
     )
 
