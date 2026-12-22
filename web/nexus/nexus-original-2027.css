@@ -92,3 +92,58 @@ main{overflow-anchor:none}
 @media(max-width:760px){nav#apps a,nav#apps a.w{grid-column:1/-1;height:260px;min-height:260px}}
 @media(max-width:480px){nav#apps a,nav#apps a.w{height:250px;min-height:250px;padding:23px}nav#apps h3{font-size:27px}nav#apps .preview{width:68%;height:78%}}
 @media(prefers-reduced-motion:reduce){nav#apps a{will-change:auto!important}}
+
+
+/* FINAL 28.1 — instant cards, retained original shape and typography */
+body:not(.in){overflow:hidden}
+main{display:block;visibility:hidden;contain:none}
+.in main{display:block;visibility:visible}
+nav#apps a,nav#apps a.w{
+ content-visibility:visible!important;contain-intrinsic-size:none!important;
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ background:rgba(20,21,28,.94);
+}
+nav#apps a{transform:translateZ(0);backface-visibility:hidden}
+.in nav#apps a.nx-sighted{animation:nxCardArrival .36s cubic-bezier(.19,.72,.3,1) both}
+@keyframes nxCardArrival{from{opacity:.86;transform:translate3d(0,12px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@media(hover:hover){nav#apps a:hover{transform:translate3d(0,-4px,0) scale(1.005)}}
+.preview{content-visibility:visible!important}
+/* Floating NEXUS app windows keep the home page visible underneath. */
+.nx-workspace{
+ position:fixed;inset:0;z-index:1100;overflow:hidden;
+ display:grid;place-items:center;padding:clamp(9px,2.3vw,30px);
+ background:rgba(2,5,12,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+ animation:nxShadeAppear .24s ease both;
+}
+.nx-window{
+ width:min(1520px,100%);height:min(94dvh,1050px);min-height:0;
+ display:flex;flex-direction:column;overflow:hidden;
+ border-radius:23px;border:1px solid #b9d4ff46;
+ background:#0a101d;box-shadow:0 25px 110px #000e,0 0 0 1px #ffffff09;
+ animation:nxWindowEnter .34s cubic-bezier(.14,.7,.2,1) both;
+}
+.nx-workspace[data-mode="admin"] .nx-window{width:min(1360px,100%);height:min(88dvh,920px)}
+.nx-workspace-toolbar{
+ flex:none;min-height:48px;padding:6px 13px;gap:12px;
+ background:linear-gradient(110deg,#131c2a,#0c1320);
+ border-bottom:1px solid #ffffff20;box-shadow:0 4px 16px #0004;
+}
+.nx-workspace-toolbar button{min-height:30px;border-radius:9px;padding:4px 9px;font-size:12px;line-height:1.1}
+.nx-workspace-toolbar .nx-workspace-back{font-size:16px;width:33px;height:30px;padding:0;color:#ddecff;border-color:#ffffff2a;background:#ffffff0d}
+.nx-workspace-toolbar .nx-workspace-back:hover{background:#a6c9ff;color:#102238}
+.nx-workspace-toolbar .nx-workspace-title{font-size:12px;letter-spacing:.025em;color:#cbd7ed}
+.nx-workspace-toolbar #nx-workspace-refresh{font-size:17px;width:30px;height:30px;padding:0}
+.nx-workspace-toolbar #nx-workspace-status{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:250px}
+.nx-workspace-frame{background:#0a111e}
+@keyframes nxShadeAppear{from{opacity:0}to{opacity:1}}
+@keyframes nxWindowEnter{from{opacity:.75;transform:translate3d(0,16px,0) scale(.976)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(max-width:640px){
+ .nx-workspace{padding:max(6px,env(safe-area-inset-top)) 6px max(6px,env(safe-area-inset-bottom))}
+ .nx-window,.nx-workspace[data-mode="admin"] .nx-window{width:100%;height:100%;min-height:0;border-radius:16px}
+ .nx-workspace-toolbar{min-height:43px;padding:5px 8px;gap:8px}
+ .nx-workspace-toolbar .nx-workspace-back{width:31px;height:29px}
+ .nx-workspace-toolbar .nx-workspace-title{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nx-workspace,.nx-window,.in nav#apps a.nx-sighted{animation:none!important}
+}
