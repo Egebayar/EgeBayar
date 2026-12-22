@@ -39,14 +39,19 @@
   const hour=d.getUTCHours()+d.getUTCMinutes()/60;
   return vec((12-hour)*15,-23.44*Math.cos(2*Math.PI*(day+10)/365));
  };
+ let performanceMode='auto';
+ try{performanceMode=localStorage.getItem('nx27.performance')||'auto'}catch{}
+ window.addEventListener('storage',e=>{if(e.key==='nx27.performance')performanceMode=e.newValue||'auto'});
  function render(now){
-  if(!shown||document.body.classList.contains('workspace-open')){setTimeout(()=>requestAnimationFrame(render),250);return}
-  if(!reduced&&now-lastFrame<(lowPowerDevice?55:35)){requestAnimationFrame(render);return}
+  if(!shown||document.body.classList.contains('workspace-open')){setTimeout(()=>requestAnimationFrame(render),350);return}
+  // The fixed canvas is behind the project cards. Keep the last frame while scrolling;
+  // redrawing thousands of points here caused frame drops and layout jank on phones.
+  if(scrollPos>H*.76&&document.body.classList.contains('in')){setTimeout(()=>requestAnimationFrame(render),360);return}
+  const cap=performanceMode==='eco'?84:performanceMode==='balanced'?50:performanceMode==='smooth'?34:(lowPowerDevice?65:38);
+  if(!reduced&&now-lastFrame<cap){requestAnimationFrame(render);return}
   lastFrame=now;
   const elapsed=reduced?20:(now-start)/1000;
   ctx.clearRect(0,0,W,H);ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
-  const lowPower=scrollPos>H*1.3;
-  if(lowPower&&!reduced){for(let i=0;i<stars.length;i++){const s=stars[i];ctx.fillStyle='rgba(255,255,255,'+(.14+s[2]*.35)+')';ctx.fillRect(s[0]*W,s[1]*H,s[2]*1.3,s[2]*1.3)}setTimeout(()=>requestAnimationFrame(render),240);return}
   for(const s of stars){ctx.fillStyle='rgba(255,255,255,'+(.12+s[2]*.40)+')';ctx.fillRect(s[0]*W,s[1]*H,s[2]*1.5,s[2]*1.5)}
   openAmount+=((document.body.classList.contains('in')?1:0)-openAmount)*(reduced?1:.07);
   const r=Math.min(W*.43,H*.31)*(1-openAmount*.3),cx=W*.5,cy=H*(.37-.14*openAmount)-scrollPos*.55;
