@@ -44,7 +44,8 @@ footer .meta{display:block;margin-top:3px;font-size:11px;color:#5e5e69}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}nav#apps a{backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 /* Rendering optimization: offscreen archive cards keep the exact same 250px shape. */
-nav#apps a:nth-child(n+8){content-visibility:auto;contain-intrinsic-size:auto 250px}
+/* No content-visibility placeholders: they caused scroll jumps for 370px wide cards. */
+nav#apps a:nth-child(n+8){content-visibility:visible;contain-intrinsic-size:none}
 @media(hover:none){nav#apps a{backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}}
 
 /* In-page workspace: no navigation, no original card/layout changes. */
@@ -82,3 +83,12 @@ body.workspace-open{overflow:hidden;overscroll-behavior:contain}
  #nx-workspace-status{display:none}
 }
 @media(prefers-reduced-motion:reduce){.nx-workspace{animation:none}}
+
+/* Stable mobile aspect and lower-cost glass without changing visual identity */
+nav#apps a{backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);contain:paint}
+nav#apps a:hover{will-change:transform}
+main{overflow-anchor:none}
+@media(max-width:980px) and (min-width:761px){nav#apps a,nav#apps a.w{grid-column:span 3;height:285px;min-height:285px}}
+@media(max-width:760px){nav#apps a,nav#apps a.w{grid-column:1/-1;height:260px;min-height:260px}}
+@media(max-width:480px){nav#apps a,nav#apps a.w{height:250px;min-height:250px;padding:23px}nav#apps h3{font-size:27px}nav#apps .preview{width:68%;height:78%}}
+@media(prefers-reduced-motion:reduce){nav#apps a{will-change:auto!important}}
