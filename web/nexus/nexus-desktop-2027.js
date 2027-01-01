@@ -126,6 +126,7 @@
      try{
        const child=frame.contentWindow,doc=frame.contentDocument;
        if(!child||!doc||child.location.href==='about:blank')return;
+       child.postMessage({type:'nx:window-state',visible:!w.min&&active===w.key},location.origin);
        if(w.url.pathname.endsWith('/legacy-3.3.html')&&w.url.searchParams.has('nxembed')){
          child.admin?.();
          doc.getElementById('box')?.addEventListener('close',()=>{if(running.has(w.key))closeWindow(w.key)},{once:true})
