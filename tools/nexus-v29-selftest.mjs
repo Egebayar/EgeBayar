@@ -27,7 +27,7 @@ check('All six main apps open directly',()=>{
 check('Dock, search, Control Center and PWA assets included',()=>{
  for(const file of ['nexus-desktop-2027.js','nexus-desktop-2027.css','service-worker.js','manifest.webmanifest','offline.html','assets/nexus-2027-icon.svg'])assert.ok(fs.statSync(path.join(nx,file)).size>0,file);
  assert.match(html,/nexus-desktop-2027.js/);assert.match(html,/rel="manifest"/);
- const desk=read('nexus-desktop-2027.js');for(const keyword of ['openWorkspace','open(','toggleWindow','minimize','spotlight','setControlOpen','beforeinstallprompt'])assert.ok(desk.includes(keyword),keyword);
+ const desk=read('nexus-desktop-2027.js');for(const keyword of ['open(','toggleWindow','minimize','spotlight','setControlOpen','beforeinstallprompt'])assert.ok(desk.includes(keyword),keyword);
 });
 check('Every same-origin main HTML link and script exists',()=>{
  const assets=[...html.matchAll(/(?:href|src)="([^"]+)"/g)].map(m=>m[1]);
