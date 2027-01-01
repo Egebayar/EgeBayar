@@ -39,15 +39,17 @@
   const hour=d.getUTCHours()+d.getUTCMinutes()/60;
   return vec((12-hour)*15,-23.44*Math.cos(2*Math.PI*(day+10)/365));
  };
- let performanceMode='auto';
- try{performanceMode=localStorage.getItem('nx27.performance')||'auto'}catch{}
- window.addEventListener('storage',e=>{if(e.key==='nx27.performance')performanceMode=e.newValue||'auto'});
+ let performanceMode='auto',manualMotion='on';
+ function readSettings(){try{performanceMode=localStorage.getItem('nx27.performance')||'auto';manualMotion=localStorage.getItem('nx27.motion')||'on'}catch{}}
+ readSettings();
+ window.addEventListener('storage',e=>{if(e.key==='nx27.performance'||e.key==='nx27.motion')readSettings()});
+ window.addEventListener('nx:performance',readSettings);
  function render(now){
   if(!shown||document.body.classList.contains('workspace-open')){setTimeout(()=>requestAnimationFrame(render),350);return}
   // The fixed canvas is behind the project cards. Keep the last frame while scrolling;
   // redrawing thousands of points here caused frame drops and layout jank on phones.
   if(scrollPos>H*.35&&document.body.classList.contains('in')){setTimeout(()=>requestAnimationFrame(render),360);return}
-  const cap=performanceMode==='eco'?84:performanceMode==='balanced'?50:performanceMode==='smooth'?34:(lowPowerDevice?65:38);
+  const cap=manualMotion==='off'&&document.body.classList.contains('in')?250:performanceMode==='eco'?84:performanceMode==='balanced'?50:performanceMode==='smooth'?34:(lowPowerDevice?65:38);
   if(!reduced&&now-lastFrame<cap){requestAnimationFrame(render);return}
   lastFrame=now;
   const elapsed=reduced?20:(now-start)/1000;
