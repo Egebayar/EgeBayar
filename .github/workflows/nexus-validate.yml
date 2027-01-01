@@ -6,6 +6,7 @@ on:
     paths:
       - "web/nexus/**"
       - "tools/nexus-v29-selftest.mjs"
+      - "tools/nexus-browser-smoke.mjs"
       - ".github/workflows/nexus-validate.yml"
   workflow_dispatch:
 jobs:
@@ -22,3 +23,22 @@ jobs:
           node-version: "22"
       - name: Verify NEXUS 2027
         run: node tools/nexus-v29-selftest.mjs
+
+  browser-smoke:
+    name: Chromium end-to-end portal check
+    needs: source-and-pwa
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install Chromium test runtime
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+      - name: Test NEXUS original UI, Dock, windows, Earth 3D and mobile
+        run: node tools/nexus-browser-smoke.mjs
