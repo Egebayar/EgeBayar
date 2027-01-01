@@ -1,0 +1,68 @@
+/* NEXUS 2027 Dock, Spotlight, Control Center and multi-window layer.
+   Original #intro and #apps markup/style are intentionally untouched. */
+.nx-desktop{position:fixed;inset:0;z-index:800;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"Inter Tight","Segoe UI",system-ui,sans-serif;color:#f2f6ff}
+.nx-desktop[hidden],.nx-dock[hidden],.nx-spotlight[hidden],.nx-control[hidden]{display:none!important}
+.nx-desk-window{position:absolute;top:var(--ny,10%);left:var(--nx,7%);width:var(--nw,min(86vw,1160px));height:var(--nh,min(76dvh,770px));min-height:280px;max-width:calc(100vw - 16px);overflow:hidden;border:1px solid #c6d5ef47;border-radius:19px;background:#0b1423;box-shadow:0 32px 100px #000d,0 0 0 1px #fff1;display:flex;flex-direction:column;pointer-events:auto;isolation:isolate;animation:nxWindowOpen .2s cubic-bezier(.2,.77,.24,1) backwards}
+.nx-desk-window:not(.nx-focus){filter:saturate(.91);box-shadow:0 18px 60px #000a}
+.nx-desk-window.nx-minimized{display:none!important}
+.nx-desk-window.nx-max{inset:8px 8px auto 8px!important;left:8px!important;top:8px!important;width:calc(100vw - 16px)!important;height:calc(100dvh - 75px)!important;max-width:none;border-radius:15px}
+.nx-desk-head{height:44px;flex:none;background:linear-gradient(115deg,#172338,#0c1423);border-bottom:1px solid #ffffff1d;display:flex;align-items:center;gap:8px;padding:6px 11px;user-select:none;cursor:grab;touch-action:none}
+.nx-desk-head:active{cursor:grabbing}
+.nx-desk-title{font-size:12px;letter-spacing:.01em;font-weight:750;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#edf3ff}
+.nx-desk-icon{font-size:18px;color:#bcd9ff;flex:none;line-height:1;width:23px;text-align:center}
+.nx-desk-tools{display:flex;gap:6px;flex:none}
+.nx-desk-tools button{width:30px;height:27px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff09;color:#dce9fd;display:grid;place-items:center;cursor:pointer;font:16px/1 system-ui}
+.nx-desk-tools button:hover{background:#a8c9f438;color:white;border-color:#ffffff54}
+.nx-desk-tools button[data-action=close]:hover{background:#ec5b717c}
+.nx-desk-frame{width:100%;height:100%;min-height:0;border:0;background:#0c101b;flex:1}
+.nx-dock{position:fixed;z-index:1250;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;padding:7px;background:#141c2bd9;border:1px solid #bed5fa55;box-shadow:0 14px 55px #000a,inset 0 1px #ffffff26;border-radius:20px;backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);max-width:calc(100vw - 20px);pointer-events:auto;transition:transform .25s,opacity .25s}
+body:not(.in) .nx-dock{visibility:hidden;opacity:0;pointer-events:none;transform:translate(-50%,14px)}
+.nx-dock-button{position:relative;width:44px;height:45px;min-width:39px;flex:none;border:1px solid transparent;border-radius:13px;background:transparent;color:#e6f1ff;display:grid;place-items:center;font:24px/1 system-ui;cursor:pointer;transition:transform .18s ease,background .18s,border-color .18s}
+.nx-dock-button:hover,.nx-dock-button:focus-visible{background:#ffffff22;border-color:#ffffff30;transform:translateY(-5px) scale(1.07)}
+.nx-dock-button[data-running=true]:after{content:"";position:absolute;bottom:2px;left:calc(50% - 2px);height:4px;width:4px;background:#bde6ff;border-radius:50%;box-shadow:0 0 8px #8db6ef}
+.nx-dock-button[data-active=true]{background:#6a8bc550;border-color:#a6c8ff60}
+.nx-dock-break{height:29px;width:1px;flex:none;background:#ffffff35;margin:0 3px}
+.nx-dock-tip{font-size:9px;position:absolute;bottom:calc(100% + 12px);left:50%;transform:translateX(-50%);white-space:nowrap;padding:5px 8px;background:#192436;border:1px solid #ffffff36;border-radius:7px;color:#f3f7ff;opacity:0;pointer-events:none}
+.nx-dock-button:hover .nx-dock-tip,.nx-dock-button:focus-visible .nx-dock-tip{opacity:1}
+.nx-spotlight{position:fixed;z-index:1450;inset:0;background:#01040ab5;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-start;justify-content:center;padding:clamp(75px,16vh,170px) 15px 25px;pointer-events:auto}
+.nx-spot-panel{width:min(650px,100%);max-height:min(70dvh,650px);overflow:hidden;background:linear-gradient(145deg,#202b42,#11192b);border:1px solid #dceaff55;border-radius:23px;box-shadow:0 26px 90px #000d;display:flex;flex-direction:column;animation:nxWindowOpen .2s ease backwards}
+.nx-spot-inputrow{display:flex;align-items:center;gap:13px;padding:15px 20px;border-bottom:1px solid #ffffff27}
+.nx-spot-inputrow input{min-width:0;width:100%;outline:0;border:0;background:none;color:white;font:18px/1.5 system-ui}
+.nx-spot-inputrow input::placeholder{color:#a1b4cd}
+.nx-spot-results{padding:8px;overflow-y:auto;overscroll-behavior:contain}
+.nx-spot-result{width:100%;padding:12px 14px;border:0;background:none;border-radius:11px;text-align:left;display:flex;align-items:center;gap:12px;color:#eaf1ff;cursor:pointer;font:13px/1.35 system-ui}
+.nx-spot-result:hover,.nx-spot-result[aria-selected=true]{background:#8baddb38}
+.nx-spot-result strong{display:block;font-size:14px}
+.nx-spot-result small{display:block;color:#9fb0c6;margin-top:5px}
+.nx-spot-foot{padding:11px 18px;border-top:1px solid #ffffff1c;display:flex;justify-content:space-between;color:#9cacc6;font-size:10px}
+.nx-control{position:fixed;z-index:1440;right:clamp(12px,2.5vw,42px);bottom:86px;width:min(365px,calc(100vw - 24px));max-height:calc(100dvh - 122px);overflow-y:auto;border:1px solid #c2d8fc50;background:linear-gradient(150deg,#243149ee,#111b2de9);box-shadow:0 22px 75px #000c;border-radius:22px;padding:20px;pointer-events:auto;backdrop-filter:blur(17px)}
+.nx-control h2{font-size:20px!important;letter-spacing:-.04em!important;text-align:left;margin:0 0 4px}
+.nx-control p{font-size:12px;color:#afc2d9;margin:0 0 16px}
+.nx-control .nx-slab{border:1px solid #ffffff28;border-radius:13px;background:#ffffff0c;padding:12px;margin-top:10px}
+.nx-control label{font-size:11px;color:#c4d1e5;display:block;margin-bottom:6px;font-weight:650}
+.nx-control select{width:100%;min-height:35px;color:#eef4ff;background:#172337;border:1px solid #ffffff36;border-radius:9px;padding:7px 10px}
+.nx-control button.nx-control-btn{border-radius:10px;padding:10px 12px;color:#eaf2ff;background:#ffffff15;border:1px solid #ffffff2e;font-weight:650;font-size:12px;margin:5px 4px 0 0;cursor:pointer}
+.nx-control button.nx-control-btn:hover{background:#ffffff2b}
+.nx-control .nx-clock{font-size:25px;font-weight:780;font-variant-numeric:tabular-nums;letter-spacing:-1px;color:#fff}
+.nx-control .nx-hint{font-size:10px;color:#9eafc6;line-height:1.6}
+.nx-toast{position:fixed;z-index:1600;bottom:93px;left:50%;transform:translateX(-50%);padding:11px 17px;border-radius:12px;border:1px solid #e3edff48;background:#18283ceb;box-shadow:0 13px 34px #0009;color:#eff6ff;font-size:12px;pointer-events:none;max-width:calc(100vw - 30px)}
+@keyframes nxWindowOpen{from{opacity:.5;transform:translateY(12px) scale(.981)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:800px){
+ .nx-desktop{z-index:1090}
+ .nx-desk-window,.nx-desk-window.nx-max{left:7px!important;top:max(7px,env(safe-area-inset-top))!important;width:calc(100vw - 14px)!important;height:calc(100dvh - 81px - env(safe-area-inset-top))!important;max-width:none;border-radius:14px}
+ .nx-dock{gap:0;padding:5px;bottom:max(7px,env(safe-area-inset-bottom));border-radius:15px;max-width:calc(100vw - 12px)}
+ .nx-dock-button{width:clamp(32px,9vw,42px);min-width:0;height:42px;font-size:21px}
+ .nx-dock-break{margin:0 1px}
+ .nx-control{bottom:70px;right:7px}
+ .nx-desk-head{height:42px;touch-action:pan-x}
+ .nx-spotlight{padding-top:80px}
+}
+@media(max-width:480px){
+ .nx-dock-button{width:clamp(29px,9vw,39px);height:39px;font-size:19px}
+ .nx-dock{padding:4px}
+ .nx-dock-break{height:23px}
+ .nx-desk-window,.nx-desk-window.nx-max{height:calc(100dvh - 73px - env(safe-area-inset-top))!important}
+ .nx-spot-panel{max-height:70dvh}
+}
+@media(prefers-reduced-motion:reduce){.nx-desk-window,.nx-dock,.nx-spot-panel{animation:none!important;transition:none!important}}
+html[data-nx-motion=off] .nx-desk-window,html[data-nx-motion=off] .nx-spot-panel,html[data-nx-motion=off] .nx-dock-button{animation:none!important;transition:none!important}
