@@ -225,6 +225,18 @@
    const net=$('nx-control-network');if(net)net.textContent=navigator.onLine?'Çevrimiçi':'Çevrimdışı';
    const perf=$('nx-control-perf');if(perf)perf.value=safeLocal('nx27.performance','auto');
    const motion=$('nx-control-motion');if(motion)motion.checked=safeLocal('nx27.motion','on')==='on';
+   const windowList=$('nx-control-windows');
+   if(windowList){
+     windowList.replaceChildren();
+     if(!running.size){const label=document.createElement('small');label.textContent='Açık uygulama yok.';windowList.append(label)}
+     for(const w of running.values()){
+       const button=document.createElement('button');button.className='nx-control-btn';button.type='button';
+       button.textContent=(w.min?'◯ ':'● ')+w.label;
+       button.setAttribute('aria-label',w.label+' penceresine geç');
+       button.addEventListener('click',()=>{focus(w.key);setControlOpen(false)});
+       windowList.append(button)
+     }
+   }
    desktopState()
  }
  function registerInstall(){
@@ -263,7 +275,7 @@
      if(e.key==='Enter'){e.preventDefault();document.querySelector('.nx-spot-result[aria-selected=true]')?.click()}
    });
    const panel=document.createElement('section');panel.id='nx-control';panel.className='nx-control';panel.hidden=true;panel.setAttribute('aria-label','NEXUS Control Center');
-   panel.innerHTML='<h2>Control Center</h2><p id="nx-control-date"></p><div class="nx-slab"><div class="nx-clock" id="nx-control-clock"></div><small id="nx-control-network">Durum denetleniyor</small><p style="margin:5px 0" id="nx-open-count">0 açık pencere</p></div><div class="nx-slab"><label for="nx-control-perf">Dünya performansı</label><select id="nx-control-perf"><option value="auto">Otomatik</option><option value="smooth">Akıcı · 30 FPS</option><option value="balanced">Dengeli · 20 FPS</option><option value="eco">Ekonomik · 12 FPS</option></select></div><div class="nx-slab"><label><input type="checkbox" id="nx-control-motion" checked> Animasyonları etkin tut</label><p class="nx-hint">Orijinal giriş ve kart tasarımı korunur.</p></div><div class="nx-slab"><button type="button" class="nx-control-btn" id="nx-control-admin">⚙ Yönetim paneli</button><button type="button" class="nx-control-btn" id="nx-control-classic">▣ Eski panel</button><button type="button" class="nx-control-btn" id="nx-control-install">↓ Uygulamayı yükle</button></div><p class="nx-hint">NEXUS 2027 · Cihazınıza özel yerel ayarlar</p>';
+   panel.innerHTML='<h2>Control Center</h2><p id="nx-control-date"></p><div class="nx-slab"><div class="nx-clock" id="nx-control-clock"></div><small id="nx-control-network">Durum denetleniyor</small><p style="margin:5px 0" id="nx-open-count">0 açık pencere</p></div><div class="nx-slab"><label for="nx-control-perf">Dünya performansı</label><select id="nx-control-perf"><option value="auto">Otomatik</option><option value="smooth">Akıcı · 30 FPS</option><option value="balanced">Dengeli · 20 FPS</option><option value="eco">Ekonomik · 12 FPS</option></select></div><div class="nx-slab"><label><input type="checkbox" id="nx-control-motion" checked> Animasyonları etkin tut</label><p class="nx-hint">Orijinal giriş ve kart tasarımı korunur.</p></div><div class="nx-slab"><label>Açık pencereler</label><div id="nx-control-windows" class="nx-control-windows"></div></div><div class="nx-slab"><button type="button" class="nx-control-btn" id="nx-control-admin">⚙ Yönetim paneli</button><button type="button" class="nx-control-btn" id="nx-control-classic">▣ Eski panel</button><button type="button" class="nx-control-btn" id="nx-control-install">↓ Uygulamayı yükle</button></div><p class="nx-hint">NEXUS 2027 · Cihazınıza özel yerel ayarlar</p>';
    document.body.append(panel);
    $('nx-control-perf').addEventListener('change',e=>{try{localStorage.setItem('nx27.performance',e.target.value)}catch{}window.dispatchEvent(new Event('nx:performance'));toast('Performans modu: '+e.target.selectedOptions[0].text)});
    $('nx-control-motion').addEventListener('change',e=>{const value=e.target.checked?'on':'off';try{localStorage.setItem('nx27.motion',value)}catch{}document.documentElement.dataset.nxMotion=value;window.dispatchEvent(new Event('nx:performance'))});
