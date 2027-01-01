@@ -42,6 +42,9 @@
    document.body.classList.toggle('workspace-open',hasActive);
    refreshDock();
    const n=$('nx-open-count');if(n)n.textContent=running.size+' açık pencere';
+   for(const w of running.values()){
+     try{w.frame.contentWindow?.postMessage({type:'nx:window-state',visible:!w.min&&w.key===active},location.origin)}catch{}
+   }
  }
  function refreshDock(){
    document.querySelectorAll('.nx-dock-button[data-app]').forEach(b=>{
@@ -238,7 +241,7 @@
      const tip=document.createElement('small');tip.className='nx-dock-tip';tip.textContent=label;b.append(tip);
      b.addEventListener('click',callback);dock.append(b)
    }
-   dockButton('home','⌂','Ana sayfa',()=>{document.querySelector('#apps')?.scrollIntoView({behavior:prefersReduced()?'instant':'smooth',block:'start'});setControlOpen(false)});
+   dockButton('home','⌂','Ana sayfa',()=>{if(active)minimize(active);document.querySelector('#apps')?.scrollIntoView({behavior:prefersReduced()?'auto':'smooth',block:'start'});setControlOpen(false)});
    for(const id of projects)dockButton(id,icon[id],labels[id],()=>{
      const u=new URL('2027-app.html?app='+id,base),w=running.get(keyFor(u));
      if(w)toggleWindow(w.key);else open(u.href,labels[id])
