@@ -75,6 +75,7 @@
    finally{globeLoading=false;b.textContent='◉ 3D'}
  }
  $('globe3d').onclick=showGlobe;
+ window.addEventListener('message',e=>{if(e.origin!==location.origin||e.data?.type!=='nx:window-state')return;globeView?.setVisible(Boolean(e.data.visible)&&globeVisible)});
  function coords(){if(!map)return;const p=map.getCenter();$('coordinates').textContent=p.lat.toFixed(5)+'°, '+p.lng.toFixed(5)+'° · '+map.getZoom()+'×'}
  function go(p){if(globeVisible){globeView?.go(p);return}if(!map)return;map.flyTo([+p.lat,+p.lon],Math.max(12,map.getZoom()),{duration:.7});if(placeMarker)placeMarker.remove();placeMarker=L.marker([p.lat,p.lon]).addTo(map).bindPopup(html(p.label)).openPopup();$('geoquery').value=p.label;$('georesults').textContent=''}
  function onClick(e){if(!map)return;if(measuring){measure.push(L.latLng(e.latlng));drawMeasure();return}if(placeMarker)placeMarker.remove();placeMarker=L.marker(e.latlng).addTo(map).bindPopup('Koordinat: '+e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)).openPopup()}
