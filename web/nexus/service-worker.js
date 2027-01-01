@@ -1,8 +1,8 @@
 /* NEXUS 2027 offline-first PWA shell, network-first HTML so new GitHub deploys are visible. */
 'use strict';
-const PREFIX='nexus-2027-shell-',VERSION=PREFIX+'29.0';
+const PREFIX='nexus-2027-shell-',VERSION=PREFIX+'29.1';
 const ROOT=new URL('./',self.registration.scope);
-const CORE=['./','index.html','nexus-original-2027.css','nexus-original-2027.js','nexus-original-globe-2027.js','nexus-desktop-2027.css','nexus-desktop-2027.js','manifest.webmanifest','assets/nexus-2027-icon.svg','assets/nexus-os-cover.svg','assets/nexus-connect-cover.svg','offline.html','2027-app.html','gradian-apps.js','gradian-app-theme.css','gradian-os.js','gradian-earth.js','gradian-studio.js','gradian-music.js','gradian-code.js','gradian-connect.js','nexus-admin-2027.html','nexus-admin-2027.js','nexus-auth-2027.js','gradian-earth-globe-3d.js'];
+const CORE=['./','index.html','nexus-original-2027.css','nexus-original-2027.js','nexus-original-globe-2027.js','nexus-desktop-2027.css','nexus-desktop-2027.js','manifest.webmanifest','assets/nexus-2027-icon.svg','assets/nexus-2027-192.png','assets/nexus-2027-512.png','assets/nexus-os-cover.svg','assets/nexus-connect-cover.svg','offline.html','2027-app.html','gradian-apps.js','gradian-app-theme.css','gradian-os.js','gradian-earth.js','gradian-studio.js','gradian-music.js','gradian-code.js','gradian-connect.js','nexus-admin-2027.html','nexus-admin-2027.js','nexus-auth-2027.js','gradian-earth-globe-3d.js'];
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{
   const cache=await caches.open(VERSION);
