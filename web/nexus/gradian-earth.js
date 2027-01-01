@@ -2,7 +2,7 @@
  let places=store('earth.places',[]),searches=store('earth.recent',[]),map,tile,placeMarker=null,measure=[],routeLine=null,layer='satellite',searchCtrl=null;
  if(!Array.isArray(places))places=[];if(!Array.isArray(searches))searches=[];
  const earthCSS=document.createElement('link');earthCSS.rel='stylesheet';earthCSS.href='gradian-earth-pro.css?v=28.0';document.head.append(earthCSS);
- app.innerHTML='<div class="maplayout"><aside class="mapaside"><div class="between"><b>NEXUS Earth</b><span class="badge">LIVE MAP</span></div><p class="muted" style="margin:8px 0 20px">Dünyayı keşfet, konumları kaydet.</p><form id="geosearch" class="row" style="flex-wrap:nowrap"><input id="geoquery" class="grow" placeholder="Şehir, adres, koordinat..." aria-label="Konum ara"><button class="primary">⌕</button></form><div id="georesults" class="list" style="margin:10px 0"></div><div class="hr"></div><h3>GÖRÜNÜM</h3><div class="col"><button class="navitem on" data-layer="satellite">◉ Uydu görünümü</button><button class="navitem" data-layer="streets">▤ Sokak haritası</button><button class="navitem" data-layer="dark">◐ Gece haritası</button><button class="navitem" data-layer="topo">▱ Topografya</button></div><div class="hr"></div><div class="between"><h3 style="margin:0">KAYITLI KONUM</h3><button id="addplace" class="btnsm" title="Harita merkezini kaydet">＋</button></div><div class="list" id="placelist"></div><div class="hr"></div><h3>ÖLÇÜM</h3><div class="col"><button id="measure" class="navitem">⌖ Mesafe ölç</button><button id="clearMeasure" class="navitem">✕ Ölçümü temizle</button><p class="hint" id="measureInfo">İki veya daha fazla noktayı seçerek kuş uçuşu mesafeyi ölç.</p></div><div class="hr"></div><h3>SON ARAMALAR</h3><div class="list" id="recentlist"></div><p class="hint">Harita verileri © OpenStreetMap, Esri, CARTO ve OpenTopoMap. Uydu görüntüleri gerçek kaynak katmanlardan gelir; canlı yayın değildir.</p></aside><div class="mapview"><div id="earthmap"><div class="placeholder">Harita katmanı yükleniyor…</div></div><div class="maptools"><button id="locate" title="Konumum">⌾</button><button id="zoomIn" title="Yakınlaştır">＋</button><button id="zoomOut" title="Uzaklaştır">－</button><button id="fullEarth" title="Tam ekran">⛶</button><button id="copyEarth" title="Koordinat kopyala">▢</button></div><div class="mapcoord" id="coordinates">39.00000° N, 35.00000° E · 6×</div></div></div>';
+ app.innerHTML='<div class="maplayout"><aside class="mapaside"><div class="between"><b>NEXUS Earth</b><span class="badge">LIVE MAP</span></div><p class="muted" style="margin:8px 0 20px">Dünyayı keşfet, konumları kaydet.</p><form id="geosearch" class="row" style="flex-wrap:nowrap"><input id="geoquery" class="grow" placeholder="Şehir, adres, koordinat..." aria-label="Konum ara"><button class="primary">⌕</button></form><div id="georesults" class="list" style="margin:10px 0"></div><div class="hr"></div><h3>GÖRÜNÜM</h3><div class="col"><button class="navitem on" data-layer="satellite">◉ Uydu görünümü</button><button class="navitem" data-layer="streets">▤ Sokak haritası</button><button class="navitem" data-layer="dark">◐ Gece haritası</button><button class="navitem" data-layer="topo">▱ Topografya</button></div><div class="hr"></div><div class="between"><h3 style="margin:0">KAYITLI KONUM</h3><button id="addplace" class="btnsm" title="Harita merkezini kaydet">＋</button></div><div class="list" id="placelist"></div><div class="hr"></div><h3>ÖLÇÜM</h3><div class="col"><button id="measure" class="navitem">⌖ Mesafe ölç</button><button id="clearMeasure" class="navitem">✕ Ölçümü temizle</button><p class="hint" id="measureInfo">İki veya daha fazla noktayı seçerek kuş uçuşu mesafeyi ölç.</p></div><div class="hr"></div><h3>SON ARAMALAR</h3><div class="list" id="recentlist"></div><p class="hint">Harita verileri © OpenStreetMap, Esri, CARTO ve OpenTopoMap. Uydu görüntüleri gerçek kaynak katmanlardan gelir; canlı yayın değildir.</p></aside><div class="mapview"><div id="earthmap"><div class="placeholder">Harita katmanı yükleniyor…</div></div><div class="maptools"><button id="locate" title="Konumum">⌾</button><button id="zoomIn" title="Yakınlaştır">＋</button><button id="zoomOut" title="Uzaklaştır">－</button><button id="fullEarth" title="Tam ekran">⛶</button><button id="copyEarth" title="Koordinat kopyala">▢</button><button id="globe3d" title="3B Dünya küresi" aria-pressed="false">◉ 3D</button></div><div id="earth3dshell" class="nx-earth3d-shell" hidden></div><div class="mapcoord" id="coordinates">39.00000° N, 35.00000° E · 6×</div></div></div>';
 
  const leafletCDNs=[
   ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css','https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js'],
@@ -51,9 +51,32 @@
  topo:['https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png',17,'© OpenTopoMap (CC-BY-SA) contributors']
  };
  function switchLayer(k){if(!map||!configs[k])return;let [u,maxZoom,attribution]=configs[k];if(tile)tile.remove();let errors=0;tile=L.tileLayer(u,{maxZoom,attribution,subdomains:k==='satellite'||k==='streets'?undefined:'abc',crossOrigin:true,keepBuffer:2,updateWhenIdle:true});tile.on('tileerror',()=>{errors++;if(errors===5){if(k!=='streets'){notice('Bu harita katmanı yanıt vermiyor. Sokak görünümüne geçiliyor.','error');switchLayer('streets')}else notice('Harita sunucusuna ulaşılamıyor. İnternet bağlantını kontrol et.','error')}});tile.addTo(map);layer=k;document.querySelectorAll('[data-layer]').forEach(b=>b.classList.toggle('on',b.dataset.layer===k));coords();setTimeout(()=>map?.invalidateSize({animate:false}),140)}
- document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>switchLayer(b.dataset.layer));
+ document.querySelectorAll('[data-layer]').forEach(b=>b.onclick=()=>{hideGlobe();switchLayer(b.dataset.layer)});
+ let globeView=null,globeVisible=false,globeLoading=false;
+ function hideGlobe(){
+   globeVisible=false;const shell=$('earth3dshell');shell.hidden=true;
+   globeView?.setVisible(false);$('globe3d').setAttribute('aria-pressed','false');
+   setTimeout(()=>map?.invalidateSize({animate:false}),90);
+ }
+ async function showGlobe(){
+   if(globeLoading)return;
+   if(globeVisible){hideGlobe();return}
+   globeLoading=true;
+   const b=$('globe3d');b.textContent='◌ 3D';
+   try{
+     if(!window.NXEarth3D)await N.load('gradian-earth-globe-3d.js?v=29.0');
+     const shell=$('earth3dshell');shell.hidden=false;globeVisible=true;
+     if(!globeView)globeView=window.NXEarth3D.mount(shell,{
+       onClose:hideGlobe
+     });
+     else globeView.setVisible(true);
+     b.setAttribute('aria-pressed','true');notice('3B küre açıldı. Sürükleyerek döndür, tekerlekle yakınlaştır.');
+   }catch(err){hideGlobe();notice('3B küre yüklenemedi: '+err.message,'error')}
+   finally{globeLoading=false;b.textContent='◉ 3D'}
+ }
+ $('globe3d').onclick=showGlobe;
  function coords(){if(!map)return;const p=map.getCenter();$('coordinates').textContent=p.lat.toFixed(5)+'°, '+p.lng.toFixed(5)+'° · '+map.getZoom()+'×'}
- function go(p){if(!map)return;map.flyTo([+p.lat,+p.lon],Math.max(12,map.getZoom()),{duration:.7});if(placeMarker)placeMarker.remove();placeMarker=L.marker([p.lat,p.lon]).addTo(map).bindPopup(html(p.label)).openPopup();$('geoquery').value=p.label;$('georesults').textContent=''}
+ function go(p){if(globeVisible){globeView?.go(p);return}if(!map)return;map.flyTo([+p.lat,+p.lon],Math.max(12,map.getZoom()),{duration:.7});if(placeMarker)placeMarker.remove();placeMarker=L.marker([p.lat,p.lon]).addTo(map).bindPopup(html(p.label)).openPopup();$('geoquery').value=p.label;$('georesults').textContent=''}
  function onClick(e){if(!map)return;if(measuring){measure.push(L.latLng(e.latlng));drawMeasure();return}if(placeMarker)placeMarker.remove();placeMarker=L.marker(e.latlng).addTo(map).bindPopup('Koordinat: '+e.latlng.lat.toFixed(5)+', '+e.latlng.lng.toFixed(5)).openPopup()}
  function km(a,b){let R=6371,dlat=(b.lat-a.lat)*Math.PI/180,dlon=(b.lng-a.lng)*Math.PI/180,c=2*Math.asin(Math.sqrt(Math.sin(dlat/2)**2+Math.cos(a.lat*Math.PI/180)*Math.cos(b.lat*Math.PI/180)*Math.sin(dlon/2)**2));return R*c}
  let measuring=false,measurePolyline=null;function drawMeasure(){if(measurePolyline)measurePolyline.remove();if(measure.length>1)measurePolyline=L.polyline(measure,{color:'#f2b8ff',dashArray:'9,7',weight:4}).addTo(map);let total=0;for(let i=1;i<measure.length;i++)total+=km(measure[i-1],measure[i]);$('measureInfo').textContent=measure.length+' nokta · '+total.toFixed(2)+' km kuş uçuşu'}
@@ -93,5 +116,6 @@
  $('addplace').onclick=()=>{if(!map)return;let p=map.getCenter(),name=prompt('Konuma isim ver:',($('geoquery').value||'Yeni konum').slice(0,70));if(!name)return;places.unshift({lat:p.lat,lon:p.lng,label:name.slice(0,90)});save('earth.places',places);bookmarks();notice('Konum kaydedildi.')};
  $('locate').onclick=()=>{if(!navigator.geolocation){notice('Cihaz konum paylaşımını desteklemiyor.','error');return}navigator.geolocation.getCurrentPosition(p=>{go({lat:p.coords.latitude,lon:p.coords.longitude,label:'Konumum'});notice('Konum bulundu.')},()=>notice('Konum izni verilmedi.','error'),{enableHighAccuracy:false,timeout:14000})};
  $('zoomIn').onclick=()=>map?.zoomIn();$('zoomOut').onclick=()=>map?.zoomOut();$('fullEarth').onclick=()=>document.querySelector('.mapview').requestFullscreen?.();$('copyEarth').onclick=async()=>{if(!map)return;const p=map.getCenter();try{await navigator.clipboard.writeText(p.lat.toFixed(6)+', '+p.lng.toFixed(6));notice('Koordinat kopyalandı.')}catch{notice('Kopyalanamadı.','error')}};
+ window.addEventListener('pagehide',()=>{globeView?.destroy();resizeObserver?.disconnect()},{once:true});
  init();
 })();
