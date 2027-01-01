@@ -13,3 +13,15 @@
 .geo-status button{padding:5px 9px;font-size:11px;margin-left:8px;border-radius:8px}
 @media(max-width:970px){.maplayout{grid-template-columns:1fr!important;display:flex!important;flex-direction:column!important;height:auto!important;min-height:0!important}.mapaside{height:auto;max-height:250px;overflow:auto;padding:16px!important;border:0!important;border-bottom:1px solid #ffffff25!important}.mapaside .col{flex-direction:row;flex-wrap:wrap}.mapaside .col .navitem{width:auto}.mapview{height:calc(100dvh - 348px)!important;min-height:360px!important;max-height:660px}.maptools{top:14px;right:12px}.mapcoord{bottom:14px;left:12px}}
 @media(max-width:600px){.mapaside{max-height:220px}.mapview{height:calc(100dvh - 280px)!important;min-height:380px!important}.maptools{right:8px;top:10px;gap:5px}.maptools button{padding:8px}.mapcoord{font-size:10px}}
+
+/* Optional offline 3D globe. Original Leaflet map remains in place. */
+.nx-earth3d-shell[hidden]{display:none!important}
+.nx-earth3d-shell{position:absolute;inset:0;z-index:420;background:radial-gradient(ellipse at 48% 39%,#18395d,#040b19 67%);overflow:hidden;touch-action:none}
+.nx-earth3d-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.nx-earth3d-canvas:active{cursor:grabbing}
+.nx-earth3d-badge{position:absolute;top:18px;left:18px;padding:8px 11px;background:#071a33a8;border:1px solid #a8c9ed40;border-radius:10px;color:#e0f1ff;font-size:10px;font-weight:830;letter-spacing:1.6px;pointer-events:none}
+.nx-earth3d-back{position:absolute;left:18px;bottom:65px;padding:10px 14px;background:#e0edff;color:#122038;border:none;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 7px 24px #0006}
+.nx-earth3d-note{position:absolute;bottom:24px;left:18px;font-size:11px;color:#c3dcfa;pointer-events:none;background:#071b32a6;padding:7px 10px;border-radius:8px;max-width:68%}
+.nx-earth3d-coord{position:absolute;bottom:24px;right:18px;font-size:11px;font-variant-numeric:tabular-nums;color:#9fc8df;pointer-events:none}
+#globe3d[aria-pressed=true]{background:#a3d9fa!important;color:#10253c!important;border-color:#b9e8ff!important}
+@media(max-width:700px){.nx-earth3d-badge{top:12px;left:10px}.nx-earth3d-back{bottom:62px;left:10px}.nx-earth3d-note{bottom:22px;left:10px}.nx-earth3d-coord{bottom:8px;right:10px;font-size:10px}}
