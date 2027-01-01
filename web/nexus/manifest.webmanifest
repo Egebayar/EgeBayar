@@ -1,0 +1,69 @@
+{
+  "id": "./",
+  "name": "NEXUS 2027 · GRADIAN",
+  "short_name": "NEXUS 2027",
+  "description": "Ege Bayar'ın NEXUS 2027 dijital uygulama ve proje merkezi",
+  "lang": "tr",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone"
+  ],
+  "background_color": "#03070f",
+  "theme_color": "#0b1221",
+  "orientation": "any",
+  "categories": [
+    "productivity",
+    "utilities",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "assets/nexus-2027-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "NEXUS Earth",
+      "short_name": "Earth",
+      "url": "./2027-app.html?app=earth",
+      "icons": [
+        {
+          "src": "assets/nexus-2027-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "E-Music",
+      "short_name": "Müzik",
+      "url": "./2027-app.html?app=music",
+      "icons": [
+        {
+          "src": "assets/nexus-2027-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    },
+    {
+      "name": "NEXUS Code",
+      "short_name": "Code",
+      "url": "./2027-app.html?app=code",
+      "icons": [
+        {
+          "src": "assets/nexus-2027-icon.svg",
+          "sizes": "any",
+          "type": "image/svg+xml"
+        }
+      ]
+    }
+  ]
+}
