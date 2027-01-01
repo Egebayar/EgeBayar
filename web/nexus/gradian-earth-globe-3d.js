@@ -104,7 +104,15 @@ window.NXEarth3D=(function(){
     coord.textContent=lat.toFixed(2)+'° · '+lon.toFixed(2)+'° · '+Math.round(zoom*100)+'%';
     canvas._marks=marks
   }
-  function loop(now){if(!alive)return;if(visible&&document.visibilityState==='visible')render(now,false);raf=requestAnimationFrame(loop)}
+  let idleTimer=0;
+  function loop(now){
+    if(!alive)return;
+    if(!visible||document.visibilityState!=='visible'){
+      idleTimer=setTimeout(()=>{if(alive)raf=requestAnimationFrame(loop)},280);
+      return
+    }
+    render(now,false);raf=requestAnimationFrame(loop)
+  }
   canvas.addEventListener('pointerdown',e=>{dragging=true;hasMoved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
   canvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>1)hasMoved=true;
     lon=((lon-dx*.35+540)%360)-180;lat=Math.max(-83,Math.min(83,lat+dy*.3));lastX=e.clientX;lastY=e.clientY;render(performance.now(),true)});
@@ -124,7 +132,7 @@ window.NXEarth3D=(function(){
    go(p){if(!Number.isFinite(+p.lat)||!Number.isFinite(+p.lon))return;
       lat=Math.max(-83,Math.min(83,+p.lat));lon=((+p.lon+540)%360)-180;selected={lat:+p.lat,lon:+p.lon,name:p.label||'Seçilen konum'};note.textContent=selected.name+' · '+lat.toFixed(3)+', '+lon.toFixed(3);render(performance.now(),true)},
    setVisible(v){visible=Boolean(v);if(visible)render(performance.now(),true)},
-   destroy(){alive=false;cancelAnimationFrame(raf);observer?.disconnect();document.removeEventListener('visibilitychange',visibility);container.replaceChildren()}
+   destroy(){alive=false;cancelAnimationFrame(raf);clearTimeout(idleTimer);observer?.disconnect();document.removeEventListener('visibilitychange',visibility);container.replaceChildren()}
   }
  }
  return{mount}
