@@ -1,0 +1,24 @@
+name: NEXUS 2027 source and PWA validation
+on:
+  push:
+    branches:
+      - nexus-web
+    paths:
+      - "web/nexus/**"
+      - "tools/nexus-v29-selftest.mjs"
+      - ".github/workflows/nexus-validate.yml"
+  workflow_dispatch:
+jobs:
+  source-and-pwa:
+    name: Verify sources, routes and installable icons
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Verify NEXUS 2027
+        run: node tools/nexus-v29-selftest.mjs
